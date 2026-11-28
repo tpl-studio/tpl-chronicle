@@ -14421,7 +14421,8 @@
   "fd15ae7d689c0d3c": "2026-11-28T14:43:16+09:00",
   "419dcd5e3a60b70e": "2026-11-28T15:16:33+09:00",
   "3bfd6d0a96bfe32b": "2026-11-28T18:36:52+09:00",
-  "36a3106debf47be9": "2026-11-29T05:41:51+09:00"
+  "36a3106debf47be9": "2026-11-29T05:41:51+09:00",
+  "d64998549236939f": "2026-11-29T07:27:23+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14449,7 +14450,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699439",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699439",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699467",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699467"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699467",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699474",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699474"
  ],
  "offers": {
   "b61aa5728d8b37ba9": {
@@ -14505,6 +14508,12 @@
    "title": "[오피셜] 이강인 초대형 악재! 로메로 없는데 '아틀레티코 수비 핵심'까지 빠진다...푸빌, 경고 누적으로 바르셀로나전 출전 불가",
    "n": "속보",
    "at": "2026-11-29T05:41:51+09:00"
+  },
+  "bd64998549236939f": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699474",
+   "title": "[오피셜] '2년 8개월 만에 A매치 출전' 정우영 날벼락!...굳건한 신뢰 보내던 루스트리넬리 감독, '11경기 승점 7점' 부진 끝에 경질→입지 변화 생기나",
+   "n": "속보",
+   "at": "2026-11-29T07:27:23+09:00"
   }
  },
  "proposal_log": [
@@ -14552,6 +14561,11 @@
    "at": "2026-11-29T05:41:51+09:00",
    "id": "36a3106debf47be9",
    "title": "[오피셜] 이강인 초대형 악재! 로메로 없는데 '아틀레티코 수비 핵심'까지 빠진다...푸빌, 경고 누적으로 바르셀로나전 출전 불가"
+  },
+  {
+   "at": "2026-11-29T07:27:23+09:00",
+   "id": "d64998549236939f",
+   "title": "[오피셜] '2년 8개월 만에 A매치 출전' 정우영 날벼락!...굳건한 신뢰 보내던 루스트리넬리 감독, '11경기 승점 7점' 부진 끝에 경질→입지 변화 생기나"
   }
  ]
 }
