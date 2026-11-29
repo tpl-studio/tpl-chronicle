@@ -14405,15 +14405,6 @@
  ],
  "updates_offset": 98137736,
  "breaking_seen": {
-  "6a6d5cb6293df123": "2026-11-28T06:01:51+09:00",
-  "61aa5728d8b37ba9": "2026-11-28T06:01:51+09:00",
-  "9503e73c2233ba5d": "2026-11-28T06:01:51+09:00",
-  "e095a4b75fe206b9": "2026-11-28T06:01:51+09:00",
-  "01493efeb36bf5b5": "2026-11-28T06:01:51+09:00",
-  "4afb8ede8e3d1d20": "2026-11-28T06:01:51+09:00",
-  "cd156257fd08a813": "2026-11-28T06:01:51+09:00",
-  "cd91dbd4c5cf2986": "2026-11-28T06:01:51+09:00",
-  "b3b4ed2455e0d481": "2026-11-28T06:01:51+09:00",
   "366f75a1c5efbeec": "2026-11-28T07:18:00+09:00",
   "0f9ec54153edbf51": "2026-11-28T08:03:31+09:00",
   "59002299f9bdb2ce": "2026-11-28T08:36:47+09:00",
@@ -14424,7 +14415,8 @@
   "36a3106debf47be9": "2026-11-29T05:41:51+09:00",
   "d64998549236939f": "2026-11-29T07:27:23+09:00",
   "c6210cb6d04dd3d9": "2026-11-29T09:51:38+09:00",
-  "abe1a620e1aea616": "2026-11-29T15:31:35+09:00"
+  "abe1a620e1aea616": "2026-11-29T15:31:35+09:00",
+  "3a0f76732ef4e1b9": "2026-11-30T06:31:39+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14458,15 +14450,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699483",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699483",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699505",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699505"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699505",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699541",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699541"
  ],
  "offers": {
-  "b61aa5728d8b37ba9": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699407",
-   "title": "[오피셜] 'PL 0명' 한국은 일본이 부럽다...다나카, 방출설 딛고 리즈 주전 확보→2029년까지 재계약",
-   "n": "속보",
-   "at": "2026-11-28T06:01:51+09:00"
-  },
   "b366f75a1c5efbeec": {
    "url": "https://www.besteleven.com/news/articleView.html?idxno=314401",
    "title": "[오피셜] 포체티노 감독 '홈 데뷔전'인데 ‘캡틴’은 훈련 불참… 브루노 페르난데스, 몸 상태 문제로 예방 차원 제외",
@@ -14532,6 +14520,12 @@
    "title": "[오피셜] 조용히 '분데스 주전' 정우영 大위기...우니온 감독 이어 단장까지 사실상 경질! 새 디렉터 체제 개혁→\"잔류 위해 모든 노력 다한다\"",
    "n": "속보",
    "at": "2026-11-29T15:31:35+09:00"
+  },
+  "b3a0f76732ef4e1b9": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699541",
+   "title": "[오피셜] ‘슈퍼스타는 다르다!’ 벼랑 끝 LAFC 구한 손흥민, MLS 사무국 주관 경기 최우수선수 선정... “우리 시즌 안 끝났어, 특별한 밤 만들겠다“",
+   "n": "속보",
+   "at": "2026-11-30T06:31:39+09:00"
   }
  },
  "proposal_log": [
@@ -14594,6 +14588,11 @@
    "at": "2026-11-29T15:31:35+09:00",
    "id": "abe1a620e1aea616",
    "title": "[오피셜] 조용히 '분데스 주전' 정우영 大위기...우니온 감독 이어 단장까지 사실상 경질! 새 디렉터 체제 개혁→\"잔류 위해 모든 노력 다한다\""
+  },
+  {
+   "at": "2026-11-30T06:31:39+09:00",
+   "id": "3a0f76732ef4e1b9",
+   "title": "[오피셜] ‘슈퍼스타는 다르다!’ 벼랑 끝 LAFC 구한 손흥민, MLS 사무국 주관 경기 최우수선수 선정... “우리 시즌 안 끝났어, 특별한 밤 만들겠다“"
   }
  ]
 }
