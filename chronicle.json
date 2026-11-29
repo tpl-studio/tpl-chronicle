@@ -14405,7 +14405,6 @@
  ],
  "updates_offset": 98137736,
  "breaking_seen": {
-  "366f75a1c5efbeec": "2026-11-28T07:18:00+09:00",
   "0f9ec54153edbf51": "2026-11-28T08:03:31+09:00",
   "59002299f9bdb2ce": "2026-11-28T08:36:47+09:00",
   "865546ecc6f03c0e": "2026-11-28T10:01:49+09:00",
@@ -14416,7 +14415,8 @@
   "d64998549236939f": "2026-11-29T07:27:23+09:00",
   "c6210cb6d04dd3d9": "2026-11-29T09:51:38+09:00",
   "abe1a620e1aea616": "2026-11-29T15:31:35+09:00",
-  "3a0f76732ef4e1b9": "2026-11-30T06:31:39+09:00"
+  "3a0f76732ef4e1b9": "2026-11-30T06:31:39+09:00",
+  "676621d113a563ab": "2026-11-30T07:41:51+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14452,15 +14452,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699505",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699505",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699541",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699541"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699541",
+  "https://www.besteleven.com/news/articleView.html?idxno=314481",
+  "https://www.besteleven.com/news/articleView.html?idxno=314481"
  ],
  "offers": {
-  "b366f75a1c5efbeec": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314401",
-   "title": "[오피셜] 포체티노 감독 '홈 데뷔전'인데 ‘캡틴’은 훈련 불참… 브루노 페르난데스, 몸 상태 문제로 예방 차원 제외",
-   "n": "속보",
-   "at": "2026-11-28T07:18:00+09:00"
-  },
   "b0f9ec54153edbf51": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699410",
    "title": "[오피셜] 무리뉴가 외면→이적설 속 레알 마드리드와 2031년까지 장기 재계약...디아스, 주전 경쟁 본격적으로 뛰어든다",
@@ -14526,6 +14522,12 @@
    "title": "[오피셜] ‘슈퍼스타는 다르다!’ 벼랑 끝 LAFC 구한 손흥민, MLS 사무국 주관 경기 최우수선수 선정... “우리 시즌 안 끝났어, 특별한 밤 만들겠다“",
    "n": "속보",
    "at": "2026-11-30T06:31:39+09:00"
+  },
+  "b676621d113a563ab": {
+   "url": "https://www.besteleven.com/news/articleView.html?idxno=314481",
+   "title": "[오피셜] 아스널전 심판 판정에 뿔난 맨시티, 공식 성명까지 냈다… “VAR 적용 과정까지 상세히 설명하라”",
+   "n": "속보",
+   "at": "2026-11-30T07:41:51+09:00"
   }
  },
  "proposal_log": [
@@ -14593,6 +14595,11 @@
    "at": "2026-11-30T06:31:39+09:00",
    "id": "3a0f76732ef4e1b9",
    "title": "[오피셜] ‘슈퍼스타는 다르다!’ 벼랑 끝 LAFC 구한 손흥민, MLS 사무국 주관 경기 최우수선수 선정... “우리 시즌 안 끝났어, 특별한 밤 만들겠다“"
+  },
+  {
+   "at": "2026-11-30T07:41:51+09:00",
+   "id": "676621d113a563ab",
+   "title": "[오피셜] 아스널전 심판 판정에 뿔난 맨시티, 공식 성명까지 냈다… “VAR 적용 과정까지 상세히 설명하라”"
   }
  ]
 }
