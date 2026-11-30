@@ -14405,7 +14405,6 @@
  ],
  "updates_offset": 98137736,
  "breaking_seen": {
-  "3bfd6d0a96bfe32b": "2026-11-28T18:36:52+09:00",
   "36a3106debf47be9": "2026-11-29T05:41:51+09:00",
   "d64998549236939f": "2026-11-29T07:27:23+09:00",
   "c6210cb6d04dd3d9": "2026-11-29T09:51:38+09:00",
@@ -14418,7 +14417,8 @@
   "276b2ae92dc46e69": "2026-11-30T14:57:03+09:00",
   "82e950c0632b6b9c": "2026-11-30T15:56:34+09:00",
   "2c96d54f63b5b8da": "2026-11-30T16:41:54+09:00",
-  "ae1c5a923f0747cf": "2026-11-30T16:41:54+09:00"
+  "ae1c5a923f0747cf": "2026-11-30T16:41:54+09:00",
+  "ad5ccf29909cc66d": "2026-12-01T05:37:23+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14466,15 +14466,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699597",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699600",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699600",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217435"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217435",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699633"
  ],
  "offers": {
-  "b3bfd6d0a96bfe32b": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699439",
-   "title": "[오피셜] 맨유 대형 악재 발생! 1000억 MF, 최소 2개월 결장…포체티노는 “의료진은 10주~12주 전망”",
-   "n": "속보",
-   "at": "2026-11-28T18:36:52+09:00"
-  },
   "b36a3106debf47be9": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699467",
    "title": "[오피셜] 이강인 초대형 악재! 로메로 없는데 '아틀레티코 수비 핵심'까지 빠진다...푸빌, 경고 누적으로 바르셀로나전 출전 불가",
@@ -14528,6 +14524,12 @@
    "title": "[오피셜] 42살 티아고 실바, 아직 은퇴 없다...플루미넨시와 2027년 재계약! 베테랑 자존심 지켜",
    "n": "속보",
    "at": "2026-11-30T16:41:54+09:00"
+  },
+  "bad5ccf29909cc66d": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
+   "title": "[오피셜] 이동국 물회오리슛 막았던 '우루과이 GK' 무슬레라, 21년 커리어 마침표...\"선수 생활 멋지게 마무리했어, 모든 분께 감사하다\"",
+   "n": "속보",
+   "at": "2026-12-01T05:37:23+09:00"
   }
  },
  "proposal_log": [
@@ -14615,6 +14617,11 @@
    "at": "2026-11-30T16:41:54+09:00",
    "id": "2c96d54f63b5b8da",
    "title": "[오피셜] 42살 티아고 실바, 아직 은퇴 없다...플루미넨시와 2027년 재계약! 베테랑 자존심 지켜"
+  },
+  {
+   "at": "2026-12-01T05:37:23+09:00",
+   "id": "ad5ccf29909cc66d",
+   "title": "[오피셜] 이동국 물회오리슛 막았던 '우루과이 GK' 무슬레라, 21년 커리어 마침표...\"선수 생활 멋지게 마무리했어, 모든 분께 감사하다\""
   }
  ],
  "weekly_sent": "2026-W49"
