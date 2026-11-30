@@ -14405,7 +14405,6 @@
  ],
  "updates_offset": 98137736,
  "breaking_seen": {
-  "419dcd5e3a60b70e": "2026-11-28T15:16:33+09:00",
   "3bfd6d0a96bfe32b": "2026-11-28T18:36:52+09:00",
   "36a3106debf47be9": "2026-11-29T05:41:51+09:00",
   "d64998549236939f": "2026-11-29T07:27:23+09:00",
@@ -14416,7 +14415,8 @@
   "7dda54297506c747": "2026-11-30T09:36:46+09:00",
   "4e75dd1cfd5c467b": "2026-11-30T10:13:03+09:00",
   "6e25b620f937ba31": "2026-11-30T14:57:03+09:00",
-  "276b2ae92dc46e69": "2026-11-30T14:57:03+09:00"
+  "276b2ae92dc46e69": "2026-11-30T14:57:03+09:00",
+  "82e950c0632b6b9c": "2026-11-30T15:56:34+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14459,15 +14459,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699553",
   "https://www.besteleven.com/news/articleView.html?idxno=314492",
   "https://www.besteleven.com/news/articleView.html?idxno=314492",
-  "https://www.besteleven.com/news/articleView.html?idxno=314489"
+  "https://www.besteleven.com/news/articleView.html?idxno=314489",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699597",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699597"
  ],
  "offers": {
-  "b419dcd5e3a60b70e": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314416",
-   "title": "[오피셜] 은퇴할 나이? 티아고 실바에게는 남 얘기… 42세 브라질 전설, 플루미넨시서 1년 더 뛴다",
-   "n": "속보",
-   "at": "2026-11-28T15:16:33+09:00"
-  },
   "b3bfd6d0a96bfe32b": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699439",
    "title": "[오피셜] 맨유 대형 악재 발생! 1000억 MF, 최소 2개월 결장…포체티노는 “의료진은 10주~12주 전망”",
@@ -14515,6 +14511,12 @@
    "title": "[오피셜] 토트넘서 손흥민 연상케 하는 ‘코너킥 직접 득점’ 터졌다… 부주장 제임스 매디슨, 멀티골로 경기 최우수 선수 선정",
    "n": "속보",
    "at": "2026-11-30T14:57:03+09:00"
+  },
+  "b82e950c0632b6b9c": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699597",
+   "title": "[오피셜] \"뮌헨전 승리 때처럼 잘하겠다\"...김민재 울렸던 동생 음바페, 형 그림자 벗어난다! 릴과 2029년까지 재계약",
+   "n": "속보",
+   "at": "2026-11-30T15:56:34+09:00"
   }
  },
  "proposal_log": [
@@ -14592,6 +14594,11 @@
    "at": "2026-11-30T14:57:03+09:00",
    "id": "6e25b620f937ba31",
    "title": "[오피셜] 토트넘서 손흥민 연상케 하는 ‘코너킥 직접 득점’ 터졌다… 부주장 제임스 매디슨, 멀티골로 경기 최우수 선수 선정"
+  },
+  {
+   "at": "2026-11-30T15:56:34+09:00",
+   "id": "82e950c0632b6b9c",
+   "title": "[오피셜] \"뮌헨전 승리 때처럼 잘하겠다\"...김민재 울렸던 동생 음바페, 형 그림자 벗어난다! 릴과 2029년까지 재계약"
   }
  ],
  "weekly_sent": "2026-W49"
