@@ -14416,7 +14416,10 @@
   "2c96d54f63b5b8da": "2026-11-30T16:41:54+09:00",
   "ae1c5a923f0747cf": "2026-11-30T16:41:54+09:00",
   "ad5ccf29909cc66d": "2026-12-01T05:37:23+09:00",
-  "874cbe3142c71b8b": "2026-12-01T10:56:37+09:00"
+  "874cbe3142c71b8b": "2026-12-01T10:56:37+09:00",
+  "5ad06cf207274ee3": "2026-12-01T12:16:38+09:00",
+  "20061a9ad756ecd6": "2026-12-01T12:16:38+09:00",
+  "c8c6859913a11af9": "2026-12-01T12:16:38+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14468,7 +14471,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217452",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217452"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217452",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699658",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699658",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217456",
+  "https://www.besteleven.com/news/articleView.html?idxno=314513"
  ],
  "offers": {
   "babe1a620e1aea616": {
@@ -14518,6 +14525,12 @@
    "title": "[공식발표] '내년 3·1절 한일전 예고' 신상우호, 2027 허렌즈컵 참가… 미국·일본·캐나다와 격돌",
    "n": "속보",
    "at": "2026-12-01T10:56:37+09:00"
+  },
+  "b5ad06cf207274ee3": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699658",
+   "title": "[오피셜] “양민혁에게 충분한 강도 보지 못했다, 훈련에서도” 공개 비판하던 감독 결국 경질…이달의 감독상 수상 39일 만에 불명예 퇴진",
+   "n": "속보",
+   "at": "2026-12-01T12:16:38+09:00"
   }
  },
  "proposal_log": [
@@ -14615,6 +14628,11 @@
    "at": "2026-12-01T10:56:37+09:00",
    "id": "874cbe3142c71b8b",
    "title": "[공식발표] '내년 3·1절 한일전 예고' 신상우호, 2027 허렌즈컵 참가… 미국·일본·캐나다와 격돌"
+  },
+  {
+   "at": "2026-12-01T12:16:38+09:00",
+   "id": "5ad06cf207274ee3",
+   "title": "[오피셜] “양민혁에게 충분한 강도 보지 못했다, 훈련에서도” 공개 비판하던 감독 결국 경질…이달의 감독상 수상 39일 만에 불명예 퇴진"
   }
  ],
  "weekly_sent": "2026-W49"
