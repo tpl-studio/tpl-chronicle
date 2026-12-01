@@ -14426,7 +14426,8 @@
   "d22fbd4c4489a667": "2026-12-01T18:41:53+09:00",
   "b346927677b4b6bf": "2026-12-01T19:41:55+09:00",
   "9b08a42009673f61": "2026-12-01T21:11:52+09:00",
-  "5f30749573d3c888": "2026-12-01T22:42:09+09:00"
+  "5f30749573d3c888": "2026-12-01T22:42:09+09:00",
+  "010763ea5c567d82": "2026-12-02T00:01:23+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14497,7 +14498,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699704"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699698"
  ],
  "offers": {
   "b3a0f76732ef4e1b9": {
@@ -14589,6 +14592,12 @@
    "title": "[오피셜] '흥민이 형 나 부활했어'...매디슨, 선덜랜드전 멀티골→PL 이주의 선수까지! 토트넘 선수로 1년 만에",
    "n": "속보",
    "at": "2026-12-01T22:42:09+09:00"
+  },
+  "b010763ea5c567d82": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
+   "title": "[오피셜] 윤도영-배승균 지도했던 '리버풀 전설' 카윗, 페네르바체 떠나 벨기에서 새 직장 구해...뢰벤 새 감독 부임",
+   "n": "속보",
+   "at": "2026-12-02T00:01:23+09:00"
   }
  },
  "proposal_log": [
@@ -14726,6 +14735,11 @@
    "at": "2026-12-01T22:42:09+09:00",
    "id": "5f30749573d3c888",
    "title": "[오피셜] '흥민이 형 나 부활했어'...매디슨, 선덜랜드전 멀티골→PL 이주의 선수까지! 토트넘 선수로 1년 만에"
+  },
+  {
+   "at": "2026-12-02T00:01:23+09:00",
+   "id": "010763ea5c567d82",
+   "title": "[오피셜] 윤도영-배승균 지도했던 '리버풀 전설' 카윗, 페네르바체 떠나 벨기에서 새 직장 구해...뢰벤 새 감독 부임"
   }
  ],
  "weekly_sent": "2026-W49",
