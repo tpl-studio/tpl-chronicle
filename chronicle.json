@@ -14427,7 +14427,8 @@
   "b346927677b4b6bf": "2026-12-01T19:41:55+09:00",
   "9b08a42009673f61": "2026-12-01T21:11:52+09:00",
   "5f30749573d3c888": "2026-12-01T22:42:09+09:00",
-  "010763ea5c567d82": "2026-12-02T00:01:23+09:00"
+  "010763ea5c567d82": "2026-12-02T00:01:23+09:00",
+  "facd0ca794da99aa": "2026-12-02T00:51:46+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14500,7 +14501,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699698"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699708"
  ],
  "offers": {
   "b3a0f76732ef4e1b9": {
@@ -14598,6 +14601,12 @@
    "title": "[오피셜] 윤도영-배승균 지도했던 '리버풀 전설' 카윗, 페네르바체 떠나 벨기에서 새 직장 구해...뢰벤 새 감독 부임",
    "n": "속보",
    "at": "2026-12-02T00:01:23+09:00"
+  },
+  "bfacd0ca794da99aa": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
+   "title": "[오피셜] 감독 도망간 스완지, 엄지성 지도할 새 감독 급하게 구했다...알렉산데르손 선임! \"높은 템포 공격 축구, 구단 철학과 부합\"",
+   "n": "속보",
+   "at": "2026-12-02T00:51:46+09:00"
   }
  },
  "proposal_log": [
@@ -14740,6 +14749,11 @@
    "at": "2026-12-02T00:01:23+09:00",
    "id": "010763ea5c567d82",
    "title": "[오피셜] 윤도영-배승균 지도했던 '리버풀 전설' 카윗, 페네르바체 떠나 벨기에서 새 직장 구해...뢰벤 새 감독 부임"
+  },
+  {
+   "at": "2026-12-02T00:51:46+09:00",
+   "id": "facd0ca794da99aa",
+   "title": "[오피셜] 감독 도망간 스완지, 엄지성 지도할 새 감독 급하게 구했다...알렉산데르손 선임! \"높은 템포 공격 축구, 구단 철학과 부합\""
   }
  ],
  "weekly_sent": "2026-W49",
