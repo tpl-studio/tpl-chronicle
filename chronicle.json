@@ -14424,7 +14424,8 @@
   "8e8d80d2078ad192": "2026-12-01T15:02:04+09:00",
   "044629a5eb963d1b": "2026-12-01T18:41:53+09:00",
   "d22fbd4c4489a667": "2026-12-01T18:41:53+09:00",
-  "b346927677b4b6bf": "2026-12-01T19:41:55+09:00"
+  "b346927677b4b6bf": "2026-12-01T19:41:55+09:00",
+  "9b08a42009673f61": "2026-12-01T21:11:52+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14491,7 +14492,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699691",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699672",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699692"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699697"
  ],
  "offers": {
   "b3a0f76732ef4e1b9": {
@@ -14571,6 +14574,12 @@
    "title": "[오피셜] '토트넘 팬들 오열'...배신의 아이콘 캠벨, PL 27번째 명예의 전당 멤버 헌액 \"난 축구를 사랑했다, 너무 영광\"",
    "n": "속보",
    "at": "2026-12-01T19:41:55+09:00"
+  },
+  "b9b08a42009673f61": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
+   "title": "'코 부상' 양민혁, 재활 중 베스테를로 감독 경질 오피셜...입지 반전 절호의 기회! 새 감독 눈에 들어야",
+   "n": "속보",
+   "at": "2026-12-01T21:11:52+09:00"
   }
  },
  "proposal_log": [
@@ -14698,6 +14707,11 @@
    "at": "2026-12-01T19:41:55+09:00",
    "id": "b346927677b4b6bf",
    "title": "[오피셜] '토트넘 팬들 오열'...배신의 아이콘 캠벨, PL 27번째 명예의 전당 멤버 헌액 \"난 축구를 사랑했다, 너무 영광\""
+  },
+  {
+   "at": "2026-12-01T21:11:52+09:00",
+   "id": "9b08a42009673f61",
+   "title": "'코 부상' 양민혁, 재활 중 베스테를로 감독 경질 오피셜...입지 반전 절호의 기회! 새 감독 눈에 들어야"
   }
  ],
  "weekly_sent": "2026-W49",
