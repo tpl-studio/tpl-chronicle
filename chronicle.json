@@ -14419,7 +14419,8 @@
   "874cbe3142c71b8b": "2026-12-01T10:56:37+09:00",
   "5ad06cf207274ee3": "2026-12-01T12:16:38+09:00",
   "20061a9ad756ecd6": "2026-12-01T12:16:38+09:00",
-  "c8c6859913a11af9": "2026-12-01T12:16:38+09:00"
+  "c8c6859913a11af9": "2026-12-01T12:16:38+09:00",
+  "c96ea1968f2776fc": "2026-12-01T12:42:02+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14475,7 +14476,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699658",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699658",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217456",
-  "https://www.besteleven.com/news/articleView.html?idxno=314513"
+  "https://www.besteleven.com/news/articleView.html?idxno=314513",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699665",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699665"
  ],
  "offers": {
   "babe1a620e1aea616": {
@@ -14531,6 +14534,12 @@
    "title": "[오피셜] “양민혁에게 충분한 강도 보지 못했다, 훈련에서도” 공개 비판하던 감독 결국 경질…이달의 감독상 수상 39일 만에 불명예 퇴진",
    "n": "속보",
    "at": "2026-12-01T12:16:38+09:00"
+  },
+  "bc96ea1968f2776fc": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699665",
+   "title": "[오피셜] ‘국가대표 윙어’ 정우영 입지 대형 변수…강등권 추락에 감독 경질→분데스리가 2시즌 연속 잔류 이끈 사령탑 선임",
+   "n": "속보",
+   "at": "2026-12-01T12:42:02+09:00"
   }
  },
  "proposal_log": [
@@ -14633,6 +14642,11 @@
    "at": "2026-12-01T12:16:38+09:00",
    "id": "5ad06cf207274ee3",
    "title": "[오피셜] “양민혁에게 충분한 강도 보지 못했다, 훈련에서도” 공개 비판하던 감독 결국 경질…이달의 감독상 수상 39일 만에 불명예 퇴진"
+  },
+  {
+   "at": "2026-12-01T12:42:02+09:00",
+   "id": "c96ea1968f2776fc",
+   "title": "[오피셜] ‘국가대표 윙어’ 정우영 입지 대형 변수…강등권 추락에 감독 경질→분데스리가 2시즌 연속 잔류 이끈 사령탑 선임"
   }
  ],
  "weekly_sent": "2026-W49"
