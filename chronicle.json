@@ -14425,7 +14425,8 @@
   "044629a5eb963d1b": "2026-12-01T18:41:53+09:00",
   "d22fbd4c4489a667": "2026-12-01T18:41:53+09:00",
   "b346927677b4b6bf": "2026-12-01T19:41:55+09:00",
-  "9b08a42009673f61": "2026-12-01T21:11:52+09:00"
+  "9b08a42009673f61": "2026-12-01T21:11:52+09:00",
+  "5f30749573d3c888": "2026-12-01T22:42:09+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14494,7 +14495,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699697"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699704"
  ],
  "offers": {
   "b3a0f76732ef4e1b9": {
@@ -14580,6 +14583,12 @@
    "title": "'코 부상' 양민혁, 재활 중 베스테를로 감독 경질 오피셜...입지 반전 절호의 기회! 새 감독 눈에 들어야",
    "n": "속보",
    "at": "2026-12-01T21:11:52+09:00"
+  },
+  "b5f30749573d3c888": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
+   "title": "[오피셜] '흥민이 형 나 부활했어'...매디슨, 선덜랜드전 멀티골→PL 이주의 선수까지! 토트넘 선수로 1년 만에",
+   "n": "속보",
+   "at": "2026-12-01T22:42:09+09:00"
   }
  },
  "proposal_log": [
@@ -14712,6 +14721,11 @@
    "at": "2026-12-01T21:11:52+09:00",
    "id": "9b08a42009673f61",
    "title": "'코 부상' 양민혁, 재활 중 베스테를로 감독 경질 오피셜...입지 반전 절호의 기회! 새 감독 눈에 들어야"
+  },
+  {
+   "at": "2026-12-01T22:42:09+09:00",
+   "id": "5f30749573d3c888",
+   "title": "[오피셜] '흥민이 형 나 부활했어'...매디슨, 선덜랜드전 멀티골→PL 이주의 선수까지! 토트넘 선수로 1년 만에"
   }
  ],
  "weekly_sent": "2026-W49",
