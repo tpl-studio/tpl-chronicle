@@ -14405,7 +14405,6 @@
  ],
  "updates_offset": 98137740,
  "breaking_seen": {
-  "3a0f76732ef4e1b9": "2026-11-30T06:31:39+09:00",
   "676621d113a563ab": "2026-11-30T07:41:51+09:00",
   "7dda54297506c747": "2026-11-30T09:36:46+09:00",
   "4e75dd1cfd5c467b": "2026-11-30T10:13:03+09:00",
@@ -14429,7 +14428,8 @@
   "5f30749573d3c888": "2026-12-01T22:42:09+09:00",
   "010763ea5c567d82": "2026-12-02T00:01:23+09:00",
   "facd0ca794da99aa": "2026-12-02T00:51:46+09:00",
-  "cc612b68d64312d4": "2026-12-02T01:42:02+09:00"
+  "cc612b68d64312d4": "2026-12-02T01:42:02+09:00",
+  "208f4e69d428fe6f": "2026-12-02T07:32:09+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14506,15 +14506,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699713",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699713"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699713",
+  "https://www.besteleven.com/news/articleView.html?idxno=314538",
+  "https://www.besteleven.com/news/articleView.html?idxno=314538"
  ],
  "offers": {
-  "b3a0f76732ef4e1b9": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699541",
-   "title": "[오피셜] ‘슈퍼스타는 다르다!’ 벼랑 끝 LAFC 구한 손흥민, MLS 사무국 주관 경기 최우수선수 선정... “우리 시즌 안 끝났어, 특별한 밤 만들겠다“",
-   "n": "속보",
-   "at": "2026-11-30T06:31:39+09:00"
-  },
   "b676621d113a563ab": {
    "url": "https://www.besteleven.com/news/articleView.html?idxno=314481",
    "title": "[오피셜] 아스널전 심판 판정에 뿔난 맨시티, 공식 성명까지 냈다… “VAR 적용 과정까지 상세히 설명하라”",
@@ -14616,6 +14612,12 @@
    "title": "[오피셜] 손흥민이 없다...2026 MLS 공식 베스트11 공개→후반기만 뛴 그리즈만은 포함! '26골 17도움' 메시도 선정",
    "n": "속보",
    "at": "2026-12-02T01:42:02+09:00"
+  },
+  "b208f4e69d428fe6f": {
+   "url": "https://www.besteleven.com/news/articleView.html?idxno=314538",
+   "title": "[오피셜] ‘풀백 0명’에 발레바·틸레만스·산투스·달로우 영입에 쏟아진 비판… ‘리그 19위’ 맨유, 캐릭 경질에 이어 윌콕스 단장과도 결별",
+   "n": "속보",
+   "at": "2026-12-02T07:32:09+09:00"
   }
  },
  "proposal_log": [
@@ -14768,6 +14770,11 @@
    "at": "2026-12-02T01:42:02+09:00",
    "id": "cc612b68d64312d4",
    "title": "[오피셜] 손흥민이 없다...2026 MLS 공식 베스트11 공개→후반기만 뛴 그리즈만은 포함! '26골 17도움' 메시도 선정"
+  },
+  {
+   "at": "2026-12-02T07:32:09+09:00",
+   "id": "208f4e69d428fe6f",
+   "title": "[오피셜] ‘풀백 0명’에 발레바·틸레만스·산투스·달로우 영입에 쏟아진 비판… ‘리그 19위’ 맨유, 캐릭 경질에 이어 윌콕스 단장과도 결별"
   }
  ],
  "weekly_sent": "2026-W49",
