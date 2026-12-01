@@ -14428,7 +14428,8 @@
   "9b08a42009673f61": "2026-12-01T21:11:52+09:00",
   "5f30749573d3c888": "2026-12-01T22:42:09+09:00",
   "010763ea5c567d82": "2026-12-02T00:01:23+09:00",
-  "facd0ca794da99aa": "2026-12-02T00:51:46+09:00"
+  "facd0ca794da99aa": "2026-12-02T00:51:46+09:00",
+  "cc612b68d64312d4": "2026-12-02T01:42:02+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14503,7 +14504,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699708"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699713",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699713"
  ],
  "offers": {
   "b3a0f76732ef4e1b9": {
@@ -14607,6 +14610,12 @@
    "title": "[오피셜] 감독 도망간 스완지, 엄지성 지도할 새 감독 급하게 구했다...알렉산데르손 선임! \"높은 템포 공격 축구, 구단 철학과 부합\"",
    "n": "속보",
    "at": "2026-12-02T00:51:46+09:00"
+  },
+  "bcc612b68d64312d4": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699713",
+   "title": "[오피셜] 손흥민이 없다...2026 MLS 공식 베스트11 공개→후반기만 뛴 그리즈만은 포함! '26골 17도움' 메시도 선정",
+   "n": "속보",
+   "at": "2026-12-02T01:42:02+09:00"
   }
  },
  "proposal_log": [
@@ -14754,6 +14763,11 @@
    "at": "2026-12-02T00:51:46+09:00",
    "id": "facd0ca794da99aa",
    "title": "[오피셜] 감독 도망간 스완지, 엄지성 지도할 새 감독 급하게 구했다...알렉산데르손 선임! \"높은 템포 공격 축구, 구단 철학과 부합\""
+  },
+  {
+   "at": "2026-12-02T01:42:02+09:00",
+   "id": "cc612b68d64312d4",
+   "title": "[오피셜] 손흥민이 없다...2026 MLS 공식 베스트11 공개→후반기만 뛴 그리즈만은 포함! '26골 17도움' 메시도 선정"
   }
  ],
  "weekly_sent": "2026-W49",
