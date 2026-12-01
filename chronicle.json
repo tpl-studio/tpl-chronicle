@@ -14423,7 +14423,8 @@
   "122f87b57ed12409": "2026-12-01T13:56:42+09:00",
   "8e8d80d2078ad192": "2026-12-01T15:02:04+09:00",
   "044629a5eb963d1b": "2026-12-01T18:41:53+09:00",
-  "d22fbd4c4489a667": "2026-12-01T18:41:53+09:00"
+  "d22fbd4c4489a667": "2026-12-01T18:41:53+09:00",
+  "b346927677b4b6bf": "2026-12-01T19:41:55+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14488,7 +14489,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699671",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699691",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699691",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699672"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699672",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699692"
  ],
  "offers": {
   "b3a0f76732ef4e1b9": {
@@ -14562,6 +14565,12 @@
    "title": "[오피셜] 2008년생 김정음, 문선민-베리발 뛰었던 스웨덴 팀 유르고르덴 입단...\"미래 자원으로서 가치 크다\"",
    "n": "속보",
    "at": "2026-12-01T18:41:53+09:00"
+  },
+  "bb346927677b4b6bf": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
+   "title": "[오피셜] '토트넘 팬들 오열'...배신의 아이콘 캠벨, PL 27번째 명예의 전당 멤버 헌액 \"난 축구를 사랑했다, 너무 영광\"",
+   "n": "속보",
+   "at": "2026-12-01T19:41:55+09:00"
   }
  },
  "proposal_log": [
@@ -14684,6 +14693,11 @@
    "at": "2026-12-01T18:41:53+09:00",
    "id": "044629a5eb963d1b",
    "title": "[오피셜] 2008년생 김정음, 문선민-베리발 뛰었던 스웨덴 팀 유르고르덴 입단...\"미래 자원으로서 가치 크다\""
+  },
+  {
+   "at": "2026-12-01T19:41:55+09:00",
+   "id": "b346927677b4b6bf",
+   "title": "[오피셜] '토트넘 팬들 오열'...배신의 아이콘 캠벨, PL 27번째 명예의 전당 멤버 헌액 \"난 축구를 사랑했다, 너무 영광\""
   }
  ],
  "weekly_sent": "2026-W49"
