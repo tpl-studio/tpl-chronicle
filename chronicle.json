@@ -14405,9 +14405,6 @@
  ],
  "updates_offset": 98137736,
  "breaking_seen": {
-  "36a3106debf47be9": "2026-11-29T05:41:51+09:00",
-  "d64998549236939f": "2026-11-29T07:27:23+09:00",
-  "c6210cb6d04dd3d9": "2026-11-29T09:51:38+09:00",
   "abe1a620e1aea616": "2026-11-29T15:31:35+09:00",
   "3a0f76732ef4e1b9": "2026-11-30T06:31:39+09:00",
   "676621d113a563ab": "2026-11-30T07:41:51+09:00",
@@ -14418,7 +14415,8 @@
   "82e950c0632b6b9c": "2026-11-30T15:56:34+09:00",
   "2c96d54f63b5b8da": "2026-11-30T16:41:54+09:00",
   "ae1c5a923f0747cf": "2026-11-30T16:41:54+09:00",
-  "ad5ccf29909cc66d": "2026-12-01T05:37:23+09:00"
+  "ad5ccf29909cc66d": "2026-12-01T05:37:23+09:00",
+  "874cbe3142c71b8b": "2026-12-01T10:56:37+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14468,27 +14466,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699600",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217435",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699633"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217452",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217452"
  ],
  "offers": {
-  "b36a3106debf47be9": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699467",
-   "title": "[오피셜] 이강인 초대형 악재! 로메로 없는데 '아틀레티코 수비 핵심'까지 빠진다...푸빌, 경고 누적으로 바르셀로나전 출전 불가",
-   "n": "속보",
-   "at": "2026-11-29T05:41:51+09:00"
-  },
-  "bd64998549236939f": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699474",
-   "title": "[오피셜] '2년 8개월 만에 A매치 출전' 정우영 날벼락!...굳건한 신뢰 보내던 루스트리넬리 감독, '11경기 승점 7점' 부진 끝에 경질→입지 변화 생기나",
-   "n": "속보",
-   "at": "2026-11-29T07:27:23+09:00"
-  },
-  "bc6210cb6d04dd3d9": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699483",
-   "title": "[오피셜] \"모로코 슈퍼 에이스\" 브라힘 디아스, 레알 마드리드와 2031년까지 재계약 공식 발표... 빅클럽 구애 거절→오직 레알뿐!",
-   "n": "속보",
-   "at": "2026-11-29T09:51:38+09:00"
-  },
   "babe1a620e1aea616": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699505",
    "title": "[오피셜] 조용히 '분데스 주전' 정우영 大위기...우니온 감독 이어 단장까지 사실상 경질! 새 디렉터 체제 개혁→\"잔류 위해 모든 노력 다한다\"",
@@ -14530,6 +14512,12 @@
    "title": "[오피셜] 이동국 물회오리슛 막았던 '우루과이 GK' 무슬레라, 21년 커리어 마침표...\"선수 생활 멋지게 마무리했어, 모든 분께 감사하다\"",
    "n": "속보",
    "at": "2026-12-01T05:37:23+09:00"
+  },
+  "b874cbe3142c71b8b": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217452",
+   "title": "[공식발표] '내년 3·1절 한일전 예고' 신상우호, 2027 허렌즈컵 참가… 미국·일본·캐나다와 격돌",
+   "n": "속보",
+   "at": "2026-12-01T10:56:37+09:00"
   }
  },
  "proposal_log": [
@@ -14622,6 +14610,11 @@
    "at": "2026-12-01T05:37:23+09:00",
    "id": "ad5ccf29909cc66d",
    "title": "[오피셜] 이동국 물회오리슛 막았던 '우루과이 GK' 무슬레라, 21년 커리어 마침표...\"선수 생활 멋지게 마무리했어, 모든 분께 감사하다\""
+  },
+  {
+   "at": "2026-12-01T10:56:37+09:00",
+   "id": "874cbe3142c71b8b",
+   "title": "[공식발표] '내년 3·1절 한일전 예고' 신상우호, 2027 허렌즈컵 참가… 미국·일본·캐나다와 격돌"
   }
  ],
  "weekly_sent": "2026-W49"
