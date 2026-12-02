@@ -14427,7 +14427,8 @@
   "facd0ca794da99aa": "2026-12-02T00:51:46+09:00",
   "cc612b68d64312d4": "2026-12-02T01:42:02+09:00",
   "208f4e69d428fe6f": "2026-12-02T07:32:09+09:00",
-  "3e908aa6e618e4fa": "2026-12-02T11:27:04+09:00"
+  "3e908aa6e618e4fa": "2026-12-02T11:27:04+09:00",
+  "3c233c8f70f1a048": "2026-12-02T12:26:47+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14508,7 +14509,9 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314538",
   "https://www.besteleven.com/news/articleView.html?idxno=314538",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217481",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217481"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217481",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699757",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699757"
  ],
  "offers": {
   "b6e25b620f937ba31": {
@@ -14618,6 +14621,12 @@
    "title": "[공식발표] “대전에서 받은 큰 사랑, 영원히 잊지 않겠습니다” 대전 영원한 맏형 오재석, 17년 현역 생활 마침표",
    "n": "속보",
    "at": "2026-12-02T11:27:04+09:00"
+  },
+  "b3c233c8f70f1a048": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699757",
+   "title": "[오피셜] 韓 국가대표 사령탑은 모레노! 대한축구협회, 2027 아시안컵까지 재계약 승인",
+   "n": "속보",
+   "at": "2026-12-02T12:26:47+09:00"
   }
  },
  "proposal_log": [
@@ -14780,6 +14789,11 @@
    "at": "2026-12-02T11:27:04+09:00",
    "id": "3e908aa6e618e4fa",
    "title": "[공식발표] “대전에서 받은 큰 사랑, 영원히 잊지 않겠습니다” 대전 영원한 맏형 오재석, 17년 현역 생활 마침표"
+  },
+  {
+   "at": "2026-12-02T12:26:47+09:00",
+   "id": "3c233c8f70f1a048",
+   "title": "[오피셜] 韓 국가대표 사령탑은 모레노! 대한축구협회, 2027 아시안컵까지 재계약 승인"
   }
  ],
  "weekly_sent": "2026-W49",
