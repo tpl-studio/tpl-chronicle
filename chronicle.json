@@ -14428,7 +14428,8 @@
   "edeca36a870b9c25": "2026-12-02T13:06:50+09:00",
   "44b229a65c2f103b": "2026-12-02T13:26:59+09:00",
   "062e120bb1ec2c31": "2026-12-02T18:21:40+09:00",
-  "67b9f0b2625958b7": "2026-12-02T23:07:19+09:00"
+  "67b9f0b2625958b7": "2026-12-02T23:07:19+09:00",
+  "a8712dba959a2bd3": "2026-12-03T04:22:04+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14521,7 +14522,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699783",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699783",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699800",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699800"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699800",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699810",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699810"
  ],
  "offers": {
   "bad5ccf29909cc66d": {
@@ -14649,6 +14652,12 @@
    "title": "[오피셜] ‘손흥민도, 부앙가도 외면받았다!’ LAFC 흥부듀오 나란히 고배...39세 득점왕 메시·18경기 22공격포인트 그리즈만 'MLS 베스트 일레븐' 입성",
    "n": "속보",
    "at": "2026-12-02T23:07:19+09:00"
+  },
+  "ba8712dba959a2bd3": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699810",
+   "title": "[오피셜] '韓 국가대표' 설영우 5경기 만에 선발 출전한다...DFB 포칼 16강서 보훔 상대로 출격!",
+   "n": "속보",
+   "at": "2026-12-03T04:22:04+09:00"
   }
  },
  "proposal_log": [
@@ -14841,6 +14850,11 @@
    "at": "2026-12-02T23:07:19+09:00",
    "id": "67b9f0b2625958b7",
    "title": "[오피셜] ‘손흥민도, 부앙가도 외면받았다!’ LAFC 흥부듀오 나란히 고배...39세 득점왕 메시·18경기 22공격포인트 그리즈만 'MLS 베스트 일레븐' 입성"
+  },
+  {
+   "at": "2026-12-03T04:22:04+09:00",
+   "id": "a8712dba959a2bd3",
+   "title": "[오피셜] '韓 국가대표' 설영우 5경기 만에 선발 출전한다...DFB 포칼 16강서 보훔 상대로 출격!"
   }
  ],
  "weekly_sent": "2026-W49",
