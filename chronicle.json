@@ -14405,11 +14405,6 @@
  ],
  "updates_offset": 98137740,
  "breaking_seen": {
-  "6e25b620f937ba31": "2026-11-30T14:57:03+09:00",
-  "276b2ae92dc46e69": "2026-11-30T14:57:03+09:00",
-  "82e950c0632b6b9c": "2026-11-30T15:56:34+09:00",
-  "2c96d54f63b5b8da": "2026-11-30T16:41:54+09:00",
-  "ae1c5a923f0747cf": "2026-11-30T16:41:54+09:00",
   "ad5ccf29909cc66d": "2026-12-01T05:37:23+09:00",
   "874cbe3142c71b8b": "2026-12-01T10:56:37+09:00",
   "5ad06cf207274ee3": "2026-12-01T12:16:38+09:00",
@@ -14431,7 +14426,8 @@
   "3c233c8f70f1a048": "2026-12-02T12:26:47+09:00",
   "32ed61d8e1daf6a2": "2026-12-02T12:32:01+09:00",
   "edeca36a870b9c25": "2026-12-02T13:06:50+09:00",
-  "44b229a65c2f103b": "2026-12-02T13:26:59+09:00"
+  "44b229a65c2f103b": "2026-12-02T13:26:59+09:00",
+  "062e120bb1ec2c31": "2026-12-02T18:21:40+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14520,27 +14516,11 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314555",
   "https://www.besteleven.com/news/articleView.html?idxno=314555",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217486",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217486"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217486",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699783",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699783"
  ],
  "offers": {
-  "b6e25b620f937ba31": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314492",
-   "title": "[오피셜] 토트넘서 손흥민 연상케 하는 ‘코너킥 직접 득점’ 터졌다… 부주장 제임스 매디슨, 멀티골로 경기 최우수 선수 선정",
-   "n": "속보",
-   "at": "2026-11-30T14:57:03+09:00"
-  },
-  "b82e950c0632b6b9c": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699597",
-   "title": "[오피셜] \"뮌헨전 승리 때처럼 잘하겠다\"...김민재 울렸던 동생 음바페, 형 그림자 벗어난다! 릴과 2029년까지 재계약",
-   "n": "속보",
-   "at": "2026-11-30T15:56:34+09:00"
-  },
-  "b2c96d54f63b5b8da": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699600",
-   "title": "[오피셜] 42살 티아고 실바, 아직 은퇴 없다...플루미넨시와 2027년 재계약! 베테랑 자존심 지켜",
-   "n": "속보",
-   "at": "2026-11-30T16:41:54+09:00"
-  },
   "bad5ccf29909cc66d": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
    "title": "[오피셜] 이동국 물회오리슛 막았던 '우루과이 GK' 무슬레라, 21년 커리어 마침표...\"선수 생활 멋지게 마무리했어, 모든 분께 감사하다\"",
@@ -14654,6 +14634,12 @@
    "title": "[공식발표] ‘알리처럼 한 골, 손흥민처럼 한 골’ 토트넘 매디슨, PL 이주의 선수 선정",
    "n": "속보",
    "at": "2026-12-02T13:26:59+09:00"
+  },
+  "b062e120bb1ec2c31": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699783",
+   "title": "[오피셜] 결국 떠난다! ‘19위 강등권 추락’ 53년만에 최악 부진 맨유, 수뇌부 개편 칼바람...월콕스 풋볼 디렉터 전격 사임",
+   "n": "속보",
+   "at": "2026-12-02T18:21:40+09:00"
   }
  },
  "proposal_log": [
@@ -14836,6 +14822,11 @@
    "at": "2026-12-02T13:26:59+09:00",
    "id": "44b229a65c2f103b",
    "title": "[공식발표] ‘알리처럼 한 골, 손흥민처럼 한 골’ 토트넘 매디슨, PL 이주의 선수 선정"
+  },
+  {
+   "at": "2026-12-02T18:21:40+09:00",
+   "id": "062e120bb1ec2c31",
+   "title": "[오피셜] 결국 떠난다! ‘19위 강등권 추락’ 53년만에 최악 부진 맨유, 수뇌부 개편 칼바람...월콕스 풋볼 디렉터 전격 사임"
   }
  ],
  "weekly_sent": "2026-W49",
