@@ -14429,7 +14429,8 @@
   "208f4e69d428fe6f": "2026-12-02T07:32:09+09:00",
   "3e908aa6e618e4fa": "2026-12-02T11:27:04+09:00",
   "3c233c8f70f1a048": "2026-12-02T12:26:47+09:00",
-  "32ed61d8e1daf6a2": "2026-12-02T12:32:01+09:00"
+  "32ed61d8e1daf6a2": "2026-12-02T12:32:01+09:00",
+  "edeca36a870b9c25": "2026-12-02T13:06:50+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14514,7 +14515,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699757",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699757",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217485",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217485"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217485",
+  "https://www.besteleven.com/news/articleView.html?idxno=314555",
+  "https://www.besteleven.com/news/articleView.html?idxno=314555"
  ],
  "offers": {
   "b6e25b620f937ba31": {
@@ -14636,6 +14639,12 @@
    "title": "[공식발표] '2027 아시안컵까지 재계약' 모레노, 韓 대표팀 정식 사령탑 승격",
    "n": "속보",
    "at": "2026-12-02T12:32:01+09:00"
+  },
+  "bedeca36a870b9c25": {
+   "url": "https://www.besteleven.com/news/articleView.html?idxno=314555",
+   "title": "[오피셜] 드디어 ‘임시’ 꼬리표 뗐다… 모레노 감독 대표팀 정식 사령탑 선임, 2027 아시안컵까지 지휘봉",
+   "n": "속보",
+   "at": "2026-12-02T13:06:50+09:00"
   }
  },
  "proposal_log": [
@@ -14808,6 +14817,11 @@
    "at": "2026-12-02T12:32:01+09:00",
    "id": "32ed61d8e1daf6a2",
    "title": "[공식발표] '2027 아시안컵까지 재계약' 모레노, 韓 대표팀 정식 사령탑 승격"
+  },
+  {
+   "at": "2026-12-02T13:06:50+09:00",
+   "id": "edeca36a870b9c25",
+   "title": "[오피셜] 드디어 ‘임시’ 꼬리표 뗐다… 모레노 감독 대표팀 정식 사령탑 선임, 2027 아시안컵까지 지휘봉"
   }
  ],
  "weekly_sent": "2026-W49",
