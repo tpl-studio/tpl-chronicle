@@ -14405,7 +14405,6 @@
  ],
  "updates_offset": 98137740,
  "breaking_seen": {
-  "ad5ccf29909cc66d": "2026-12-01T05:37:23+09:00",
   "874cbe3142c71b8b": "2026-12-01T10:56:37+09:00",
   "5ad06cf207274ee3": "2026-12-01T12:16:38+09:00",
   "20061a9ad756ecd6": "2026-12-01T12:16:38+09:00",
@@ -14429,7 +14428,8 @@
   "44b229a65c2f103b": "2026-12-02T13:26:59+09:00",
   "062e120bb1ec2c31": "2026-12-02T18:21:40+09:00",
   "67b9f0b2625958b7": "2026-12-02T23:07:19+09:00",
-  "a8712dba959a2bd3": "2026-12-03T04:22:04+09:00"
+  "a8712dba959a2bd3": "2026-12-03T04:22:04+09:00",
+  "4e9e9497e95a42eb": "2026-12-03T06:37:09+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14524,15 +14524,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699800",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699800",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699810",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699810"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699810",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699823",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699823"
  ],
  "offers": {
-  "bad5ccf29909cc66d": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699633",
-   "title": "[오피셜] 이동국 물회오리슛 막았던 '우루과이 GK' 무슬레라, 21년 커리어 마침표...\"선수 생활 멋지게 마무리했어, 모든 분께 감사하다\"",
-   "n": "속보",
-   "at": "2026-12-01T05:37:23+09:00"
-  },
   "b874cbe3142c71b8b": {
    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217452",
    "title": "[공식발표] '내년 3·1절 한일전 예고' 신상우호, 2027 허렌즈컵 참가… 미국·일본·캐나다와 격돌",
@@ -14658,6 +14654,12 @@
    "title": "[오피셜] '韓 국가대표' 설영우 5경기 만에 선발 출전한다...DFB 포칼 16강서 보훔 상대로 출격!",
    "n": "속보",
    "at": "2026-12-03T04:22:04+09:00"
+  },
+  "b4e9e9497e95a42eb": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699823",
+   "title": "[오피셜] PL, 요로 7분 퇴장 '정심 인정'...\"만장일치로 레드카드 동의\"→하워드 웹 심판 책임자 \"독립위원회와 다른 결론 나올 수 있어\"",
+   "n": "속보",
+   "at": "2026-12-03T06:37:09+09:00"
   }
  },
  "proposal_log": [
@@ -14855,6 +14857,11 @@
    "at": "2026-12-03T04:22:04+09:00",
    "id": "a8712dba959a2bd3",
    "title": "[오피셜] '韓 국가대표' 설영우 5경기 만에 선발 출전한다...DFB 포칼 16강서 보훔 상대로 출격!"
+  },
+  {
+   "at": "2026-12-03T06:37:09+09:00",
+   "id": "4e9e9497e95a42eb",
+   "title": "[오피셜] PL, 요로 7분 퇴장 '정심 인정'...\"만장일치로 레드카드 동의\"→하워드 웹 심판 책임자 \"독립위원회와 다른 결론 나올 수 있어\""
   }
  ],
  "weekly_sent": "2026-W49",
