@@ -14421,9 +14421,6 @@
  ],
  "updates_offset": 98137753,
  "breaking_seen": {
-  "5f30749573d3c888": "2026-12-01T22:42:09+09:00",
-  "010763ea5c567d82": "2026-12-02T00:01:23+09:00",
-  "facd0ca794da99aa": "2026-12-02T00:51:46+09:00",
   "cc612b68d64312d4": "2026-12-02T01:42:02+09:00",
   "208f4e69d428fe6f": "2026-12-02T07:32:09+09:00",
   "3e908aa6e618e4fa": "2026-12-02T11:27:04+09:00",
@@ -14438,7 +14435,8 @@
   "67febe00b4fb6eb6": "2026-12-03T07:07:27+09:00",
   "d599631fa603f70c": "2026-12-03T15:26:55+09:00",
   "0c0b81218f7aef36": "2026-12-03T15:31:24+09:00",
-  "b2c113f642d421ea": "2026-12-03T16:11:56+09:00"
+  "b2c113f642d421ea": "2026-12-03T16:11:56+09:00",
+  "4c40a52f7fd633ca": "2026-12-04T01:02:00+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14539,7 +14537,8 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699824",
   "https://www.besteleven.com/news/articleView.html?idxno=314589",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699858",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217565"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217565",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217571"
  ],
  "offers": {
   "b874cbe3142c71b8b": {
