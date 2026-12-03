@@ -2321,6 +2321,14 @@
     }
    ],
    "judge_krw": 0.0
+  },
+  "2026-12-03": {
+   "made": [],
+   "errors": {},
+   "_seeded": true,
+   "alerted": [
+    "run:ConnectionError:('Connection aborted.', ConnectionResetError(104, 'Connectio"
+   ]
   }
  },
  "corrections": {},
