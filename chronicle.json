@@ -14435,7 +14435,8 @@
   "ecc5affcc9697eb0": "2026-12-04T10:56:49+09:00",
   "bcc9d6255414ff3f": "2026-12-04T17:56:38+09:00",
   "58d79089f653bbd4": "2026-12-04T19:56:50+09:00",
-  "ea74b53bc2aa2043": "2026-12-04T20:27:20+09:00"
+  "ea74b53bc2aa2043": "2026-12-04T20:27:20+09:00",
+  "c6f32779fdd17887": "2026-12-04T21:36:26+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14547,7 +14548,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699937",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699937",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699938",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699938"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699938",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699940"
  ],
  "offers": {
   "b67b9f0b2625958b7": {
@@ -14585,6 +14588,12 @@
    "title": "[오피셜] '판정 피해는 아스널이 가장 많이 봤다' 아르테타, '최악 오심' 맨시티전 무승부 포함 2승 2무→11월 이달의 감독상 후보 선정",
    "n": "속보",
    "at": "2026-12-04T20:27:20+09:00"
+  },
+  "bc6f32779fdd17887": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
+   "title": "[오피셜] '이강인 살인태클에 부상' 발베르데, 레알서 33세 될 때까지 뛴다! \"재계약 합의→2031년 6월까지 남는다\"",
+   "n": "속보",
+   "at": "2026-12-04T21:36:26+09:00"
   }
  },
  "proposal_log": [
@@ -14802,6 +14811,11 @@
    "at": "2026-12-04T20:27:20+09:00",
    "id": "ea74b53bc2aa2043",
    "title": "[오피셜] '판정 피해는 아스널이 가장 많이 봤다' 아르테타, '최악 오심' 맨시티전 무승부 포함 2승 2무→11월 이달의 감독상 후보 선정"
+  },
+  {
+   "at": "2026-12-04T21:36:26+09:00",
+   "id": "c6f32779fdd17887",
+   "title": "[오피셜] '이강인 살인태클에 부상' 발베르데, 레알서 33세 될 때까지 뛴다! \"재계약 합의→2031년 6월까지 남는다\""
   }
  ],
  "weekly_sent": "2026-W49",
