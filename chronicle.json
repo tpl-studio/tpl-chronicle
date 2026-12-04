@@ -14421,11 +14421,6 @@
  ],
  "updates_offset": 98137753,
  "breaking_seen": {
-  "3e908aa6e618e4fa": "2026-12-02T11:27:04+09:00",
-  "3c233c8f70f1a048": "2026-12-02T12:26:47+09:00",
-  "32ed61d8e1daf6a2": "2026-12-02T12:32:01+09:00",
-  "edeca36a870b9c25": "2026-12-02T13:06:50+09:00",
-  "44b229a65c2f103b": "2026-12-02T13:26:59+09:00",
   "062e120bb1ec2c31": "2026-12-02T18:21:40+09:00",
   "67b9f0b2625958b7": "2026-12-02T23:07:19+09:00",
   "a8712dba959a2bd3": "2026-12-03T04:22:04+09:00",
@@ -14438,7 +14433,8 @@
   "24669f63d2a37194": "2026-12-04T06:31:38+09:00",
   "3acdc57df0f2c8f9": "2026-12-04T08:47:33+09:00",
   "3fa5c103fc1e1efe": "2026-12-04T10:12:52+09:00",
-  "ecc5affcc9697eb0": "2026-12-04T10:56:49+09:00"
+  "ecc5affcc9697eb0": "2026-12-04T10:56:49+09:00",
+  "bcc9d6255414ff3f": "2026-12-04T17:56:38+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14544,117 +14540,11 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314607",
   "https://www.besteleven.com/news/articleView.html?idxno=314610",
   "https://www.besteleven.com/news/articleView.html?idxno=314611",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217573"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217573",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217584",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217584"
  ],
  "offers": {
-  "b874cbe3142c71b8b": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217452",
-   "title": "[공식발표] '내년 3·1절 한일전 예고' 신상우호, 2027 허렌즈컵 참가… 미국·일본·캐나다와 격돌",
-   "n": "속보",
-   "at": "2026-12-01T10:56:37+09:00"
-  },
-  "b5ad06cf207274ee3": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699658",
-   "title": "[오피셜] “양민혁에게 충분한 강도 보지 못했다, 훈련에서도” 공개 비판하던 감독 결국 경질…이달의 감독상 수상 39일 만에 불명예 퇴진",
-   "n": "속보",
-   "at": "2026-12-01T12:16:38+09:00"
-  },
-  "bc96ea1968f2776fc": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699665",
-   "title": "[오피셜] ‘국가대표 윙어’ 정우영 입지 대형 변수…강등권 추락에 감독 경질→분데스리가 2시즌 연속 잔류 이끈 사령탑 선임",
-   "n": "속보",
-   "at": "2026-12-01T12:42:02+09:00"
-  },
-  "b122f87b57ed12409": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217459",
-   "title": "[공식발표] ‘압도적 득표율’ 이강인, 아시아 골든 플레이어 등극… 2위 김민재와 190점 차",
-   "n": "속보",
-   "at": "2026-12-01T13:56:42+09:00"
-  },
-  "b8e8d80d2078ad192": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699671",
-   "title": "[오피셜] 이강인, 마침내 아시아 축구 정상에 우뚝 섰다! 전 세계 83개국 기자들이 선택한 최고의 선수…김민재 2위·손흥민 11위",
-   "n": "속보",
-   "at": "2026-12-01T15:02:04+09:00"
-  },
-  "b044629a5eb963d1b": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699691",
-   "title": "[오피셜] 2008년생 김정음, 문선민-베리발 뛰었던 스웨덴 팀 유르고르덴 입단...\"미래 자원으로서 가치 크다\"",
-   "n": "속보",
-   "at": "2026-12-01T18:41:53+09:00"
-  },
-  "bb346927677b4b6bf": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699692",
-   "title": "[오피셜] '토트넘 팬들 오열'...배신의 아이콘 캠벨, PL 27번째 명예의 전당 멤버 헌액 \"난 축구를 사랑했다, 너무 영광\"",
-   "n": "속보",
-   "at": "2026-12-01T19:41:55+09:00"
-  },
-  "b9b08a42009673f61": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699697",
-   "title": "'코 부상' 양민혁, 재활 중 베스테를로 감독 경질 오피셜...입지 반전 절호의 기회! 새 감독 눈에 들어야",
-   "n": "속보",
-   "at": "2026-12-01T21:11:52+09:00"
-  },
-  "b5f30749573d3c888": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699704",
-   "title": "[오피셜] '흥민이 형 나 부활했어'...매디슨, 선덜랜드전 멀티골→PL 이주의 선수까지! 토트넘 선수로 1년 만에",
-   "n": "속보",
-   "at": "2026-12-01T22:42:09+09:00"
-  },
-  "b010763ea5c567d82": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699698",
-   "title": "[오피셜] 윤도영-배승균 지도했던 '리버풀 전설' 카윗, 페네르바체 떠나 벨기에서 새 직장 구해...뢰벤 새 감독 부임",
-   "n": "속보",
-   "at": "2026-12-02T00:01:23+09:00"
-  },
-  "bfacd0ca794da99aa": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699708",
-   "title": "[오피셜] 감독 도망간 스완지, 엄지성 지도할 새 감독 급하게 구했다...알렉산데르손 선임! \"높은 템포 공격 축구, 구단 철학과 부합\"",
-   "n": "속보",
-   "at": "2026-12-02T00:51:46+09:00"
-  },
-  "bcc612b68d64312d4": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699713",
-   "title": "[오피셜] 손흥민이 없다...2026 MLS 공식 베스트11 공개→후반기만 뛴 그리즈만은 포함! '26골 17도움' 메시도 선정",
-   "n": "속보",
-   "at": "2026-12-02T01:42:02+09:00"
-  },
-  "b208f4e69d428fe6f": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314538",
-   "title": "[오피셜] ‘풀백 0명’에 발레바·틸레만스·산투스·달로우 영입에 쏟아진 비판… ‘리그 19위’ 맨유, 캐릭 경질에 이어 윌콕스 단장과도 결별",
-   "n": "속보",
-   "at": "2026-12-02T07:32:09+09:00"
-  },
-  "b3e908aa6e618e4fa": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217481",
-   "title": "[공식발표] “대전에서 받은 큰 사랑, 영원히 잊지 않겠습니다” 대전 영원한 맏형 오재석, 17년 현역 생활 마침표",
-   "n": "속보",
-   "at": "2026-12-02T11:27:04+09:00"
-  },
-  "b3c233c8f70f1a048": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699757",
-   "title": "[오피셜] 韓 국가대표 사령탑은 모레노! 대한축구협회, 2027 아시안컵까지 재계약 승인",
-   "n": "속보",
-   "at": "2026-12-02T12:26:47+09:00"
-  },
-  "b32ed61d8e1daf6a2": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217485",
-   "title": "[공식발표] '2027 아시안컵까지 재계약' 모레노, 韓 대표팀 정식 사령탑 승격",
-   "n": "속보",
-   "at": "2026-12-02T12:32:01+09:00"
-  },
-  "bedeca36a870b9c25": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314555",
-   "title": "[오피셜] 드디어 ‘임시’ 꼬리표 뗐다… 모레노 감독 대표팀 정식 사령탑 선임, 2027 아시안컵까지 지휘봉",
-   "n": "속보",
-   "at": "2026-12-02T13:06:50+09:00"
-  },
-  "b44b229a65c2f103b": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217486",
-   "title": "[공식발표] ‘알리처럼 한 골, 손흥민처럼 한 골’ 토트넘 매디슨, PL 이주의 선수 선정",
-   "n": "속보",
-   "at": "2026-12-02T13:26:59+09:00"
-  },
   "b062e120bb1ec2c31": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699783",
    "title": "[오피셜] 결국 떠난다! ‘19위 강등권 추락’ 53년만에 최악 부진 맨유, 수뇌부 개편 칼바람...월콕스 풋볼 디렉터 전격 사임",
@@ -14678,6 +14568,12 @@
    "title": "[오피셜] PL, 요로 7분 퇴장 '정심 인정'...\"만장일치로 레드카드 동의\"→하워드 웹 심판 책임자 \"독립위원회와 다른 결론 나올 수 있어\"",
    "n": "속보",
    "at": "2026-12-03T06:37:09+09:00"
+  },
+  "bbcc9d6255414ff3f": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217584",
+   "title": "[공식발표] ‘아스널 소년가장, 전설이 되다’ 파브레가스, PL 명예의 전당 입성",
+   "n": "속보",
+   "at": "2026-12-04T17:56:38+09:00"
   }
  },
  "proposal_log": [
@@ -14880,6 +14776,11 @@
    "at": "2026-12-03T06:37:09+09:00",
    "id": "4e9e9497e95a42eb",
    "title": "[오피셜] PL, 요로 7분 퇴장 '정심 인정'...\"만장일치로 레드카드 동의\"→하워드 웹 심판 책임자 \"독립위원회와 다른 결론 나올 수 있어\""
+  },
+  {
+   "at": "2026-12-04T17:56:38+09:00",
+   "id": "bcc9d6255414ff3f",
+   "title": "[공식발표] ‘아스널 소년가장, 전설이 되다’ 파브레가스, PL 명예의 전당 입성"
   }
  ],
  "weekly_sent": "2026-W49",
