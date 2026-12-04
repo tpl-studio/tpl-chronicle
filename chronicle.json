@@ -14421,7 +14421,6 @@
  ],
  "updates_offset": 98137753,
  "breaking_seen": {
-  "062e120bb1ec2c31": "2026-12-02T18:21:40+09:00",
   "67b9f0b2625958b7": "2026-12-02T23:07:19+09:00",
   "a8712dba959a2bd3": "2026-12-03T04:22:04+09:00",
   "4e9e9497e95a42eb": "2026-12-03T06:37:09+09:00",
@@ -14434,7 +14433,8 @@
   "3acdc57df0f2c8f9": "2026-12-04T08:47:33+09:00",
   "3fa5c103fc1e1efe": "2026-12-04T10:12:52+09:00",
   "ecc5affcc9697eb0": "2026-12-04T10:56:49+09:00",
-  "bcc9d6255414ff3f": "2026-12-04T17:56:38+09:00"
+  "bcc9d6255414ff3f": "2026-12-04T17:56:38+09:00",
+  "58d79089f653bbd4": "2026-12-04T19:56:50+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14542,15 +14542,11 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314611",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217573",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217584",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217584"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217584",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699937",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699937"
  ],
  "offers": {
-  "b062e120bb1ec2c31": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699783",
-   "title": "[오피셜] 결국 떠난다! ‘19위 강등권 추락’ 53년만에 최악 부진 맨유, 수뇌부 개편 칼바람...월콕스 풋볼 디렉터 전격 사임",
-   "n": "속보",
-   "at": "2026-12-02T18:21:40+09:00"
-  },
   "b67b9f0b2625958b7": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699800",
    "title": "[오피셜] ‘손흥민도, 부앙가도 외면받았다!’ LAFC 흥부듀오 나란히 고배...39세 득점왕 메시·18경기 22공격포인트 그리즈만 'MLS 베스트 일레븐' 입성",
@@ -14574,6 +14570,12 @@
    "title": "[공식발표] ‘아스널 소년가장, 전설이 되다’ 파브레가스, PL 명예의 전당 입성",
    "n": "속보",
    "at": "2026-12-04T17:56:38+09:00"
+  },
+  "b58d79089f653bbd4": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699937",
+   "title": "[오피셜] 이강인 앞에서 훨훨 날더니...라민 야말, 햄스트링 부상으로 결국 2026년 아웃! \"연말 휴식기 끝난 뒤 1군 훈련 복귀 예상\"",
+   "n": "속보",
+   "at": "2026-12-04T19:56:50+09:00"
   }
  },
  "proposal_log": [
@@ -14781,6 +14783,11 @@
    "at": "2026-12-04T17:56:38+09:00",
    "id": "bcc9d6255414ff3f",
    "title": "[공식발표] ‘아스널 소년가장, 전설이 되다’ 파브레가스, PL 명예의 전당 입성"
+  },
+  {
+   "at": "2026-12-04T19:56:50+09:00",
+   "id": "58d79089f653bbd4",
+   "title": "[오피셜] 이강인 앞에서 훨훨 날더니...라민 야말, 햄스트링 부상으로 결국 2026년 아웃! \"연말 휴식기 끝난 뒤 1군 훈련 복귀 예상\""
   }
  ],
  "weekly_sent": "2026-W49",
