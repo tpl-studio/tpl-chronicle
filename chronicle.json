@@ -14421,7 +14421,6 @@
  ],
  "updates_offset": 98137759,
  "breaking_seen": {
-  "a8712dba959a2bd3": "2026-12-03T04:22:04+09:00",
   "4e9e9497e95a42eb": "2026-12-03T06:37:09+09:00",
   "67febe00b4fb6eb6": "2026-12-03T07:07:27+09:00",
   "d599631fa603f70c": "2026-12-03T15:26:55+09:00",
@@ -14436,7 +14435,8 @@
   "58d79089f653bbd4": "2026-12-04T19:56:50+09:00",
   "ea74b53bc2aa2043": "2026-12-04T20:27:20+09:00",
   "c6f32779fdd17887": "2026-12-04T21:36:26+09:00",
-  "d55661ada904d221": "2026-12-04T22:36:49+09:00"
+  "d55661ada904d221": "2026-12-04T22:36:49+09:00",
+  "689ab0f2125efed2": "2026-12-05T06:11:41+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14552,21 +14552,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699942"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699951"
  ],
  "offers": {
-  "b67b9f0b2625958b7": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699800",
-   "title": "[오피셜] ‘손흥민도, 부앙가도 외면받았다!’ LAFC 흥부듀오 나란히 고배...39세 득점왕 메시·18경기 22공격포인트 그리즈만 'MLS 베스트 일레븐' 입성",
-   "n": "속보",
-   "at": "2026-12-02T23:07:19+09:00"
-  },
-  "ba8712dba959a2bd3": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699810",
-   "title": "[오피셜] '韓 국가대표' 설영우 5경기 만에 선발 출전한다...DFB 포칼 16강서 보훔 상대로 출격!",
-   "n": "속보",
-   "at": "2026-12-03T04:22:04+09:00"
-  },
   "b4e9e9497e95a42eb": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699823",
    "title": "[오피셜] PL, 요로 7분 퇴장 '정심 인정'...\"만장일치로 레드카드 동의\"→하워드 웹 심판 책임자 \"독립위원회와 다른 결론 나올 수 있어\"",
@@ -14602,6 +14592,12 @@
    "title": "[오피셜] 이탈리아 이끌고 월드컵 진출 실패했었는데...'새옹지마' 가투소, 라치오 이끌고 깜짝 선두→이달의 감독상 2연속 수상",
    "n": "속보",
    "at": "2026-12-04T22:36:49+09:00"
+  },
+  "b689ab0f2125efed2": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
+   "title": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임",
+   "n": "속보",
+   "at": "2026-12-05T06:11:41+09:00"
   }
  },
  "proposal_log": [
@@ -14829,6 +14825,11 @@
    "at": "2026-12-04T22:36:49+09:00",
    "id": "d55661ada904d221",
    "title": "[오피셜] 이탈리아 이끌고 월드컵 진출 실패했었는데...'새옹지마' 가투소, 라치오 이끌고 깜짝 선두→이달의 감독상 2연속 수상"
+  },
+  {
+   "at": "2026-12-05T06:11:41+09:00",
+   "id": "689ab0f2125efed2",
+   "title": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임"
   }
  ],
  "weekly_sent": "2026-W49",
