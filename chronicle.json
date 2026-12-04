@@ -14436,7 +14436,8 @@
   "bcc9d6255414ff3f": "2026-12-04T17:56:38+09:00",
   "58d79089f653bbd4": "2026-12-04T19:56:50+09:00",
   "ea74b53bc2aa2043": "2026-12-04T20:27:20+09:00",
-  "c6f32779fdd17887": "2026-12-04T21:36:26+09:00"
+  "c6f32779fdd17887": "2026-12-04T21:36:26+09:00",
+  "d55661ada904d221": "2026-12-04T22:36:49+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14550,7 +14551,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699938",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699938",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699940"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699942"
  ],
  "offers": {
   "b67b9f0b2625958b7": {
@@ -14594,6 +14597,12 @@
    "title": "[오피셜] '이강인 살인태클에 부상' 발베르데, 레알서 33세 될 때까지 뛴다! \"재계약 합의→2031년 6월까지 남는다\"",
    "n": "속보",
    "at": "2026-12-04T21:36:26+09:00"
+  },
+  "bd55661ada904d221": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
+   "title": "[오피셜] 이탈리아 이끌고 월드컵 진출 실패했었는데...'새옹지마' 가투소, 라치오 이끌고 깜짝 선두→이달의 감독상 2연속 수상",
+   "n": "속보",
+   "at": "2026-12-04T22:36:49+09:00"
   }
  },
  "proposal_log": [
@@ -14816,6 +14825,11 @@
    "at": "2026-12-04T21:36:26+09:00",
    "id": "c6f32779fdd17887",
    "title": "[오피셜] '이강인 살인태클에 부상' 발베르데, 레알서 33세 될 때까지 뛴다! \"재계약 합의→2031년 6월까지 남는다\""
+  },
+  {
+   "at": "2026-12-04T22:36:49+09:00",
+   "id": "d55661ada904d221",
+   "title": "[오피셜] 이탈리아 이끌고 월드컵 진출 실패했었는데...'새옹지마' 가투소, 라치오 이끌고 깜짝 선두→이달의 감독상 2연속 수상"
   }
  ],
  "weekly_sent": "2026-W49",
