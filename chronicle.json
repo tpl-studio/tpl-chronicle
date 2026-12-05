@@ -14434,7 +14434,8 @@
   "ea74b53bc2aa2043": "2026-12-04T20:27:20+09:00",
   "c6f32779fdd17887": "2026-12-04T21:36:26+09:00",
   "d55661ada904d221": "2026-12-04T22:36:49+09:00",
-  "689ab0f2125efed2": "2026-12-05T06:11:41+09:00"
+  "689ab0f2125efed2": "2026-12-05T06:11:41+09:00",
+  "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14552,15 +14553,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699951"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217595"
  ],
  "offers": {
-  "b4e9e9497e95a42eb": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699823",
-   "title": "[오피셜] PL, 요로 7분 퇴장 '정심 인정'...\"만장일치로 레드카드 동의\"→하워드 웹 심판 책임자 \"독립위원회와 다른 결론 나올 수 있어\"",
-   "n": "속보",
-   "at": "2026-12-03T06:37:09+09:00"
-  },
   "bbcc9d6255414ff3f": {
    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217584",
    "title": "[공식발표] ‘아스널 소년가장, 전설이 되다’ 파브레가스, PL 명예의 전당 입성",
@@ -14596,6 +14593,12 @@
    "title": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임",
    "n": "속보",
    "at": "2026-12-05T06:11:41+09:00"
+  },
+  "bbfca34c9a7a51796": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
+   "title": "[공식발표] ‘이강인과 악연·동료와 몸싸움’ 레알 주장, 2031년까지 계약 연장한 발베르데",
+   "n": "속보",
+   "at": "2026-12-05T10:16:19+09:00"
   }
  },
  "proposal_log": [
@@ -14828,6 +14831,11 @@
    "at": "2026-12-05T06:11:41+09:00",
    "id": "689ab0f2125efed2",
    "title": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임"
+  },
+  {
+   "at": "2026-12-05T10:16:19+09:00",
+   "id": "bfca34c9a7a51796",
+   "title": "[공식발표] ‘이강인과 악연·동료와 몸싸움’ 레알 주장, 2031년까지 계약 연장한 발베르데"
   }
  ],
  "weekly_sent": "2026-W49",
