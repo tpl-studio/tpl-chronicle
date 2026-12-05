@@ -14443,7 +14443,8 @@
   "689ab0f2125efed2": "2026-12-05T06:11:41+09:00",
   "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00",
   "85ae4a9abea5534d": "2026-12-05T12:56:19+09:00",
-  "d599631fa603f70c": "2026-12-05T21:22:03+09:00"
+  "d599631fa603f70c": "2026-12-05T21:22:03+09:00",
+  "d9c32862107dd334": "2026-12-06T00:01:48+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14565,7 +14566,9 @@
   "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217601",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217601"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217601",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699989",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699989"
  ],
  "offers": {
   "bbcc9d6255414ff3f": {
@@ -14615,6 +14618,12 @@
    "title": "[공식발표] “PL 혹은 UCL 우승이 꿈” 리버풀 중원 책임질 2007년생 뇨니, 리버풀과 2032년까지 장기 재계약 체결",
    "n": "속보",
    "at": "2026-12-05T12:56:19+09:00"
+  },
+  "bd9c32862107dd334": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699989",
+   "title": "[오피셜] 포체티노 부임에도 달라진 건 없었다…참다못한 맨유 팬들 복면 쓰고 시위, 코번트리전 킥오프마저 지연",
+   "n": "속보",
+   "at": "2026-12-06T00:01:48+09:00"
   }
  },
  "proposal_log": [
@@ -14857,6 +14866,11 @@
    "at": "2026-12-05T12:56:19+09:00",
    "id": "85ae4a9abea5534d",
    "title": "[공식발표] “PL 혹은 UCL 우승이 꿈” 리버풀 중원 책임질 2007년생 뇨니, 리버풀과 2032년까지 장기 재계약 체결"
+  },
+  {
+   "at": "2026-12-06T00:01:48+09:00",
+   "id": "d9c32862107dd334",
+   "title": "[오피셜] 포체티노 부임에도 달라진 건 없었다…참다못한 맨유 팬들 복면 쓰고 시위, 코번트리전 킥오프마저 지연"
   }
  ],
  "weekly_sent": "2026-W49",
