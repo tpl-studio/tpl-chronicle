@@ -14435,7 +14435,8 @@
   "c6f32779fdd17887": "2026-12-04T21:36:26+09:00",
   "d55661ada904d221": "2026-12-04T22:36:49+09:00",
   "689ab0f2125efed2": "2026-12-05T06:11:41+09:00",
-  "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00"
+  "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00",
+  "85ae4a9abea5534d": "2026-12-05T12:56:19+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14555,7 +14556,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
   "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
-  "http://www.footballist.co.kr/news/articleView.html?idxno=217595"
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217601",
+  "http://www.footballist.co.kr/news/articleView.html?idxno=217601"
  ],
  "offers": {
   "bbcc9d6255414ff3f": {
@@ -14599,6 +14602,12 @@
    "title": "[공식발표] ‘이강인과 악연·동료와 몸싸움’ 레알 주장, 2031년까지 계약 연장한 발베르데",
    "n": "속보",
    "at": "2026-12-05T10:16:19+09:00"
+  },
+  "b85ae4a9abea5534d": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217601",
+   "title": "[공식발표] “PL 혹은 UCL 우승이 꿈” 리버풀 중원 책임질 2007년생 뇨니, 리버풀과 2032년까지 장기 재계약 체결",
+   "n": "속보",
+   "at": "2026-12-05T12:56:19+09:00"
   }
  },
  "proposal_log": [
@@ -14836,6 +14845,11 @@
    "at": "2026-12-05T10:16:19+09:00",
    "id": "bfca34c9a7a51796",
    "title": "[공식발표] ‘이강인과 악연·동료와 몸싸움’ 레알 주장, 2031년까지 계약 연장한 발베르데"
+  },
+  {
+   "at": "2026-12-05T12:56:19+09:00",
+   "id": "85ae4a9abea5534d",
+   "title": "[공식발표] “PL 혹은 UCL 우승이 꿈” 리버풀 중원 책임질 2007년생 뇨니, 리버풀과 2032년까지 장기 재계약 체결"
   }
  ],
  "weekly_sent": "2026-W49",
