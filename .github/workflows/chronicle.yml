@@ -37,6 +37,11 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.trigger }}" = "inbox" ]; then
             git fetch -q origin chronicle-state 2>/dev/null && git show origin/chronicle-state:chronicle.json > /tmp/chronicle.json 2>/dev/null || true
             python3 tools/inbox_peek.py
+          elif [ "${{ github.event.inputs.trigger }}" != "manual" ]; then
+            # 2026-12-06 대표님 '연대기 일단 끄고': 감시기가 부르는 자동 연대기(새 후보 영상)는 멈춤.
+            #   개인 봇 확인(위인 쇼츠 ✅/❌ 누름 · 직접 요청)과 손 실행(manual)은 그대로. 다시 켜려면 이 분기를 지우기(대표님 '켜줘').
+            echo "연대기 자동 제작 꺼짐(대표님 2026-12-06) — 건너뜀"
+            echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
