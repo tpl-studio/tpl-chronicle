@@ -790,7 +790,7 @@ def _make(best: dict, others: list, st: dict, d, c: dict, day: str, now: datetim
 NUM_EMO = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
 KLEAGUE = re.compile(r"K리그|K-?League|코리아컵|승강\s*PO|울산 ?HD|전북 ?현대|포항 ?스틸러스|FC ?서울|서울 이랜드|수원 ?삼성|수원 ?FC|대구 ?FC|강원 ?FC|"
                      r"광주 ?FC|제주 ?(?:SK|유나이티드)|김천 ?상무|인천 ?유나이티드|대전 ?하나|FC ?안양|경남 ?FC|충북청주|부천 ?FC|성남 ?FC|부산 ?아이파크|"
-                     r"전남 ?드래곤즈|천안 ?시티|충남아산|화성 ?FC|김포 ?FC|안산 ?그리너스|\[K-", re.I)
+                     r"전남 ?드래곤즈|천안 ?시티|충남아산|화성 ?FC|김포 ?FC|안산 ?그리너스|\[K-|김천|종합운동장|승강|\bPO\b", re.I)   # 12-06 김천 PO 기사 샘
 
 
 def due_slot(st: dict, c: dict, now: datetime) -> str:
@@ -955,7 +955,7 @@ def simple_picks(items: list[dict], st: dict, c: dict, now: datetime) -> list[di
         if sum(1 for x in out if x["kind"] == "pop") >= n_pop:
             break
         add(it, "pop")
-    for it in latest:
+    for it in ([] if pc.get("popular_only") else latest):   # 2026-12-06: popular_only 면 최신 기사로 채우지 않음
         if len(out) >= n_all:
             break
         add(it, "new")
