@@ -32,6 +32,8 @@ def main() -> int:
     try:
         if "--inbox" in sys.argv:                 # 5분마다: 개인 봇에 보낸 기사만 확인·제작
             r = A.run_inbox(log=log)
+        elif "--romano" in sys.argv:              # 감시기 호출: 로마노 HWG 만 확인 → 속보 후보(제작 안 함 · 0원)
+            r = A.run_romano(log=log)
         else:
             r = A.run_once(log=log, force="--force" in sys.argv, dry="--dry" in sys.argv)
         log(f"결과: {r.get('why')}" + (f" · 제작 제{r['made']['no']}장 {r['made']['krw']:.0f}원" if r.get("made") else ""))
