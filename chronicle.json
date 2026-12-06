@@ -14445,7 +14445,8 @@
   "24669f63d2a37194": "2026-12-06T06:36:39+09:00",
   "3acdc57df0f2c8f9": "2026-12-06T08:56:36+09:00",
   "9190fa5ed52531b0": "2026-12-06T09:21:48+09:00",
-  "3fa5c103fc1e1efe": "2026-12-06T10:17:11+09:00"
+  "3fa5c103fc1e1efe": "2026-12-06T10:17:11+09:00",
+  "c1fd4e4c1fd67099": "2026-12-06T10:42:01+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14573,7 +14574,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699997",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699997",
   "https://www.besteleven.com/news/articleView.html?idxno=314648",
-  "https://www.besteleven.com/news/articleView.html?idxno=314648"
+  "https://www.besteleven.com/news/articleView.html?idxno=314648",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700011",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700011"
  ],
  "offers": {
   "bbcc9d6255414ff3f": {
@@ -14641,6 +14644,12 @@
    "title": "[오피셜] ‘네이마르 기록까지 단 5골’… 바르셀로나 '캡틴' 하피냐, 196경기 만에 통산 100골 고지 → 이번 시즌 공식전 19경기 25골",
    "n": "속보",
    "at": "2026-12-06T09:21:48+09:00"
+  },
+  "bc1fd4e4c1fd67099": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700011",
+   "title": "[오피셜] 리버풀이 발굴한 또다른 최고의 재능! 2007년생 뇨니와 2032년까지 장기 재계약...\"최고의 구단과 동행, 자랑스럽다\"",
+   "n": "속보",
+   "at": "2026-12-06T10:42:01+09:00"
   }
  },
  "proposal_log": [
@@ -14898,6 +14907,11 @@
    "at": "2026-12-06T09:21:48+09:00",
    "id": "9190fa5ed52531b0",
    "title": "[오피셜] ‘네이마르 기록까지 단 5골’… 바르셀로나 '캡틴' 하피냐, 196경기 만에 통산 100골 고지 → 이번 시즌 공식전 19경기 25골"
+  },
+  {
+   "at": "2026-12-06T10:42:01+09:00",
+   "id": "c1fd4e4c1fd67099",
+   "title": "[오피셜] 리버풀이 발굴한 또다른 최고의 재능! 2007년생 뇨니와 2032년까지 장기 재계약...\"최고의 구단과 동행, 자랑스럽다\""
   }
  ],
  "weekly_sent": "2026-W49",
