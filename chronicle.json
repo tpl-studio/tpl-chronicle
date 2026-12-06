@@ -2337,6 +2337,11 @@
    "alerted": [
     "run:ConnectionError:('Connection aborted.', ConnectionResetError(104, 'Connectio"
    ]
+  },
+  "2026-12-06": {
+   "made": [],
+   "errors": {},
+   "_seeded": true
   }
  },
  "corrections": {},
@@ -14579,12 +14584,6 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700017"
  ],
  "offers": {
-  "bbcc9d6255414ff3f": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217584",
-   "title": "[공식발표] ‘아스널 소년가장, 전설이 되다’ 파브레가스, PL 명예의 전당 입성",
-   "n": "속보",
-   "at": "2026-12-04T17:56:38+09:00"
-  },
   "b58d79089f653bbd4": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699937",
    "title": "[오피셜] 이강인 앞에서 훨훨 날더니...라민 야말, 햄스트링 부상으로 결국 2026년 아웃! \"연말 휴식기 끝난 뒤 1군 훈련 복귀 예상\"",
@@ -14650,6 +14649,36 @@
    "title": "[오피셜] 리버풀이 발굴한 또다른 최고의 재능! 2007년생 뇨니와 2032년까지 장기 재계약...\"최고의 구단과 동행, 자랑스럽다\"",
    "n": "속보",
    "at": "2026-12-06T10:42:01+09:00"
+  },
+  "uc7c1107dafd08f7b": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700003",
+   "title": "[PL REVIEW] 포체티노 데뷔승! 맨유 드디어 이겼다...시위로 인해 지연→코벤트리 상대 3-1 승! 쿠냐 멀티골-브루노 1골 2도움 폭발",
+   "n": 1,
+   "at": "2026-12-06T18:44:19+09:00"
+  },
+  "u9514bcd7c2af4b84": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217592",
+   "title": "“먼저 세상을 떠난 아들이 함께 막아줬다” 맹활약 펼친 뮌헨 후보 골키퍼의 감격 어린 소감",
+   "n": 2,
+   "at": "2026-12-06T18:44:19+09:00"
+  },
+  "ucde849caca483159": {
+   "url": "https://www.besteleven.com/news/articleView.html?idxno=314629",
+   "title": "[B11 현장] PO에도 영향 줄까? 김천종합운동장 곳곳이 ‘함정’, 장대비로 만들어진 물웅덩이는 ‘커다란 변수’였다",
+   "n": 3,
+   "at": "2026-12-06T18:44:19+09:00"
+  },
+  "ud21d58d280356beb": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700038",
+   "title": "‘평화 주의자’ 포체티노, ‘글레이저 나가!’ 외치며 훈련장 막은 팬과 나눈 대화...“폭풍 속 구단을 사랑하는 모든 사람이 뭉쳐야 한다”",
+   "n": 4,
+   "at": "2026-12-06T18:44:19+09:00"
+  },
+  "u01654fab293a81eb": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700035",
+   "title": "우리 팀엔 야말·음바페 없다던 시메오네, 비난 쏟아지자 “내가 우리 선수 무시? 선넘지마라” 극대노",
+   "n": 5,
+   "at": "2026-12-06T18:44:19+09:00"
   }
  },
  "proposal_log": [
@@ -14912,6 +14941,31 @@
    "at": "2026-12-06T10:42:01+09:00",
    "id": "c1fd4e4c1fd67099",
    "title": "[오피셜] 리버풀이 발굴한 또다른 최고의 재능! 2007년생 뇨니와 2032년까지 장기 재계약...\"최고의 구단과 동행, 자랑스럽다\""
+  },
+  {
+   "at": "2026-12-06T18:44:19+09:00",
+   "id": "c7c1107dafd08f7b",
+   "title": "[PL REVIEW] 포체티노 데뷔승! 맨유 드디어 이겼다...시위로 인해 지연→코벤트리 상대 3-1 승! 쿠냐 멀티골-브루노 1골 2도움 폭발"
+  },
+  {
+   "at": "2026-12-06T18:44:19+09:00",
+   "id": "9514bcd7c2af4b84",
+   "title": "“먼저 세상을 떠난 아들이 함께 막아줬다” 맹활약 펼친 뮌헨 후보 골키퍼의 감격 어린 소감"
+  },
+  {
+   "at": "2026-12-06T18:44:19+09:00",
+   "id": "cde849caca483159",
+   "title": "[B11 현장] PO에도 영향 줄까? 김천종합운동장 곳곳이 ‘함정’, 장대비로 만들어진 물웅덩이는 ‘커다란 변수’였다"
+  },
+  {
+   "at": "2026-12-06T18:44:19+09:00",
+   "id": "d21d58d280356beb",
+   "title": "‘평화 주의자’ 포체티노, ‘글레이저 나가!’ 외치며 훈련장 막은 팬과 나눈 대화...“폭풍 속 구단을 사랑하는 모든 사람이 뭉쳐야 한다”"
+  },
+  {
+   "at": "2026-12-06T18:44:19+09:00",
+   "id": "01654fab293a81eb",
+   "title": "우리 팀엔 야말·음바페 없다던 시메오네, 비난 쏟아지자 “내가 우리 선수 무시? 선넘지마라” 극대노"
   }
  ],
  "weekly_sent": "2026-W49",
@@ -14936,5 +14990,46 @@
    "at": "2026-12-05T21:16:59+09:00",
    "msg_id": 878
   }
+ },
+ "proposed": {
+  "2026-12-06": [
+   "18:00"
+  ]
+ },
+ "proposal": {
+  "batch": "2026-12-06 18:00",
+  "at": "2026-12-06T18:44:19+09:00",
+  "items": [
+   {
+    "n": 1,
+    "key": "uc7c1107dafd08f7b",
+    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700003",
+    "title": "[PL REVIEW] 포체티노 데뷔승! 맨유 드디어 이겼다...시위로 인해 지연→코벤트리 상대 3-1 승! 쿠냐 멀티골-브루노 1골 2도움 폭발"
+   },
+   {
+    "n": 2,
+    "key": "u9514bcd7c2af4b84",
+    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217592",
+    "title": "“먼저 세상을 떠난 아들이 함께 막아줬다” 맹활약 펼친 뮌헨 후보 골키퍼의 감격 어린 소감"
+   },
+   {
+    "n": 3,
+    "key": "ucde849caca483159",
+    "url": "https://www.besteleven.com/news/articleView.html?idxno=314629",
+    "title": "[B11 현장] PO에도 영향 줄까? 김천종합운동장 곳곳이 ‘함정’, 장대비로 만들어진 물웅덩이는 ‘커다란 변수’였다"
+   },
+   {
+    "n": 4,
+    "key": "ud21d58d280356beb",
+    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700038",
+    "title": "‘평화 주의자’ 포체티노, ‘글레이저 나가!’ 외치며 훈련장 막은 팬과 나눈 대화...“폭풍 속 구단을 사랑하는 모든 사람이 뭉쳐야 한다”"
+   },
+   {
+    "n": 5,
+    "key": "u01654fab293a81eb",
+    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700035",
+    "title": "우리 팀엔 야말·음바페 없다던 시메오네, 비난 쏟아지자 “내가 우리 선수 무시? 선넘지마라” 극대노"
+   }
+  ]
  }
 }
