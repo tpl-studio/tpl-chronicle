@@ -14496,7 +14496,8 @@
   "af3c449b3e7474fd": "2026-12-07T00:02:50+09:00",
   "e9a9eb7faece27b5": "2026-12-07T00:13:16+09:00",
   "4c789e00287a18ab": "2026-12-07T00:33:04+09:00",
-  "999276d159453f73": "2026-12-07T02:16:38+09:00"
+  "999276d159453f73": "2026-12-07T02:16:38+09:00",
+  "39d83e5e299ff0d7": "2026-12-07T04:02:57+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14637,7 +14638,9 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314664",
   "https://www.besteleven.com/news/articleView.html?idxno=314664",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700058",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=700058"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700058",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700063",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
  ],
  "offers": {
   "b689ab0f2125efed2": {
@@ -14741,6 +14744,12 @@
    "title": "[오피셜] 18위 도약 하루 만에 원래 자리로...맨유, 선덜랜드의 타인위어 더비 승리로 다시 '19위'",
    "n": "속보",
    "at": "2026-12-07T02:16:38+09:00"
+  },
+  "b39d83e5e299ff0d7": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700063",
+   "title": "[오피셜] 바르셀로나전 부진 설욕한다…이강인, 선발 제외 전망 뒤집고 베티스전 선발 출격",
+   "n": "속보",
+   "at": "2026-12-07T04:02:57+09:00"
   }
  },
  "proposal_log": [
@@ -15053,6 +15062,11 @@
    "at": "2026-12-07T02:16:38+09:00",
    "id": "999276d159453f73",
    "title": "[오피셜] 18위 도약 하루 만에 원래 자리로...맨유, 선덜랜드의 타인위어 더비 승리로 다시 '19위'"
+  },
+  {
+   "at": "2026-12-07T04:02:57+09:00",
+   "id": "39d83e5e299ff0d7",
+   "title": "[오피셜] 바르셀로나전 부진 설욕한다…이강인, 선발 제외 전망 뒤집고 베티스전 선발 출격"
   }
  ],
  "weekly_sent": "2026-W49",
