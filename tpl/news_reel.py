@@ -28,7 +28,7 @@ SYS = ("너는 한국 축구 SNS 'TPL'의 릴스 편집자다. 기사에 적힌 
 PROMPT = """아래 기사로 10초짜리 소식 릴스 글을 만든다.
 JSON:
 {{"headline": "화면 첫 제목(한국어 8~16자, 핵심 사건)",
- "badge": "오피셜 · 속보 · HERE WE GO · 이적설 · 경기 결과 · 충격 중 하나(기사 내용에 맞게)",
+ "badge": "오피셜 · 속보 · HERE WE GO · 이적설 · 경기 결과 · 충격 · 감동 중 하나(기사 내용에 맞게 · 사연·추모·눈물·작별은 감동)",
  "key": "제목 속 가장 센 단어 하나(금색 박스로 강조)",
  "lines": ["이야기 순서대로 정확히 4줄: ① 배경(무슨 상황이었나) ② 사건(무슨 일이 있었나) ③ 사연·한마디(기사 속 본인 말이면 짧게 따옴) ④ 의미·반응 — 줄마다 한국어 22자 이내"],
  "player_en": "기사 주인공 선수 영어 이름(한 명일 때만 · 감독·구단 소식이면 빈칸)",
@@ -85,7 +85,7 @@ def write(a: dict, meter: art.Meter, log=print) -> dict:
     tags = (tags + ["#TPL", "#해외축구", "#축구", "#축구소식", "#스포츠"])
     tags = list(dict.fromkeys(tags))[:5]                                  # 해시태그 정확히 5개
     badge = str(w.get("badge") or "속보").strip()
-    badge = badge if badge in ("오피셜", "속보", "HERE WE GO", "이적설", "경기 결과", "충격") else "속보"
+    badge = badge if badge in ("오피셜", "속보", "HERE WE GO", "이적설", "경기 결과", "충격", "감동") else "속보"
     key = str(w.get("key") or "").strip()
     key = key if key and key in head else ""
     sc = [str(x) for x in (w.get("scenes_en") or [])]
@@ -143,13 +143,14 @@ def _ease(x: float) -> float:
 
 RED = (226, 38, 38)
 BEAT = 0.5                                             # 컷은 0.5초 단위(120 BPM 펑크 비트에 맞음)
+XF = 0.3                                               # 장면 사이 겹쳐 넘어가는 시간(번쩍임 대신 · 12-06)
 TOTAL = 15.0                                           # 2026-12-06 대표님: 15초(사연이 보이고 글 읽을 시간)
-T_COVER, T_END = 3.0, 2.0                              # 도입 3초(0.6초 안에 얼굴·배지·제목이 다 보이고 나머지는 읽는 시간) · 끝 2초
+T_COVER, T_END = 4.0, 2.0                              # 도입(썸네일) 4초 — 0.6초 안에 얼굴·배지·제목이 다 보이고 3.4초는 천천히 읽는 시간(12-06 대표님 '썸네일이 중요') · 끝 2초
 
 
 def line_secs(n_lines: int) -> float:
-    """줄 하나 길이 — 15초에 맞춤(4줄이면 2.5초 · 0.5초 비트 단위)."""
-    return round(((TOTAL - T_COVER - T_END) / max(1, n_lines)) * 2) / 2
+    """줄 하나 길이 — 15초에 맞춤(4줄이면 2.25초)."""
+    return round(((TOTAL - T_COVER - T_END) / max(1, n_lines)) * 4) / 4   # 0.25초(반 박자) 단위 · 4줄이면 2.25초
 
 
 def end_secs(n_lines: int) -> float:
@@ -211,7 +212,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         t = i / FPS
         if t < T_COVER:
             z = 1.28 - 0.22 * _ease(t / 0.35) - 0.04 * (t / T_COVER)          # 쾅 줌인 뒤 천천히
-            img = _flash(_zoom(cover_d, z), 0.9 - t / 0.12)                     # 첫 몇 프레임 하얗게 번쩍
+            img = _zoom(cover_d, z)                                              # 번쩍임 없음(12-06 대표님 '눈부심')
             d = ImageDraw.Draw(img)
             _badge(d, w.get("badge", "속보"), M, 150, _ease(t / 0.25))
             if w.get("outlet"):
@@ -245,9 +246,11 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         if k < len(lines):
             lt = t2 - k * T_LINE
             img = _zoom(bgs[k], 1.10 - 0.08 * (lt / T_LINE))
-            img = _flash(img, 0.75 - lt / 0.10)                                  # 컷마다 번쩍
+            if lt < XF:                                                          # 자연스럽게 겹쳐 넘어가기(0.3초)
+                prev = _zoom(cover_d, 1.02) if k == 0 else _zoom(bgs[k - 1], 1.02)
+                img = Image.blend(prev, img, _ease(lt / XF))
             d = ImageDraw.Draw(img)
-            shake = int(14 * (1 - lt / 0.18)) * (1 if i % 2 else -1) if lt < 0.18 else 0
+            shake = int(6 * (1 - lt / 0.18)) * (1 if i % 2 else -1) if lt < 0.18 else 0
             p = _ease(lt / 0.16)
             d.text((M, 150), "TPL SPORTS", font=_font(46), fill=GOLD)
             d.text((W - M - d.textlength(f"{k + 1}/{len(lines)}", font=_font(46)), 150), f"{k + 1}/{len(lines)}", font=_font(46), fill=WHITE)
@@ -269,7 +272,9 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
             yield img
             continue
         lt = t2 - len(lines) * T_LINE                                            # 끝: 표지로(처음과 이어짐)
-        img = _flash(_zoom(cover_d, 1.06 + 0.04 * (lt / t_end)), 0.6 - lt / 0.10)
+        img = _zoom(cover_d, 1.06 + 0.04 * (lt / t_end))
+        if lt < XF:
+            img = Image.blend(_zoom(bgs[-1], 1.02), img, _ease(lt / XF))
         d = ImageDraw.Draw(img)
         p = _ease(lt / 0.3)
         f = _font(150)
