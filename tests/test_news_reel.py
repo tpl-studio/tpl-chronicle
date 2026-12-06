@@ -39,7 +39,11 @@ with tempfile.TemporaryDirectory() as td:
     out = Path(td) / "r.mp4"
     sec = NR.render(b.getvalue(), w, out)
     check(out.exists() and out.stat().st_size > 10000, "영상 파일 생김")
-    check(9.5 <= sec <= 12.5, f"길이 약 10~12초({sec}초 · 줄 수에 따라)")
+    check(6.0 <= sec <= 8.5, f"길이 약 8초 이하({sec}초 · 줄 수에 따라)")
+check(w["badge"] in ("오피셜", "속보", "HERE WE GO", "이적설", "경기 결과", "충격"), "배지는 정해진 말만")
+w2 = {**w, "player_en": "Son Heung-min", "team_en": "Los Angeles FC"}
+check("Son Heung-min" in NR.cover_prompt(w2) and "no text" in NR.cover_prompt(w2).lower(), "주인공 선수가 있으면 그 선수 모습(AI 재현) 표지")
+check("Fictional person" in NR.cover_prompt({**w, "player_en": ""}), "선수가 없으면 가상 인물 표지")
 cap = NR.caption(w, ["SLAVA FUNK!"])
 check("출처: 인터풋볼" in cap and "🎵 추천 곡" in cap and cap.count("#") == 5, "게시글: 출처·추천 곡·해시태그")
 

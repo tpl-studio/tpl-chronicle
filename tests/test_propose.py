@@ -187,7 +187,7 @@ print("[10] 매시간 보고 · 실제 RSS 읽기 흐름(같은 기사가 최신
 pc = A.conf()["propose"]
 check(len(pc["times"]) == 16 and pc["times"][0] == "08:00" and pc["times"][-1] == "23:00" and pc["window_min"] < 60, "08~23시 매시간(기능)")
 real = _conf()["propose"]
-check(real["on"] and real["times"] == ["12:00"] and int(real["n"]) == 5, "실제 설정: 하루 한 번 12시 · 후보 5개(대표님 12-06)")
+check(real["on"] and real["times"] == ["09:00", "18:00"] and int(real["n"]) == 5, "실제 설정: 하루 두 번 9시·18시 · 후보 5개(대표님 12-06)")
 check(int(_conf()["daily_max"]) == 3, "하루 3편")
 check(A.due_slot({}, A.conf(), datetime(2026, 11, 28, 15, 10, tzinfo=KST)) == "15:00" and
       A.due_slot({}, A.conf(), datetime(2026, 11, 28, 3, 10, tzinfo=KST)) == "", "15:10 → 15시 회차 · 새벽 3시는 쉼")
