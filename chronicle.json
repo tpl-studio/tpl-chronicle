@@ -14486,7 +14486,8 @@
   "9190fa5ed52531b0": "2026-12-06T09:21:48+09:00",
   "3fa5c103fc1e1efe": "2026-12-06T10:17:11+09:00",
   "c1fd4e4c1fd67099": "2026-12-06T10:42:01+09:00",
-  "f601ccc1815f460f": "2026-12-06T12:51:34+09:00"
+  "f601ccc1815f460f": "2026-12-06T12:51:34+09:00",
+  "b0bc781e38eb961f": "2026-12-06T23:30:57+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14617,33 +14618,11 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314648",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700011",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700011",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=700017"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700017",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700048",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700048"
  ],
  "offers": {
-  "b58d79089f653bbd4": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699937",
-   "title": "[오피셜] 이강인 앞에서 훨훨 날더니...라민 야말, 햄스트링 부상으로 결국 2026년 아웃! \"연말 휴식기 끝난 뒤 1군 훈련 복귀 예상\"",
-   "n": "속보",
-   "at": "2026-12-04T19:56:50+09:00"
-  },
-  "bea74b53bc2aa2043": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699938",
-   "title": "[오피셜] '판정 피해는 아스널이 가장 많이 봤다' 아르테타, '최악 오심' 맨시티전 무승부 포함 2승 2무→11월 이달의 감독상 후보 선정",
-   "n": "속보",
-   "at": "2026-12-04T20:27:20+09:00"
-  },
-  "bc6f32779fdd17887": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699940",
-   "title": "[오피셜] '이강인 살인태클에 부상' 발베르데, 레알서 33세 될 때까지 뛴다! \"재계약 합의→2031년 6월까지 남는다\"",
-   "n": "속보",
-   "at": "2026-12-04T21:36:26+09:00"
-  },
-  "bd55661ada904d221": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699942",
-   "title": "[오피셜] 이탈리아 이끌고 월드컵 진출 실패했었는데...'새옹지마' 가투소, 라치오 이끌고 깜짝 선두→이달의 감독상 2연속 수상",
-   "n": "속보",
-   "at": "2026-12-04T22:36:49+09:00"
-  },
   "b689ab0f2125efed2": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
    "title": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임",
@@ -14715,6 +14694,12 @@
    "title": "우리 팀엔 야말·음바페 없다던 시메오네, 비난 쏟아지자 “내가 우리 선수 무시? 선넘지마라” 극대노",
    "n": 5,
    "at": "2026-12-06T18:44:19+09:00"
+  },
+  "bb0bc781e38eb961f": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700048",
+   "title": "[오피셜] 이강인 만나고 나니 핵심 줄줄이 쓰러진다...'햄스트링 부상' 야말 이어 페드리까지 이탈! \"오른쪽 내전근 경미한 부상\"",
+   "n": "속보",
+   "at": "2026-12-06T23:30:57+09:00"
   }
  },
  "proposal_log": [
@@ -15002,6 +14987,11 @@
    "at": "2026-12-06T18:44:19+09:00",
    "id": "01654fab293a81eb",
    "title": "우리 팀엔 야말·음바페 없다던 시메오네, 비난 쏟아지자 “내가 우리 선수 무시? 선넘지마라” 극대노"
+  },
+  {
+   "at": "2026-12-06T23:30:57+09:00",
+   "id": "b0bc781e38eb961f",
+   "title": "[오피셜] 이강인 만나고 나니 핵심 줄줄이 쓰러진다...'햄스트링 부상' 야말 이어 페드리까지 이탈! \"오른쪽 내전근 경미한 부상\""
   }
  ],
  "weekly_sent": "2026-W49",
