@@ -14444,7 +14444,8 @@
   "d9c32862107dd334": "2026-12-06T00:01:48+09:00",
   "939be2f899b527cf": "2026-12-06T06:16:40+09:00",
   "24669f63d2a37194": "2026-12-06T06:36:39+09:00",
-  "3acdc57df0f2c8f9": "2026-12-06T08:56:36+09:00"
+  "3acdc57df0f2c8f9": "2026-12-06T08:56:36+09:00",
+  "9190fa5ed52531b0": "2026-12-06T09:21:48+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14570,7 +14571,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699989",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699989",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699997",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=699997"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=699997",
+  "https://www.besteleven.com/news/articleView.html?idxno=314648",
+  "https://www.besteleven.com/news/articleView.html?idxno=314648"
  ],
  "offers": {
   "bbcc9d6255414ff3f": {
@@ -14632,6 +14635,12 @@
    "title": "'대한민국 캡틴' 손흥민 오피셜! LAFC 새 감독 선임→셀틱 역대 최악의 감독 출신...SON 부활시킬까? 양현준 잘 활용했던 기억 있어",
    "n": "속보",
    "at": "2026-12-06T06:16:40+09:00"
+  },
+  "b9190fa5ed52531b0": {
+   "url": "https://www.besteleven.com/news/articleView.html?idxno=314648",
+   "title": "[오피셜] ‘네이마르 기록까지 단 5골’… 바르셀로나 '캡틴' 하피냐, 196경기 만에 통산 100골 고지 → 이번 시즌 공식전 19경기 25골",
+   "n": "속보",
+   "at": "2026-12-06T09:21:48+09:00"
   }
  },
  "proposal_log": [
@@ -14884,6 +14893,11 @@
    "at": "2026-12-06T06:16:40+09:00",
    "id": "939be2f899b527cf",
    "title": "'대한민국 캡틴' 손흥민 오피셜! LAFC 새 감독 선임→셀틱 역대 최악의 감독 출신...SON 부활시킬까? 양현준 잘 활용했던 기억 있어"
+  },
+  {
+   "at": "2026-12-06T09:21:48+09:00",
+   "id": "9190fa5ed52531b0",
+   "title": "[오피셜] ‘네이마르 기록까지 단 5골’… 바르셀로나 '캡틴' 하피냐, 196경기 만에 통산 100골 고지 → 이번 시즌 공식전 19경기 25골"
   }
  ],
  "weekly_sent": "2026-W49",
