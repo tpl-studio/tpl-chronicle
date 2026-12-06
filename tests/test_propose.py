@@ -14,7 +14,7 @@ IB.requests_on = lambda: True   # 테스트는 연대기 중단 스위치(config
 _conf = A.conf
 _HOURLY = ["%02d:00" % h for h in range(8, 24)]
 A.conf = lambda: {**_conf(), "propose": {**_conf()["propose"], "on": True, "times": _HOURLY, "n": 3, "n_popular": 2,
-                                                          "popular_only": False, "fresh_hours": 36, "since_last_slot": False}}
+                                                          "popular_only": False, "fresh_hours": 36, "since_last_slot": False, "breaking": True}}
 # ↑ 설정에서 꺼 둬도(보류) 기능 시험은 켠 상태로 · 2026-12-06 실제 설정은 하루 1번(12:00) 5개 — 기능 시험은 예전 값으로
 
 fails = []
@@ -198,6 +198,7 @@ check(A.since_prev_slot(_rc, _n9.replace(hour=18), "18:00") == datetime(2026, 12
 check(bool(A.KLEAGUE.search("[B11 현장] PO에도 영향 줄까? 김천종합운동장")), "K리그 현장 기사 빼기")
 check(A.mood_of_title("“먼저 세상을 떠난 아들이 함께 막아줬다”") == "감동" and A.songs_for_mood(_conf(), "감동")[0].startswith("Experience"), "사연 기사 → 감동 곡 추천")
 check(A.mood_of_title("시메오네 극대노") == "공격", "논란·분노 기사 → 펑크")
+check(real.get("breaking") is False, "국내 [오피셜] 속보 끔 — 국내 기사는 9시·18시 후보로만(대표님 12-07)")
 check(A.due_slot({}, A.conf(), datetime(2026, 11, 28, 15, 10, tzinfo=KST)) == "15:00" and
       A.due_slot({}, A.conf(), datetime(2026, 11, 28, 3, 10, tzinfo=KST)) == "", "15:10 → 15시 회차 · 새벽 3시는 쉼")
 ts = (now8 - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S")
