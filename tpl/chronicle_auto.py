@@ -910,12 +910,26 @@ def propose(st: dict, d, c: dict, now: datetime, slot: str, log=print) -> dict:
     return {"why": f"후보 보고 {slot}: {len(picks)}개"}
 
 
-def simple_picks(items: list[dict], st: dict, c: dict, now: datetime) -> list[dict]:
+def since_prev_slot(c: dict, now: datetime, slot: str = "") -> datetime | None:
+    """2026-12-06 대표님: 9시 후보 = 전날 18시 이후 기사 · 18시 후보 = 그날 9시 이후 기사(앞 회차 시각부터)."""
+    times = sorted(str(t) for t in ((c.get("propose") or {}).get("times") or []))
+    if not times or not slot or slot not in times:
+        return None
+    i = times.index(slot)
+    h, mi = map(int, times[i - 1].split(":"))
+    prev = now.replace(hour=h, minute=mi, second=0, microsecond=0)
+    if i == 0:                                       # 첫 회차(9시) → 전날 마지막 회차(18시)
+        prev -= timedelta(days=1)
+    return prev
+
+
+def simple_picks(items: list[dict], st: dict, c: dict, now: datetime, slot: str = "") -> list[dict]:
     """매체 '최근 인기기사' 순위 그대로 + 최신 기사(시간 역순). AI 점수 없음(비용 0).
     빼는 것: 범죄·사망·심각한 부상·사생활·18세 미만(안전 규칙) · K리그(위에서) · 최근 48시간에 보낸 같은 소식(비슷한 제목 포함)."""
     pc = c.get("propose") or {}
     pop_feeds = {f["name"] for f in c.get("feeds", []) if f.get("popular")}
     fresh = float(pc.get("fresh_hours", 36))
+    since = since_prev_slot(c, now, slot) if pc.get("since_last_slot") else None
     lim48 = (now - timedelta(hours=48)).isoformat()
     shown = [p for p in st.get("proposal_log", []) if p.get("at", "") >= lim48]
     shown_ids = {p.get("id") for p in shown}
@@ -926,7 +940,10 @@ def simple_picks(items: list[dict], st: dict, c: dict, now: datetime) -> list[di
         if F.EXCL.search(t) or FD.is_personal(t) or Q.is_minor(t) or NOT_FOOT.search(it.get("title", "")):
             return False
         try:
-            if (now - datetime.fromisoformat(it.get("published", ""))).total_seconds() / 3600 > fresh:
+            pub = datetime.fromisoformat(it.get("published", ""))
+            if since is not None and pub < since:
+                return False
+            if since is None and (now - pub).total_seconds() / 3600 > fresh:
                 return False
         except (TypeError, ValueError):
             return False
@@ -1135,7 +1152,7 @@ def check_breaking(st: dict, d, c: dict, now: datetime, log=print) -> int:
 
 
 def propose_simple(st: dict, d, c: dict, now: datetime, slot: str, items: list[dict], log=print) -> dict:
-    picks = simple_picks(items, st, c, now)
+    picks = simple_picks(items, st, c, now, slot)
     if not picks:
         say(f"📋 연대기 후보 ({slot}) — 새로 보낼 기사가 없어요. 만들고 싶은 기사가 있으면 링크를 보내 주세요.")
         save_state(d, st, f"chronicle propose {slot} none")
