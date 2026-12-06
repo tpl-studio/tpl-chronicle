@@ -33,7 +33,7 @@ n_popular = 5                          # 2026-12-06 대표님 '인기 기사만'
 popular_only = true                    # 최신 기사로 채우지 않음(인기가 모자라면 모자란 대로)
 fresh_hours = 15                       # (회차 시각을 모를 때만) 이 시간 안 기사
 since_last_slot = true                 # 2026-12-06 대표님: 9시 후보 = 전날 18시 이후 · 18시 후보 = 그날 9시 이후 기사
-breaking = true                        # 2026-11-28 05:31 대표님: 매시간 후보는 보류, 오피셜·HERE WE GO 만 5분 안에 바로 후보(버튼) — 밤에도(소리 없이)
+breaking = false                       # 2026-12-07 대표님: 국내 [오피셜] 속보는 끔 — 국내 기사는 9시·18시 후보로만 · 아무 때나 오는 건 로마노 HWG 만(run_romano)
 breaking_only = "official"             # official = 오피셜·HERE WE GO 만 · all = 경질·사임·속보 등까지
 breaking_hours = 3                     # 올라온 지 이 시간 안 기사만 속보로
 times = ["09:00", "18:00"]             # 2026-12-06 대표님: 하루 두 번(9시 밤새 경기 결과 · 18시 이적·오피셜) 후보 5개씩
