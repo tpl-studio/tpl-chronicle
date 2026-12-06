@@ -14425,12 +14425,13 @@
   },
   {
    "at": "2026-12-05T21:16:45+09:00",
-   "status": "approved",
+   "status": "skipped",
    "key": "b689ab0f2125efed2",
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
    "file_id": "",
    "note": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임",
-   "proposal": "속보"
+   "proposal": "속보",
+   "skip_note": "12-06 대표님 시험은 1편만 — 어제(중단 중) 누른 요청은 건너뜀"
   },
   {
    "at": "2026-12-06T18:46:42+09:00",
