@@ -90,28 +90,13 @@ def _models(key: str) -> list[str]:
 
 
 def text_model(key: str) -> str:
-    if not _TM:
-        m = os.environ.get("GEMINI_TEXT_MODEL", "").strip()
-        if not m:
-            names = [n for n, _ in _models(key)]
-            flash = [n for n in names if re.match(r"gemini-[\d.]+-flash$", n)] or \
-                    [n for n in names if "flash" in n and not re.search(r"image|tts|lite|live|audio|exp|preview", n)]
-            ver = lambda n: [int(x) for x in (re.search(r"gemini-([\d.]+)", n) or [0, "0"])[1].split(".") if x]  # noqa: E731
-            m = max(flash, key=ver) if flash else "gemini-2.5-flash"
-        _TM.append(m)
-    return _TM[0]
+    # 2026-12-06 대표님 '싼 모델로 전부': 가장 새 모델 자동 선택 대신 고정(바꾸려면 GEMINI_TEXT_MODEL)
+    return os.environ.get("GEMINI_TEXT_MODEL", "").strip() or "gemini-2.5-flash"
 
 
 def image_model(key: str) -> str:
-    if not _IM:
-        m = os.environ.get("GEMINI_IMAGE_MODEL", "").strip()
-        if not m:
-            ms = [(n, d) for n, d in _models(key) if "image" in n]
-            hit = [n for n, d in ms if re.search(r"nano\s*banana\s*2\.1", d, re.I)]
-            pref = ["gemini-3.2-flash-image", "gemini-3.1-flash-image", "gemini-3-pro-image", "gemini-2.5-flash-image"]
-            m = hit[0] if hit else next((n for p in pref for n, _ in ms if n.startswith(p)), "gemini-3.1-flash-image-preview")
-        _IM.append(m)
-    return _IM[0]
+    # 2026-12-06 대표님 '싼 모델로 전부': 장당 약 55원 모델 고정(바꾸려면 GEMINI_IMAGE_MODEL)
+    return os.environ.get("GEMINI_IMAGE_MODEL", "").strip() or "gemini-2.5-flash-image"
 
 
 def ask_json(system: str, prompt: str, meter: Meter, what: str, temperature: float = 0.8) -> dict:
