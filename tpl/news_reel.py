@@ -227,7 +227,9 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
                 kpos = s_.find(key) if key else -1
                 if kpos >= 0 and shown >= cnt + kpos + len(key):
                     kx = M + d.textlength(s_[:kpos], font=f)
-                    d.rectangle([kx - 10, y + 6, kx + d.textlength(key, font=f) + 10, y + lh - 2], fill=GOLD)
+                    bx = d.textbbox((kx, y), key, font=f)            # 실제 글자 테두리에 딱 맞게(12-06 대표님 '칼각')
+                    px = py = max(6, f.size // 14)                    # 위·아래·좌·우 같은 여백
+                    d.rectangle([bx[0] - px, bx[1] - py, bx[2] + px, bx[3] + py], fill=GOLD)
                 for ci, ch in enumerate(s_):
                     if cnt >= shown:
                         break
