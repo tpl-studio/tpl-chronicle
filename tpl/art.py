@@ -91,7 +91,7 @@ def _models(key: str) -> list[str]:
 
 def text_model(key: str) -> str:
     # 2026-12-06 대표님 '싼 모델로 전부': 가장 새 모델 자동 선택 대신 고정(바꾸려면 GEMINI_TEXT_MODEL)
-    return os.environ.get("GEMINI_TEXT_MODEL", "").strip() or "gemini-2.5-flash"
+    return os.environ.get("GEMINI_TEXT_MODEL", "").strip() or "gemini-3.5-flash-lite"   # 2.5-flash 종료 일정(12-06)
 
 
 def image_model(key: str) -> str:
