@@ -2349,6 +2349,16 @@
      "transfer": false,
      "request": true,
      "news": true
+    },
+    {
+     "at": "2026-12-06T19:11:41+09:00",
+     "tier": 2,
+     "subject": "울라이히, 아들 추모와 승리",
+     "team": "",
+     "rumor": false,
+     "transfer": false,
+     "request": true,
+     "news": true
     }
    ],
    "errors": {},
@@ -14455,7 +14465,7 @@
   },
   {
    "at": "2026-12-06T19:08:27+09:00",
-   "status": "approved",
+   "status": "done",
    "key": "u9514bcd7c2af4b84-15s",
    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217592",
    "file_id": "",
@@ -15062,5 +15072,5 @@
    }
   ]
  },
- "news_next": 2
+ "news_next": 3
 }
