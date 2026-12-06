@@ -1,5 +1,6 @@
 """연대기 직접 요청(개인 봇 기사) · 자동은 로마노 HWG 만 — 네트워크·API 없음(2026-11-26).  python tests/test_inbox.py"""
 import os
+os.environ.setdefault("TPL_NEWS_REEL", "0")   # 이 파일은 연대기 제작 경로 시험(기사 릴스는 test_news_reel.py)
 import sys
 from datetime import datetime
 from pathlib import Path
