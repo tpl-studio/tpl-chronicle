@@ -30,7 +30,7 @@ JSON:
 {{"headline": "화면 첫 제목(한국어 8~16자, 핵심 사건)",
  "badge": "오피셜 · 속보 · HERE WE GO · 이적설 · 경기 결과 · 충격 중 하나(기사 내용에 맞게)",
  "key": "제목 속 가장 센 단어 하나(금색 박스로 강조)",
- "lines": ["핵심 사실(한국어 16자 이내, 짧고 세게) — 단순 속보·경기 결과는 3줄, 이적 배경·논란처럼 설명이 필요하면 4~5줄"],
+ "lines": ["이야기 순서대로 정확히 4줄: ① 배경(무슨 상황이었나) ② 사건(무슨 일이 있었나) ③ 사연·한마디(기사 속 본인 말이면 짧게 따옴) ④ 의미·반응 — 줄마다 한국어 22자 이내"],
  "player_en": "기사 주인공 선수 영어 이름(한 명일 때만 · 감독·구단 소식이면 빈칸)",
  "team_en": "그 선수가 지금 뛰는 팀 영어 이름(기사에 있으면)",
  "scenes_en": ["줄마다 그 줄을 상징하는 사람 얼굴 없는 장면(영어 15단어 이내, 예: net bulging after a late winner under floodlights) — lines 와 같은 개수"],
@@ -68,12 +68,15 @@ def write(a: dict, meter: art.Meter, log=print) -> dict:
         log(f"  [기사 릴스] Groq 실패({type(e).__name__}) → Gemini 글")
         w = art.ask_json(SYS, p, meter, "기사 릴스 글", temperature=0.4)
     src = f"{a.get('title', '')} {a.get('text', '')}"
-    head = re.sub(r"\s+", " ", str(w.get("headline") or a.get("title") or "")).strip()[:18]
+    head = re.sub(r"\s+", " ", str(w.get("headline") or a.get("title") or "")).strip()
+    if len(head) > 18:                                       # 글자 수로 중간에 자르지 않고 단어 단위로(12-06 '…후 골키퍼' 잘림)
+        cut = head[:18].rfind(" ")
+        head = head[:cut] if cut >= 8 else head[:18]
     if not grounded(head, src):
         head = re.sub(r"\d+(?:[.,:]\d+)?", "", head).strip() or "오늘의 소식"
-    lines = [re.sub(r"\s+", " ", str(x)).strip()[:22] for x in (w.get("lines") or []) if str(x).strip()]
+    lines = [re.sub(r"\s+", " ", str(x)).strip()[:26] for x in (w.get("lines") or []) if str(x).strip()]
     dropped = [x for x in lines if not grounded(x, src)]
-    lines = [x for x in lines if grounded(x, src)][:5]   # 2026-12-06 대표님: 기사에 따라 3~5줄(8·10·12초)
+    lines = [x for x in lines if grounded(x, src)][:4]   # 2026-12-06 대표님: 사연이 보이게 4줄 · 15초
     if dropped:
         log(f"  [기사 릴스] 기사에 없는 숫자라 뺀 줄: {dropped}")
     if not lines:
@@ -140,15 +143,18 @@ def _ease(x: float) -> float:
 
 RED = (226, 38, 38)
 BEAT = 0.5                                             # 컷은 0.5초 단위(120 BPM 펑크 비트에 맞음)
-T_COVER, T_LINE, T_END = 2.0, 1.5, 1.5                 # 기본 8초(3줄)
+TOTAL = 15.0                                           # 2026-12-06 대표님: 15초(사연이 보이고 글 읽을 시간)
+T_COVER, T_END = 3.0, 2.0                              # 도입 3초(0.6초 안에 얼굴·배지·제목이 다 보이고 나머지는 읽는 시간) · 끝 2초
+
+
+def line_secs(n_lines: int) -> float:
+    """줄 하나 길이 — 15초에 맞춤(4줄이면 2.5초 · 0.5초 비트 단위)."""
+    return round(((TOTAL - T_COVER - T_END) / max(1, n_lines)) * 2) / 2
 
 
 def end_secs(n_lines: int) -> float:
-    """끝 장면 길이 — 전체가 펑크 곡 마디(120 BPM · 1마디 2초)에 딱 떨어지게: 3줄 8초 · 4줄 10초 · 5줄 12초(대표님 12-06)."""
-    body = T_COVER + T_LINE * n_lines
-    target = 8.0 if n_lines <= 3 else 10.0 if n_lines == 4 else 12.0
-    return max(T_END, target - body)
-NUM_RX = re.compile(r"\d+(?:[.,:\-]\d+)?\s*(?:억|만|골|위|경기|년|분|%|유로|파운드|호골|번째)?")
+    return TOTAL - T_COVER - line_secs(n_lines) * n_lines
+NUM_RX = re.compile(r"\d+(?:[.,:\-]\d+)?\s*(?:억|만|골|위|경기|년|분|%|유로|파운드|호골|번째|개|번|회|명|도움|세)?")
 
 
 def _cover_fit(img: Image.Image) -> Image.Image:
@@ -195,6 +201,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         sc = (scenes or [None] * len(lines))[k] if scenes and k < len(scenes) else None
         b = _cover_fit(sc) if sc is not None else base.filter(ImageFilter.GaussianBlur(26))
         bgs.append(Image.blend(_shade(b, int(H * 0.25), 235), Image.new("RGB", (W, H), BLACK), 0.30))
+    T_LINE = line_secs(len(lines))
     t_end = end_secs(len(lines))
     total = T_COVER + T_LINE * len(lines) + t_end
     n = int(round(total * FPS))
@@ -212,7 +219,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
             f, ls = _fit(d, head, W - 2 * M, 140, 90)
             lh = int(f.size * 1.16)
             y0 = int(H * 0.56) - lh * len(ls) // 2
-            shown = int(len(head) * _ease((t - 0.15) / 0.55)) if t > 0.15 else 0   # 한 글자씩
+            shown = int(len(head) * _ease((t - 0.10) / 0.45)) if t > 0.10 else len(head) * 0   # 한 글자씩(0.6초 안에 다 보임 → 나머지는 읽는 시간)
             cnt = 0
             for r_, s_ in enumerate(ls):
                 x = M
@@ -252,7 +259,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
                 fn2 = _font(max(40, int(fn.size * sc_)))
                 d.text((M + shake, int(H * 0.30)), num, font=fn2, fill=GOLD)
                 ytxt = int(H * 0.30) + int(fn.size * 1.05)
-            f, ls = _fit(d, line, W - 2 * M, 112, 76)
+            f, ls = _fit(d, line, W - 2 * M, 104, 70, max_lines=3)   # 줄이 길어도 글자가 잘리지 않게 3줄까지
             lh = int(f.size * 1.18)
             fs = _font(max(30, int(f.size * (1.3 - 0.3 * p))))
             for j_, s_ in enumerate(ls):
