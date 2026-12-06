@@ -2,7 +2,7 @@
 # 코드: cardnews/hot_reel/chronicle_auto.py · 규칙: prompts/tpl_chronicle_style.md
 
 auto_on = false                 # 2026-11-28 20:25 대표님 "연대기 컨텐츠 일단 중단" — 다시 켜려면 true (예전: Cloudflare 감시 → Actions)
-requests_on = false             # 2026-11-28 같은 지시: 개인 봇 기사 요청·다시 만들기도 중단(위인 쇼츠 ✅/❌ 버튼은 그대로 받음) — 다시 켜려면 true
+requests_on = true              # 2026-12-06 대표님: 기사 릴스로 다시 받음(버튼·링크·캡처) — 끄려면 false
 daily_max = 3                   # 하루 최대 3편(2026-12-06 대표님 '기사 릴스 하루 세 개' · 넘으면 물어봄)
 news_cap_krw = 150              # 기사 릴스 1편 상한(표지 Gemini 1장 약 57원 + 글)
 rumor_max = 1                   # 비이적 루머는 하루 1편
@@ -29,8 +29,10 @@ video_cap_krw = 400             # 1편 400원 넘으면 멈춤(2026-11-26: 연�
 [propose]
 on = true                              # 2026-12-06 대표님: 하루 한 번 해외축구 핫이슈 후보 5개 → 버튼으로 3개 골라 기사 릴스
 mode = "simple"                        # 2026-11-28 대표님: simple = 매체 인기순·최신순 그대로(AI 점수 없음·비용 0) · score = 터질 각 점수로 고르기
-n_popular = 3                          # simple: 후보 5개 중 인기기사 3개 + 최신 2개(모자라면 서로 채움)
-fresh_hours = 36                       # simple: 이 시간 안 기사만
+n_popular = 5                          # 2026-12-06 대표님 '인기 기사만': 5개 모두 매체 인기기사(많이 본 기사)
+popular_only = true                    # 최신 기사로 채우지 않음(인기가 모자라면 모자란 대로)
+fresh_hours = 15                       # (회차 시각을 모를 때만) 이 시간 안 기사
+since_last_slot = true                 # 2026-12-06 대표님: 9시 후보 = 전날 18시 이후 · 18시 후보 = 그날 9시 이후 기사
 breaking = true                        # 2026-11-28 05:31 대표님: 매시간 후보는 보류, 오피셜·HERE WE GO 만 5분 안에 바로 후보(버튼) — 밤에도(소리 없이)
 breaking_only = "official"             # official = 오피셜·HERE WE GO 만 · all = 경질·사임·속보 등까지
 breaking_hours = 3                     # 올라온 지 이 시간 안 기사만 속보로

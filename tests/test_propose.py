@@ -13,7 +13,8 @@ from tpl import chronicle_auto as A, inbox as IB, quality as Q  # noqa: E402
 IB.requests_on = lambda: True   # 테스트는 연대기 중단 스위치(config requests_on)와 상관없이 받기 기능을 검사
 _conf = A.conf
 _HOURLY = ["%02d:00" % h for h in range(8, 24)]
-A.conf = lambda: {**_conf(), "propose": {**_conf()["propose"], "on": True, "times": _HOURLY, "n": 3, "n_popular": 2}}
+A.conf = lambda: {**_conf(), "propose": {**_conf()["propose"], "on": True, "times": _HOURLY, "n": 3, "n_popular": 2,
+                                                          "popular_only": False, "fresh_hours": 36, "since_last_slot": False}}
 # ↑ 설정에서 꺼 둬도(보류) 기능 시험은 켠 상태로 · 2026-12-06 실제 설정은 하루 1번(12:00) 5개 — 기능 시험은 예전 값으로
 
 fails = []
@@ -189,6 +190,12 @@ check(len(pc["times"]) == 16 and pc["times"][0] == "08:00" and pc["times"][-1] =
 real = _conf()["propose"]
 check(real["on"] and real["times"] == ["09:00", "18:00"] and int(real["n"]) == 5, "실제 설정: 하루 두 번 9시·18시 · 후보 5개(대표님 12-06)")
 check(int(_conf()["daily_max"]) == 3, "하루 3편")
+check(real.get("popular_only") and int(real["n_popular"]) == 5 and real.get("since_last_slot"), "인기기사만 5개 · 앞 회차 이후 기사(대표님 12-06)")
+_rc = _conf()
+_n9 = datetime(2026, 12, 7, 9, 5, tzinfo=KST)
+check(A.since_prev_slot(_rc, _n9, "09:00") == datetime(2026, 12, 6, 18, 0, tzinfo=KST), "9시 후보 = 전날 18시 이후")
+check(A.since_prev_slot(_rc, _n9.replace(hour=18), "18:00") == datetime(2026, 12, 7, 9, 0, tzinfo=KST), "18시 후보 = 그날 9시 이후")
+check(bool(A.KLEAGUE.search("[B11 현장] PO에도 영향 줄까? 김천종합운동장")), "K리그 현장 기사 빼기")
 check(A.due_slot({}, A.conf(), datetime(2026, 11, 28, 15, 10, tzinfo=KST)) == "15:00" and
       A.due_slot({}, A.conf(), datetime(2026, 11, 28, 3, 10, tzinfo=KST)) == "", "15:10 → 15시 회차 · 새벽 3시는 쉼")
 ts = (now8 - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S")
