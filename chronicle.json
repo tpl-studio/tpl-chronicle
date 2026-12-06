@@ -14493,7 +14493,8 @@
   "c1fd4e4c1fd67099": "2026-12-06T10:42:01+09:00",
   "f601ccc1815f460f": "2026-12-06T12:51:34+09:00",
   "b0bc781e38eb961f": "2026-12-06T23:30:57+09:00",
-  "af3c449b3e7474fd": "2026-12-07T00:02:50+09:00"
+  "af3c449b3e7474fd": "2026-12-07T00:02:50+09:00",
+  "e9a9eb7faece27b5": "2026-12-07T00:13:16+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14628,7 +14629,9 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700048",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700048",
   "https://www.besteleven.com/news/articleView.html?idxno=314663",
-  "https://www.besteleven.com/news/articleView.html?idxno=314663"
+  "https://www.besteleven.com/news/articleView.html?idxno=314663",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700050",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700050"
  ],
  "offers": {
   "b689ab0f2125efed2": {
@@ -14714,6 +14717,12 @@
    "title": "[오피셜] EPL 사무국, ‘맨시티 사건’ 관련 ‘958쪽 결정문’ 공개… 구단주 자금 8억 3,069만 파운드를 후원 수입으로→ 만치니 급료 관련 논란·허위 진술까지, 항소 결론은 새해 전망",
    "n": "속보",
    "at": "2026-12-07T00:02:50+09:00"
+  },
+  "be9a9eb7faece27b5": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700050",
+   "title": "[오피셜] '114건 유죄 판결' 맨체스터 시티, 완전 결백 주장...\"판결에 중대한 오류 있다, 스폰서십 지급은 PL 규정상 허용\"",
+   "n": "속보",
+   "at": "2026-12-07T00:13:16+09:00"
   }
  },
  "proposal_log": [
@@ -15011,6 +15020,11 @@
    "at": "2026-12-07T00:02:50+09:00",
    "id": "af3c449b3e7474fd",
    "title": "[오피셜] EPL 사무국, ‘맨시티 사건’ 관련 ‘958쪽 결정문’ 공개… 구단주 자금 8억 3,069만 파운드를 후원 수입으로→ 만치니 급료 관련 논란·허위 진술까지, 항소 결론은 새해 전망"
+  },
+  {
+   "at": "2026-12-07T00:13:16+09:00",
+   "id": "e9a9eb7faece27b5",
+   "title": "[오피셜] '114건 유죄 판결' 맨체스터 시티, 완전 결백 주장...\"판결에 중대한 오류 있다, 스폰서십 지급은 PL 규정상 허용\""
   }
  ],
  "weekly_sent": "2026-W49",
