@@ -1304,6 +1304,8 @@ def make_news(r: dict, st: dict, d, c: dict, now: datetime, made: list, log=prin
     a = IB.read_url(r["url"]) if r.get("url") else IB.read_image(r["file_id"], tok)
     if not (a.get("title") or a.get("text")):
         raise RuntimeError("기사 글을 읽지 못했어요")
+    if str(r.get("key", "")).startswith("r"):              # 로마노 HWG 후보 → 배지 HERE WE GO 가 되게 알려 줌
+        a = {**a, "title": "[HERE WE GO · 로마노 확정] " + str(a.get("title", ""))}
     m = art.Meter(cap=float(c.get("news_cap_krw", 150)))
     n = int(st.get("news_next", 1))
     out = C.HOME / f"news{n:03d}"
@@ -1330,6 +1332,35 @@ def make_news(r: dict, st: dict, d, c: dict, now: datetime, made: list, log=prin
     save_state(d, st, f"news reel {n}")
     log(f"[기사 릴스] {n} · {got['w']['headline']} · {got['sec']}초 · {m.krw:.0f}원")
     return {"why": "기사 릴스 제작", "made": {"no": n, "krw": m.krw}}
+
+
+def run_romano(log=print) -> dict:
+    """감시기 호출(watch·tick) 때: 로마노 본인 'Here we go'(X 공식 oEmbed · 키 없음 · AI 안 씀 · 0원)만 확인 →
+    🚨 로마노 속보 후보(버튼)로 바로 보냄. 제작은 대표님이 버튼을 눌러야만(2026-12-06 대표님 '로마노는 가장 중요')."""
+    c = conf()
+    d, st = load_state()
+    now = now_kst()
+    errs = day_of(st, now.strftime("%Y-%m-%d"))["errors"]
+    items = collect(c, errs, log)
+    seen = st.setdefault("hwg_seen", {})
+    try:
+        hwg = FD.romano_posts(items, set(seen), limit=8, log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"[로마노] 확인 실패: {type(e).__name__}")
+        hwg = []
+    sent = 0
+    for h in hwg:
+        seen[h["id"]] = now.isoformat(timespec="seconds")
+        key = "r" + str(h["id"])
+        first = (h.get("text") or "").split("\n")[0][:120]
+        remember_offer(st, key, h.get("article") or h["url"], first, "로마노", now)
+        st.setdefault("proposal_log", []).append({"at": now.isoformat(timespec="seconds"), "id": key, "title": first})
+        say(f"🚨 로마노 HERE WE GO — {h.get('at', '')[11:16]} 게시\n{first}\n🔗 {h['url']}\n🎵 HERE WE GO! — Lil Nas X",
+            preview=False, buttons=[[("🎬 이걸로 만들기", f"chr:mk:{key}")]], silent=now.hour < 7)
+        sent += 1
+    st["hwg_seen"] = {k: v for k, v in seen.items() if v >= (now - timedelta(days=3)).isoformat()}
+    save_state(d, st, f"romano check {sent}")
+    return {"why": f"로마노 HWG 후보 {sent}개"}
 
 
 def run_inbox(log=print) -> dict:
