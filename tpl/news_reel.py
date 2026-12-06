@@ -30,10 +30,10 @@ JSON:
 {{"headline": "화면 첫 제목(한국어 8~16자, 핵심 사건)",
  "badge": "오피셜 · 속보 · HERE WE GO · 이적설 · 경기 결과 · 충격 중 하나(기사 내용에 맞게)",
  "key": "제목 속 가장 센 단어 하나(금색 박스로 강조)",
- "lines": ["핵심 사실 1(한국어 16자 이내, 짧고 세게)", "핵심 사실 2", "핵심 사실 3"],
+ "lines": ["핵심 사실(한국어 16자 이내, 짧고 세게) — 단순 속보·경기 결과는 3줄, 이적 배경·논란처럼 설명이 필요하면 4~5줄"],
  "player_en": "기사 주인공 선수 영어 이름(한 명일 때만 · 감독·구단 소식이면 빈칸)",
  "team_en": "그 선수가 지금 뛰는 팀 영어 이름(기사에 있으면)",
- "scenes_en": ["줄 1을 상징하는 사람 얼굴 없는 장면(영어 15단어 이내, 예: net bulging after a late winner under floodlights)", "줄 2 장면", "줄 3 장면"],
+ "scenes_en": ["줄마다 그 줄을 상징하는 사람 얼굴 없는 장면(영어 15단어 이내, 예: net bulging after a late winner under floodlights) — lines 와 같은 개수"],
  "subject_en": "표지 그림용 영어 묘사: 종목·선수 역할·팀 유니폼 색·동작(실제 인물 이름 쓰지 말 것)",
  "concept_en": "표지 배경 분위기 영어 한 줄(경기장·조명·날씨)",
  "caption": "인스타 게시글 2~3문장(한국어, 사실만, 과장 없이)",
@@ -73,7 +73,7 @@ def write(a: dict, meter: art.Meter, log=print) -> dict:
         head = re.sub(r"\d+(?:[.,:]\d+)?", "", head).strip() or "오늘의 소식"
     lines = [re.sub(r"\s+", " ", str(x)).strip()[:22] for x in (w.get("lines") or []) if str(x).strip()]
     dropped = [x for x in lines if not grounded(x, src)]
-    lines = [x for x in lines if grounded(x, src)][:3]
+    lines = [x for x in lines if grounded(x, src)][:5]   # 2026-12-06 대표님: 기사에 따라 3~5줄(8·10·12초)
     if dropped:
         log(f"  [기사 릴스] 기사에 없는 숫자라 뺀 줄: {dropped}")
     if not lines:
@@ -86,7 +86,8 @@ def write(a: dict, meter: art.Meter, log=print) -> dict:
     key = str(w.get("key") or "").strip()
     key = key if key and key in head else ""
     sc = [str(x) for x in (w.get("scenes_en") or [])]
-    return {"headline": head, "lines": lines, "badge": badge, "key": key, "scenes_en": (sc + [""] * 3)[:len(lines)],
+    sc = sc + [""] * max(0, len(lines) - len(sc))
+    return {"headline": head, "lines": lines, "badge": badge, "key": key, "scenes_en": sc[:len(lines)],
             "player_en": str(w.get("player_en") or "").strip()[:40], "team_en": str(w.get("team_en") or "").strip()[:40], "subject_en": str(w.get("subject_en") or "a professional footballer"),
             "concept_en": str(w.get("concept_en") or "night stadium under floodlights"),
             "caption": str(w.get("caption") or "").strip(), "hashtags": tags,
@@ -139,7 +140,14 @@ def _ease(x: float) -> float:
 
 RED = (226, 38, 38)
 BEAT = 0.5                                             # 컷은 0.5초 단위(120 BPM 펑크 비트에 맞음)
-T_COVER, T_LINE, T_END = 2.0, 1.5, 1.5                 # 총 약 8초(짧을수록 끝까지·다시 봄)
+T_COVER, T_LINE, T_END = 2.0, 1.5, 1.5                 # 기본 8초(3줄)
+
+
+def end_secs(n_lines: int) -> float:
+    """끝 장면 길이 — 전체가 펑크 곡 마디(120 BPM · 1마디 2초)에 딱 떨어지게: 3줄 8초 · 4줄 10초 · 5줄 12초(대표님 12-06)."""
+    body = T_COVER + T_LINE * n_lines
+    target = 8.0 if n_lines <= 3 else 10.0 if n_lines == 4 else 12.0
+    return max(T_END, target - body)
 NUM_RX = re.compile(r"\d+(?:[.,:\-]\d+)?\s*(?:억|만|골|위|경기|년|분|%|유로|파운드|호골|번째)?")
 
 
@@ -187,7 +195,8 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         sc = (scenes or [None] * len(lines))[k] if scenes and k < len(scenes) else None
         b = _cover_fit(sc) if sc is not None else base.filter(ImageFilter.GaussianBlur(26))
         bgs.append(Image.blend(_shade(b, int(H * 0.25), 235), Image.new("RGB", (W, H), BLACK), 0.30))
-    total = T_COVER + T_LINE * len(lines) + T_END
+    t_end = end_secs(len(lines))
+    total = T_COVER + T_LINE * len(lines) + t_end
     n = int(round(total * FPS))
     head = w["headline"]
     key = w.get("key") or ""
@@ -251,7 +260,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
             yield img
             continue
         lt = t2 - len(lines) * T_LINE                                            # 끝: 표지로(처음과 이어짐)
-        img = _flash(_zoom(cover_d, 1.06 + 0.04 * (lt / T_END)), 0.6 - lt / 0.10)
+        img = _flash(_zoom(cover_d, 1.06 + 0.04 * (lt / t_end)), 0.6 - lt / 0.10)
         d = ImageDraw.Draw(img)
         p = _ease(lt / 0.3)
         f = _font(150)

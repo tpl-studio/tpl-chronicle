@@ -1271,7 +1271,9 @@ def make_news(r: dict, st: dict, d, c: dict, now: datetime, made: list, log=prin
         got = NR.make(a, out, m, log)
     finally:
         art.record(m, f"기사 릴스 {n}: {a.get('title', '')[:40]}", ok=(out / "news_reel.mp4").exists())
-    _mood, songs = song_pick(c, "빅클럽 스타 화제", n)
+    kind = {"HERE WE GO": "로마노 이적", "오피셜": "충성·잔류", "충격": "경질", "경기 결과": "경질", "이적설": "조건부 루머"}.get(
+        got["w"].get("badge", ""), "빅클럽 스타 화제")               # 배지 → 분위기(HWG=Here we go · 충격·결과=공격 펑크 · 이적설=신남)
+    _mood, songs = song_pick(c, kind, n)
     cap = NR.caption(got["w"], songs)
     api = f"https://api.telegram.org/bot{tok}"
     with open(got["video"], "rb") as f:
