@@ -143,6 +143,7 @@ def _ease(x: float) -> float:
 
 RED = (226, 38, 38)
 BEAT = 0.5                                             # 컷은 0.5초 단위(120 BPM 펑크 비트에 맞음)
+XF = 0.3                                               # 장면 사이 겹쳐 넘어가는 시간(번쩍임 대신 · 12-06)
 TOTAL = 15.0                                           # 2026-12-06 대표님: 15초(사연이 보이고 글 읽을 시간)
 T_COVER, T_END = 3.0, 2.0                              # 도입 3초(0.6초 안에 얼굴·배지·제목이 다 보이고 나머지는 읽는 시간) · 끝 2초
 
@@ -211,7 +212,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         t = i / FPS
         if t < T_COVER:
             z = 1.28 - 0.22 * _ease(t / 0.35) - 0.04 * (t / T_COVER)          # 쾅 줌인 뒤 천천히
-            img = _flash(_zoom(cover_d, z), 0.30 - t / 0.10)                    # 첫 프레임 살짝만 번쩍(12-06 대표님 '눈부심' → 0.9→0.3)
+            img = _zoom(cover_d, z)                                              # 번쩍임 없음(12-06 대표님 '눈부심')
             d = ImageDraw.Draw(img)
             _badge(d, w.get("badge", "속보"), M, 150, _ease(t / 0.25))
             if w.get("outlet"):
@@ -245,9 +246,11 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         if k < len(lines):
             lt = t2 - k * T_LINE
             img = _zoom(bgs[k], 1.10 - 0.08 * (lt / T_LINE))
-            img = _flash(img, 0.22 - lt / 0.08)                                  # 컷마다 아주 짧고 약하게(0.75→0.22 · 2~3프레임)
+            if lt < XF:                                                          # 자연스럽게 겹쳐 넘어가기(0.3초)
+                prev = _zoom(cover_d, 1.02) if k == 0 else _zoom(bgs[k - 1], 1.02)
+                img = Image.blend(prev, img, _ease(lt / XF))
             d = ImageDraw.Draw(img)
-            shake = int(14 * (1 - lt / 0.18)) * (1 if i % 2 else -1) if lt < 0.18 else 0
+            shake = int(6 * (1 - lt / 0.18)) * (1 if i % 2 else -1) if lt < 0.18 else 0
             p = _ease(lt / 0.16)
             d.text((M, 150), "TPL SPORTS", font=_font(46), fill=GOLD)
             d.text((W - M - d.textlength(f"{k + 1}/{len(lines)}", font=_font(46)), 150), f"{k + 1}/{len(lines)}", font=_font(46), fill=WHITE)
@@ -269,7 +272,9 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
             yield img
             continue
         lt = t2 - len(lines) * T_LINE                                            # 끝: 표지로(처음과 이어짐)
-        img = _flash(_zoom(cover_d, 1.06 + 0.04 * (lt / t_end)), 0.18 - lt / 0.08)
+        img = _zoom(cover_d, 1.06 + 0.04 * (lt / t_end))
+        if lt < XF:
+            img = Image.blend(_zoom(bgs[-1], 1.02), img, _ease(lt / XF))
         d = ImageDraw.Draw(img)
         p = _ease(lt / 0.3)
         f = _font(150)
