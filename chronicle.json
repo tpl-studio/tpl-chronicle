@@ -2339,7 +2339,18 @@
    ]
   },
   "2026-12-06": {
-   "made": [],
+   "made": [
+    {
+     "at": "2026-12-06T19:01:59+09:00",
+     "tier": 2,
+     "subject": "울라이히, 아들 추모 후 골키퍼 ",
+     "team": "",
+     "rumor": false,
+     "transfer": false,
+     "request": true,
+     "news": true
+    }
+   ],
    "errors": {},
    "_seeded": true
   }
@@ -14435,7 +14446,7 @@
   },
   {
    "at": "2026-12-06T18:46:42+09:00",
-   "status": "approved",
+   "status": "done",
    "key": "u9514bcd7c2af4b84",
    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217592",
    "file_id": "",
@@ -15041,5 +15052,6 @@
     "title": "우리 팀엔 야말·음바페 없다던 시메오네, 비난 쏟아지자 “내가 우리 선수 무시? 선넘지마라” 극대노"
    }
   ]
- }
+ },
+ "news_next": 2
 }
