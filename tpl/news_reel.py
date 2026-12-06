@@ -211,7 +211,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         t = i / FPS
         if t < T_COVER:
             z = 1.28 - 0.22 * _ease(t / 0.35) - 0.04 * (t / T_COVER)          # 쾅 줌인 뒤 천천히
-            img = _flash(_zoom(cover_d, z), 0.9 - t / 0.12)                     # 첫 몇 프레임 하얗게 번쩍
+            img = _flash(_zoom(cover_d, z), 0.30 - t / 0.10)                    # 첫 프레임 살짝만 번쩍(12-06 대표님 '눈부심' → 0.9→0.3)
             d = ImageDraw.Draw(img)
             _badge(d, w.get("badge", "속보"), M, 150, _ease(t / 0.25))
             if w.get("outlet"):
@@ -245,7 +245,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
         if k < len(lines):
             lt = t2 - k * T_LINE
             img = _zoom(bgs[k], 1.10 - 0.08 * (lt / T_LINE))
-            img = _flash(img, 0.75 - lt / 0.10)                                  # 컷마다 번쩍
+            img = _flash(img, 0.22 - lt / 0.08)                                  # 컷마다 아주 짧고 약하게(0.75→0.22 · 2~3프레임)
             d = ImageDraw.Draw(img)
             shake = int(14 * (1 - lt / 0.18)) * (1 if i % 2 else -1) if lt < 0.18 else 0
             p = _ease(lt / 0.16)
@@ -269,7 +269,7 @@ def frames(cover: Image.Image, w: dict, scenes: list | None = None):
             yield img
             continue
         lt = t2 - len(lines) * T_LINE                                            # 끝: 표지로(처음과 이어짐)
-        img = _flash(_zoom(cover_d, 1.06 + 0.04 * (lt / t_end)), 0.6 - lt / 0.10)
+        img = _flash(_zoom(cover_d, 1.06 + 0.04 * (lt / t_end)), 0.18 - lt / 0.08)
         d = ImageDraw.Draw(img)
         p = _ease(lt / 0.3)
         f = _font(150)
