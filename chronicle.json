@@ -14496,7 +14496,8 @@
   "e9a9eb7faece27b5": "2026-12-07T00:13:16+09:00",
   "4c789e00287a18ab": "2026-12-07T00:33:04+09:00",
   "999276d159453f73": "2026-12-07T02:16:38+09:00",
-  "39d83e5e299ff0d7": "2026-12-07T04:02:57+09:00"
+  "39d83e5e299ff0d7": "2026-12-07T04:02:57+09:00",
+  "9c2457367cff21dd": "2026-12-07T07:36:47+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14639,15 +14640,11 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700058",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700058",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700063",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700063",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700068",
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700068"
  ],
  "offers": {
-  "b689ab0f2125efed2": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=699951",
-   "title": "[오피셜] ‘대한민국 캡틴’ 손흥민 대박 소식! LAFC, ‘MLS 올해의 감독’ 출신 낭시 감독 선임",
-   "n": "속보",
-   "at": "2026-12-05T06:11:41+09:00"
-  },
   "bbfca34c9a7a51796": {
    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=217595",
    "title": "[공식발표] ‘이강인과 악연·동료와 몸싸움’ 레알 주장, 2031년까지 계약 연장한 발베르데",
@@ -14749,6 +14746,12 @@
    "title": "[오피셜] 바르셀로나전 부진 설욕한다…이강인, 선발 제외 전망 뒤집고 베티스전 선발 출격",
    "n": "속보",
    "at": "2026-12-07T04:02:57+09:00"
+  },
+  "b9c2457367cff21dd": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700068",
+   "title": "[오피셜] “손흥민은 내가 만난 사람 중 가장 순수하고 재미있는 사람”이라던 동료마저 떠난다…LAFC, 5명과 결별→요리스 거취도 불투명",
+   "n": "속보",
+   "at": "2026-12-07T07:36:47+09:00"
   }
  },
  "proposal_log": [
@@ -15066,6 +15069,11 @@
    "at": "2026-12-07T04:02:57+09:00",
    "id": "39d83e5e299ff0d7",
    "title": "[오피셜] 바르셀로나전 부진 설욕한다…이강인, 선발 제외 전망 뒤집고 베티스전 선발 출격"
+  },
+  {
+   "at": "2026-12-07T07:36:47+09:00",
+   "id": "9c2457367cff21dd",
+   "title": "[오피셜] “손흥민은 내가 만난 사람 중 가장 순수하고 재미있는 사람”이라던 동료마저 떠난다…LAFC, 5명과 결별→요리스 거취도 불투명"
   }
  ],
  "weekly_sent": "2026-W49",
