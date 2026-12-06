@@ -1198,7 +1198,7 @@ def process_inbox(st: dict, d, c: dict, now: datetime, log=print) -> dict | None
     made = day_of(st, day)["made"]
     if len(made) >= int(c["daily_max"]) and r["status"] != "approved":
         r["status"] = "ask"
-        say(f"❓ 오늘 {len(made)}편이 다 찼어요. 보내 주신 기사도 만들까요? '만들어'라고 답하면 바로 만들어요.")
+        say(f"❓ 오늘 {len(made)}편(하루 {c['daily_max']}편)이 다 찼어요. 보내 주신 기사도 만들까요? '만들어'라고 답하면 바로 만들어요.")
         save_state(d, st, "chronicle inbox ask")
         return {"why": "하루 최대 → 물어봄"}
     if r.get("redo"):                                     # '다시' · '다시 그림' · '다시 글' · '제5장 다시 그림'
@@ -1225,6 +1225,8 @@ def process_inbox(st: dict, d, c: dict, now: datetime, log=print) -> dict | None
             x = _with_article({**r["cand"], "proposal": r["proposal"]})
         elif r.get("cand"):                                # 물어봤던 로마노 HWG
             x = r["cand"]
+        elif NEWS_REEL:                                    # 2026-12-06 대표님: 고른 기사(링크·캡처·후보 버튼) → 짧은 기사 릴스
+            return make_news(r, st, d, c, now, made, log)
         else:
             tok, _chat = _bot()
             a = IB.read_url(r["url"]) if r.get("url") else IB.read_image(r["file_id"], tok)
@@ -1249,6 +1251,43 @@ def process_inbox(st: dict, d, c: dict, now: datetime, log=print) -> dict | None
         say(f"⚠️ 보내 주신 기사로 만들지 못했어요: {type(e).__name__}: {str(e)[:150]}")
         save_state(d, st, "chronicle inbox fail")
         return {"why": f"직접 요청 실패: {e}"}
+
+
+NEWS_REEL = os.environ.get("TPL_NEWS_REEL", "1") != "0"   # 2026-12-06: 연대기 대신 기사 릴스(10~12초 · 썸네일+글자)
+
+
+def make_news(r: dict, st: dict, d, c: dict, now: datetime, made: list, log=print) -> dict:
+    """기사 1건 → 기사 릴스 → 🎥 쇼츠방(개인 봇)으로 영상 + 표지 PNG + 게시글·추천 곡."""
+    from . import inbox as IB
+    from . import news_reel as NR
+    tok, chat = _bot()
+    a = IB.read_url(r["url"]) if r.get("url") else IB.read_image(r["file_id"], tok)
+    if not (a.get("title") or a.get("text")):
+        raise RuntimeError("기사 글을 읽지 못했어요")
+    m = art.Meter(cap=float(c.get("news_cap_krw", 150)))
+    n = int(st.get("news_next", 1))
+    out = C.HOME / f"news{n:03d}"
+    try:
+        got = NR.make(a, out, m, log)
+    finally:
+        art.record(m, f"기사 릴스 {n}: {a.get('title', '')[:40]}", ok=(out / "news_reel.mp4").exists())
+    _mood, songs = song_pick(c, "빅클럽 스타 화제", n)
+    cap = NR.caption(got["w"], songs)
+    api = f"https://api.telegram.org/bot{tok}"
+    with open(got["video"], "rb") as f:
+        requests.post(f"{api}/sendVideo", data={"chat_id": chat, "caption": cap[:1024], "supports_streaming": "true", "width": 1080,
+                                               "height": 1920, "duration": int(got["sec"])},
+                      files={"video": (f"tpl_news_{n:03d}.mp4", f, "video/mp4")}, timeout=300)
+    with open(got["cover"], "rb") as f:
+        requests.post(f"{api}/sendDocument", data={"chat_id": chat, "caption": f"🖼 표지 PNG · 기사 릴스 {n} · Gemini 약 {m.krw:.0f}원"},
+                      files={"document": (f"tpl_news_{n:03d}_cover.png", f, "image/png")}, timeout=120)
+    st["news_next"] = n + 1
+    r["status"] = "done"
+    made.append({"at": now.isoformat(timespec="seconds"), "tier": 2, "subject": got["w"]["headline"], "team": "", "rumor": False,
+                 "transfer": False, "request": True, "news": True})
+    save_state(d, st, f"news reel {n}")
+    log(f"[기사 릴스] {n} · {got['w']['headline']} · {got['sec']}초 · {m.krw:.0f}원")
+    return {"why": "기사 릴스 제작", "made": {"no": n, "krw": m.krw}}
 
 
 def run_inbox(log=print) -> dict:
