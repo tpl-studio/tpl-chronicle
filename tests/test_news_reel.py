@@ -39,7 +39,8 @@ with tempfile.TemporaryDirectory() as td:
     out = Path(td) / "r.mp4"
     sec = NR.render(b.getvalue(), w, out)
     check(out.exists() and out.stat().st_size > 10000, "영상 파일 생김")
-    check(6.0 <= sec <= 8.5, f"길이 약 8초 이하({sec}초 · 줄 수에 따라)")
+    check(abs(sec - 8.0) < 0.05, f"2~3줄은 8초(4마디 · {sec}초)")
+check([NR.end_secs(3) + 2 + 4.5, NR.end_secs(4) + 2 + 6, NR.end_secs(5) + 2 + 7.5] == [8.0, 10.0, 12.0], "3·4·5줄 = 8·10·12초(곡 마디에 맞춤)")
 check(w["badge"] in ("오피셜", "속보", "HERE WE GO", "이적설", "경기 결과", "충격"), "배지는 정해진 말만")
 w2 = {**w, "player_en": "Son Heung-min", "team_en": "Los Angeles FC"}
 check("Son Heung-min" in NR.cover_prompt(w2) and "no text" in NR.cover_prompt(w2).lower(), "주인공 선수가 있으면 그 선수 모습(AI 재현) 표지")
