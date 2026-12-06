@@ -68,8 +68,29 @@ def day_of(st: dict, day: str) -> dict:
 
 
 # ── 개인 봇
+MOOD_WORDS = [("감동", r"눈물|감격|추모|세상을 떠난|아들|딸|고별|작별|은퇴|마지막 경기|헌정|기적|투병|감동"),
+              ("here_we_go", r"HERE WE GO|히어 위 고|오피셜|공식 발표|합의 완료"),
+              ("공격", r"경질|충격|극대노|분노|논란|폭발|해트트릭|멀티골|대승|완승|역전|결승골|데뷔승|참사|굴욕"),
+              ("신남", r"이적설|관심|협상|루머|영입 추진|노린다|원한다"),
+              ("웅장", r"대기록|최초|최다|역사|레전드|우승")]
+
+
+def mood_of_title(title: str) -> str:
+    """후보 제목 → 추천 곡 분위기(점수·AI 없이 낱말로 · 2026-12-06 대표님 '후보 보낼 때 노래 추천')."""
+    for mood, rx in MOOD_WORDS:
+        if re.search(rx, title or "", re.I):
+            return mood
+    return "기본"
+
+
+def songs_for_mood(c: dict, mood: str, k: int = 2) -> list[str]:
+    songs = c.get("songs") or {}
+    pool = list(songs.get(mood) or []) + [x for x in songs.get("기본", []) if x not in (songs.get(mood) or [])]
+    return pool[:k]
+
+
 MOOD_OF = {"경질": "공격", "로마노 이적": "공격", "몰락·위기": "어두움", "서러움·이탈": "어두움", "충성·잔류": "웅장",
-           "빅클럽 스타 화제": "웅장", "이적+위트": "신남", "갈등·유머": "신남", "소방수 감독": "신남", "조건부 루머": "신남"}
+           "빅클럽 스타 화제": "웅장", "이적+위트": "신남", "갈등·유머": "신남", "소방수 감독": "신남", "조건부 루머": "신남", "감동": "감동"}
 
 
 def song_pick(c: dict, kind: str, no: int) -> tuple[str, list[str]]:
@@ -1175,7 +1196,9 @@ def propose_simple(st: dict, d, c: dict, now: datetime, slot: str, items: list[d
             except (TypeError, ValueError):
                 ago = "최신"
             tag = f"🆕 {x.get('publisher', '')} · {ago}"
-        lines += [f"{NUM_EMO[i]} {tag}", "   " + str(x.get("title", ""))[:100], "   🔗 " + x.get("link", ""), ""]
+        sg = songs_for_mood(c, mood_of_title(x.get("title", "")))
+        lines += [f"{NUM_EMO[i]} {tag}", "   " + str(x.get("title", ""))[:100], "   🔗 " + x.get("link", "")]
+        lines += (["   🎵 " + " / ".join(sg)] if sg else []) + [""]
     lines.append("버튼을 누르거나 번호를 보내 주세요. 안 만들 거면 그냥 두셔도 돼요.")
     for i, x in enumerate(picks):
         remember_offer(st, "u" + str(x.get("id")), x.get("link", ""), x.get("title", ""), i + 1, now)
@@ -1288,7 +1311,7 @@ def make_news(r: dict, st: dict, d, c: dict, now: datetime, made: list, log=prin
         got = NR.make(a, out, m, log)
     finally:
         art.record(m, f"기사 릴스 {n}: {a.get('title', '')[:40]}", ok=(out / "news_reel.mp4").exists())
-    kind = {"HERE WE GO": "로마노 이적", "오피셜": "충성·잔류", "충격": "경질", "경기 결과": "경질", "이적설": "조건부 루머"}.get(
+    kind = {"HERE WE GO": "로마노 이적", "오피셜": "충성·잔류", "충격": "경질", "경기 결과": "경질", "이적설": "조건부 루머", "감동": "감동"}.get(
         got["w"].get("badge", ""), "빅클럽 스타 화제")               # 배지 → 분위기(HWG=Here we go · 충격·결과=공격 펑크 · 이적설=신남)
     _mood, songs = song_pick(c, kind, n)
     cap = NR.caption(got["w"], songs)

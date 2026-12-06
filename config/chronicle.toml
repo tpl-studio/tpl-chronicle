@@ -98,6 +98,7 @@ env_secret = "REDDIT_CLIENT_SECRET"
 "기본" = ["SLAVA FUNK! (Slowed) — MVSTERIOUS, Hxmr, yngastrobeatz"]   # tpl_sports_news 95.2만 조회 릴스(해리 케인 500골)에 쓴 곡
 "공격" = ["MONTAGEM XONADA — MXZI", "Murder In My Mind — Kordhell", "PASSO BEM SOLTO — ATLXS"]   # 2026-12-06 기사 릴스: 충격·경기 결과(첫 박자부터 터지는 브라질 펑크·펑크)
 "어두움" = []
+"감동" = ["Experience — Ludovico Einaudi", "Time — Hans Zimmer", "See You Again — Wiz Khalifa ft. Charlie Puth", "Another Love — Tom Odell"]   # 2026-12-06 사연·추모·눈물·작별
 "웅장" = ["METAMORPHOSIS — INTERWORLD", "Close Eyes — DVRST"]   # 오피셜·대기록
 "신남" = ["RAVE — Dxrk ダーク", "Sahara — Hensonn"]   # 이적설·화제
 "here_we_go" = ["HERE WE GO! — Lil Nas X"]   # 로마노 'Here we go' 확정 이적 릴스 1순위(2024 · 베벌리힐스 캅 주제가)

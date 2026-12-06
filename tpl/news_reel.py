@@ -28,7 +28,7 @@ SYS = ("너는 한국 축구 SNS 'TPL'의 릴스 편집자다. 기사에 적힌 
 PROMPT = """아래 기사로 10초짜리 소식 릴스 글을 만든다.
 JSON:
 {{"headline": "화면 첫 제목(한국어 8~16자, 핵심 사건)",
- "badge": "오피셜 · 속보 · HERE WE GO · 이적설 · 경기 결과 · 충격 중 하나(기사 내용에 맞게)",
+ "badge": "오피셜 · 속보 · HERE WE GO · 이적설 · 경기 결과 · 충격 · 감동 중 하나(기사 내용에 맞게 · 사연·추모·눈물·작별은 감동)",
  "key": "제목 속 가장 센 단어 하나(금색 박스로 강조)",
  "lines": ["이야기 순서대로 정확히 4줄: ① 배경(무슨 상황이었나) ② 사건(무슨 일이 있었나) ③ 사연·한마디(기사 속 본인 말이면 짧게 따옴) ④ 의미·반응 — 줄마다 한국어 22자 이내"],
  "player_en": "기사 주인공 선수 영어 이름(한 명일 때만 · 감독·구단 소식이면 빈칸)",
@@ -85,7 +85,7 @@ def write(a: dict, meter: art.Meter, log=print) -> dict:
     tags = (tags + ["#TPL", "#해외축구", "#축구", "#축구소식", "#스포츠"])
     tags = list(dict.fromkeys(tags))[:5]                                  # 해시태그 정확히 5개
     badge = str(w.get("badge") or "속보").strip()
-    badge = badge if badge in ("오피셜", "속보", "HERE WE GO", "이적설", "경기 결과", "충격") else "속보"
+    badge = badge if badge in ("오피셜", "속보", "HERE WE GO", "이적설", "경기 결과", "충격", "감동") else "속보"
     key = str(w.get("key") or "").strip()
     key = key if key and key in head else ""
     sc = [str(x) for x in (w.get("scenes_en") or [])]

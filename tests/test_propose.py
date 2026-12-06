@@ -196,6 +196,8 @@ _n9 = datetime(2026, 12, 7, 9, 5, tzinfo=KST)
 check(A.since_prev_slot(_rc, _n9, "09:00") == datetime(2026, 12, 6, 18, 0, tzinfo=KST), "9시 후보 = 전날 18시 이후")
 check(A.since_prev_slot(_rc, _n9.replace(hour=18), "18:00") == datetime(2026, 12, 7, 9, 0, tzinfo=KST), "18시 후보 = 그날 9시 이후")
 check(bool(A.KLEAGUE.search("[B11 현장] PO에도 영향 줄까? 김천종합운동장")), "K리그 현장 기사 빼기")
+check(A.mood_of_title("“먼저 세상을 떠난 아들이 함께 막아줬다”") == "감동" and A.songs_for_mood(_conf(), "감동")[0].startswith("Experience"), "사연 기사 → 감동 곡 추천")
+check(A.mood_of_title("시메오네 극대노") == "공격", "논란·분노 기사 → 펑크")
 check(A.due_slot({}, A.conf(), datetime(2026, 11, 28, 15, 10, tzinfo=KST)) == "15:00" and
       A.due_slot({}, A.conf(), datetime(2026, 11, 28, 3, 10, tzinfo=KST)) == "", "15:10 → 15시 회차 · 새벽 3시는 쉼")
 ts = (now8 - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S")
