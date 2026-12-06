@@ -14494,7 +14494,8 @@
   "f601ccc1815f460f": "2026-12-06T12:51:34+09:00",
   "b0bc781e38eb961f": "2026-12-06T23:30:57+09:00",
   "af3c449b3e7474fd": "2026-12-07T00:02:50+09:00",
-  "e9a9eb7faece27b5": "2026-12-07T00:13:16+09:00"
+  "e9a9eb7faece27b5": "2026-12-07T00:13:16+09:00",
+  "4c789e00287a18ab": "2026-12-07T00:33:04+09:00"
  },
  "breaking_links": [
   "https://www.interfootball.co.kr/news/articleView.html?idxno=699411",
@@ -14631,7 +14632,9 @@
   "https://www.besteleven.com/news/articleView.html?idxno=314663",
   "https://www.besteleven.com/news/articleView.html?idxno=314663",
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700050",
-  "https://www.interfootball.co.kr/news/articleView.html?idxno=700050"
+  "https://www.interfootball.co.kr/news/articleView.html?idxno=700050",
+  "https://www.besteleven.com/news/articleView.html?idxno=314664",
+  "https://www.besteleven.com/news/articleView.html?idxno=314664"
  ],
  "offers": {
   "b689ab0f2125efed2": {
@@ -14723,6 +14726,12 @@
    "title": "[오피셜] '114건 유죄 판결' 맨체스터 시티, 완전 결백 주장...\"판결에 중대한 오류 있다, 스폰서십 지급은 PL 규정상 허용\"",
    "n": "속보",
    "at": "2026-12-07T00:13:16+09:00"
+  },
+  "b4c789e00287a18ab": {
+   "url": "https://www.besteleven.com/news/articleView.html?idxno=314664",
+   "title": "[오피셜] 맨시티도 공식 성명문으로 사무국 결정문에 정면 반박… “문제 된 지급 내역, EPL 규정 따라 적절히 회계 처리했다”",
+   "n": "속보",
+   "at": "2026-12-07T00:33:04+09:00"
   }
  },
  "proposal_log": [
@@ -15025,6 +15034,11 @@
    "at": "2026-12-07T00:13:16+09:00",
    "id": "e9a9eb7faece27b5",
    "title": "[오피셜] '114건 유죄 판결' 맨체스터 시티, 완전 결백 주장...\"판결에 중대한 오류 있다, 스폰서십 지급은 PL 규정상 허용\""
+  },
+  {
+   "at": "2026-12-07T00:33:04+09:00",
+   "id": "4c789e00287a18ab",
+   "title": "[오피셜] 맨시티도 공식 성명문으로 사무국 결정문에 정면 반박… “문제 된 지급 내역, EPL 규정 따라 적절히 회계 처리했다”"
   }
  ],
  "weekly_sent": "2026-W49",
