@@ -14663,24 +14663,6 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
  ],
  "offers": {
-  "uc5abcd125c4017c7": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314752",
-   "title": "[단독] 부천에서 꽃피웠던 안재준, 포항 떠나 2년 반 만에 ‘다시’ 돌아온다… 임대 아닌, ‘완전 이적’",
-   "n": 1,
-   "at": "2026-12-09T09:03:23+09:00"
-  },
-  "u83179cc3c142624e": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=314749",
-   "title": "[오피셜] “명문 구단과 함께해 영광이었다” 정정용 감독, 전북과 상호 합의 결별… 벤투 감독 정말 올까",
-   "n": 2,
-   "at": "2026-12-09T09:03:23+09:00"
-  },
-  "u19e579122efd34e4": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700244",
-   "title": "이강인이 아틀레티코를 선택한 이유인데…시메오네, 15년 동행 끝나나 “아틀레티코에는 시메오네가 대화하지 않는 선수들이 많다”",
-   "n": 3,
-   "at": "2026-12-09T09:03:23+09:00"
-  },
   "uc61b1a4ed3cefc6f": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700345",
    "title": "[오피셜] 손흥민과 ‘DESK’ 라인 구성했던 MF 에릭센, 심정지 딛고 일어섰지만...34세 나이로 현역 은퇴 선언 “내 삶의 전부를 이제는 놓아줄 때”",
@@ -14710,6 +14692,12 @@
    "title": "벌써 손흥민한테 빠졌다! LAFC 새 사령탑 “SON 같이 뛰어난 선수 보유하는 건 매우 중요해, 정말 기쁘다”",
    "n": 1,
    "at": "2026-12-11T09:01:33+09:00"
+  },
+  "r2131077453774758185": {
+   "url": "https://www.voetbalkrant.com/nieuws/2026-12-10/here-we-go-roberto-martinez-heeft-nieuwe-en-opvallende-job-beet",
+   "title": "🚨🇶🇦 Roberto Martinez has verbally agreed to become new Qatar national team head coach, here we go!",
+   "n": "로마노",
+   "at": "2026-12-11T21:41:18+09:00"
   }
  },
  "proposal_log": [
@@ -15072,6 +15060,11 @@
    "at": "2026-12-11T09:01:33+09:00",
    "id": "e2b729844bd0fb0c",
    "title": "벌써 손흥민한테 빠졌다! LAFC 새 사령탑 “SON 같이 뛰어난 선수 보유하는 건 매우 중요해, 정말 기쁘다”"
+  },
+  {
+   "at": "2026-12-11T21:41:18+09:00",
+   "id": "r2131077453774758185",
+   "title": "🚨🇶🇦 Roberto Martinez has verbally agreed to become new Qatar national team head coach, here we go!"
   }
  ],
  "weekly_sent": "2026-W49",
@@ -15133,5 +15126,7 @@
   ]
  },
  "news_next": 3,
- "hwg_seen": {}
+ "hwg_seen": {
+  "2131077453774758185": "2026-12-11T21:41:18+09:00"
+ }
 }
