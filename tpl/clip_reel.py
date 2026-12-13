@@ -149,6 +149,46 @@ def stadium_bg(seed: int = 7) -> Image.Image:
     return im
 
 
+def seats_fg(band_bottom: int) -> Image.Image:
+    """앞줄 관중석 의자(대표님 "관중석 의자에서 경기 보는 듯하게") — 화면 아래에서 영상 쪽으로 작아지는 의자 등받이 줄 +
+    양옆 관중 뒷모습 몇. 영상 아랫부분을 살짝 가려서 '내 자리에서 앞을 보는' 깊이가 생김. 투명 판."""
+    from PIL import ImageFilter
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rows, y, h = [], H + 40, 300.0                     # 가까운 줄부터(아래) 위로
+    while y - h > band_bottom - 70 and len(rows) < 8:
+        rows.append((y - h, h))
+        y -= h * 0.80
+        h *= 0.68
+    for i, (top, h) in reversed(list(enumerate(rows))):   # 먼 줄부터 그려서 가까운 줄이 덮게
+        sw = h * 0.95
+        gap = h * 0.16
+        shade = 0.45 + 0.55 * (1 - i / max(1, len(rows) - 1))          # 가까울수록 밝게
+        base = tuple(int(c * shade) for c in (150, 24, 30))             # 빨간 플라스틱 의자
+        hi = tuple(int(c * shade) for c in (205, 60, 62))
+        off = (i % 2) * (sw + gap) / 2
+        d.rectangle([0, top + h * 0.78, W, top + h + 8], fill=(4, 5, 9, 255))      # 줄 사이 그림자(통로)
+        x = -off
+        while x < W:
+            d.rounded_rectangle([x, top, x + sw, top + h * 0.86], radius=h * 0.22, fill=base + (255,))
+            d.rounded_rectangle([x + sw * 0.12, top + h * 0.08, x + sw * 0.88, top + h * 0.20], radius=h * 0.06, fill=hi + (255,))
+            x += sw + gap
+    heads = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # 양옆 관중 뒷모습(살짝 흐리게 = 초점 밖)
+    dh = ImageDraw.Draw(heads)
+    for cx, side in ((W * 0.035, -1), (W * 0.965, 1)):   # 맨 앞줄 양끝 관중(화면 밖으로 반쯤 잘림)
+        r = 92
+        hy = H - 300
+        dh.ellipse([cx - r * 2.4, hy + r * 0.9, cx + r * 2.4, H + 260], fill=(10, 11, 16, 235))         # 어깨
+        dh.rounded_rectangle([cx - r * 0.45, hy + r * 0.6, cx + r * 0.45, hy + r * 1.4], radius=20, fill=(12, 13, 18, 235))  # 목
+        dh.ellipse([cx - r, hy - r * 1.15, cx + r, hy + r * 0.95], fill=(14, 15, 20, 240))             # 머리
+    img = Image.alpha_composite(img, heads.filter(ImageFilter.GaussianBlur(9)))
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 글자 읽히게 아래쪽 살짝 어둡게
+    ds = ImageDraw.Draw(sh)
+    for k in range(0, 520, 4):
+        ds.rectangle([0, band_bottom + 20 + k, W, band_bottom + 24 + k], fill=(0, 0, 0, int(110 * (1 - abs(k - 260) / 260))))
+    return Image.alpha_composite(img, sh)
+
+
 def overlay(p: dict) -> Image.Image:
     """투명 글자 판(한 번만 그림) — 예전 '최고의 순간 #1' 틀 그대로."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -238,6 +278,9 @@ def render(src: Path, p: dict, out: Path) -> float:
     sb.convert("RGB").save(bg)
     band_overlay(p, band_h, False).save(b1)
     band_overlay(p, band_h, True).save(b2)
+    sf = out.with_name(out.stem + "_seat.png")
+    fg = seats_fg(BAND_TOP + band_h)
+    Image.alpha_composite(fg, overlay(p).crop((0, 0, W, H))).save(ov)   # 의자 위에 글자
     tmp = out.with_name(out.stem + ".tmp.mp4")
     fit = f"scale={W}:-2,crop={W}:{band_h},setsar=1"
     if rep:
@@ -259,7 +302,7 @@ def render(src: Path, p: dict, out: Path) -> float:
     cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "160k"] if has_a else []
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-t", f"{total:.3f}", "-movflags", "+faststart", str(tmp)]
     r = subprocess.run(cmd, capture_output=True, text=True)
-    for f in (ov, bg, b1, b2):
+    for f in (ov, bg, b1, b2, sf):
         f.unlink(missing_ok=True)
     if r.returncode != 0 or not tmp.exists():
         raise RuntimeError("영상 편집 실패(ffmpeg): " + r.stderr.strip()[-200:])
