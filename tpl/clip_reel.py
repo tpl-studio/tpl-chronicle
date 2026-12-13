@@ -26,7 +26,8 @@ FONT = ROOT / "assets" / "fonts" / "NotoSansCJKkr-Black.otf"
 W, H, FPS = 1080, 1920, 30
 MAX_SEC = 45
 MAX_MB = 20                         # 텔레그램 봇이 내려받을 수 있는 한도
-REPLAY_SEC = 3.0                    # 마지막 몇 초를 느리게 다시 볼지(원본 길이의 40%를 넘지 않게)
+REPLAY_SEC = 3.0                    # 마지막 몇 초(골 장면)를 느리게 다시 볼지
+TARGET_SEC = 15.0                   # 2026-12-13 대표님 "너무 짧다 15초 기준" — 짧은 녹화도 다시 보기로 15초를 채움
 LIME, WHITE, GREY, BLACK = (195, 230, 40), (255, 255, 255), (120, 120, 120), (0, 0, 0)
 BAND_TOP, BAND_MAXH = 545, 560      # 영상 띠(예전 릴스 위치 · 아래 25% 위)
 TAGS = ["#해외축구", "#축구", "#최고의순간", "#명장면", "#TPL"]
@@ -391,6 +392,34 @@ def probe(src: Path) -> tuple[int, int, float, bool]:
     return w, h, dur, "Audio:" in err
 
 
+def segments(dur: float, target: float = TARGET_SEC) -> list[tuple[float, float, float, float, bool]]:
+    """15초 구성 → [(시작, 끝, 속도, 확대, 다시보기?)].
+    · 녹화가 길면(> 목표-다시보기) 골이 나오는 끝쪽만 남기고 마지막 3초를 0.5배로.
+    · 짧으면 원본 + 0.5배 다시 보기, 그래도 모자라면 더 가까이(1.35배 확대)·더 느리게 한 번 더. 합계 = 목표 길이."""
+    if dur <= 0.5:
+        return [(0.0, dur, 1.0, 1.0, False)]
+    r = min(REPLAY_SEC, dur * 0.5)
+    slow = 0.5
+    main_len = min(dur, target - r / slow)
+    segs = [(dur - main_len, dur, 1.0, 1.0, False)]
+    left = target - main_len
+    if left <= 0.05:
+        return segs
+    first = min(r / slow, left)                       # 0.5배 다시 보기(필요하면 앞부분만)
+    segs.append((dur - first * slow, dur, slow, 1.0, True))
+    left -= first
+    if left > 0.3:                                    # 아직 모자라면: 확대해서 더 느리게 한 번 더
+        sp = max(0.3, min(0.5, r / left))
+        seg = min(r, left * sp)
+        segs.append((dur - seg, dur, sp, 1.35, True))
+        left -= seg / sp
+    while left > 0.3 and len(segs) < 8:               # 그래도 모자라면(아주 짧은 녹화) 0.5배로 한 번 더씩
+        seg = min(dur, left * 0.5)
+        segs.append((dur - seg, dur, 0.5, 1.0, True))
+        left -= seg / 0.5
+    return segs
+
+
 def render(src: Path, p: dict, out: Path, style: str = "") -> float:
     """원본 → '최고의 순간' 세로 릴스. style: 'future'(미래 경기장) · 'stands'(관중석 의자). → 영상 길이(초)."""
     import os
@@ -398,7 +427,7 @@ def render(src: Path, p: dict, out: Path, style: str = "") -> float:
     vw, vh, dur, has_a = probe(src)
     dur = min(dur or MAX_SEC, MAX_SEC)
     band_h = min(BAND_MAXH, int(round(W * vh / vw / 2)) * 2)      # 가로 꽉 · 너무 높으면 가운데 잘라 띠 높이에 맞춤
-    rep = min(REPLAY_SEC, dur * 0.4) if dur >= 4 else 0.0
+    segs = segments(dur)
     ov, bg = out.with_name(out.stem + "_ov.png"), out.with_name(out.stem + "_bg.png")
     b1, b2 = out.with_name(out.stem + "_b1.png"), out.with_name(out.stem + "_b2.png")
     if style == "future":
@@ -411,7 +440,7 @@ def render(src: Path, p: dict, out: Path, style: str = "") -> float:
     tmp = out.with_name(out.stem + ".tmp.mp4")
     fit = f"scale={W}:-2,crop={W}:{band_h},setsar=1"
     fade = ",fade=t=in:st=0:d=0.45:color=0x3CE6FF" if style == "future" else ""   # 전광판이 켜지듯(시안 빛에서 시작)
-    return _encode(src, out, tmp, fit, fade, dur, rep, has_a, ov, bg, b1, b2)
+    return _encode(src, out, tmp, band_h, fade, segs, has_a, ov, bg, b1, b2)
 
 
 def _stands_assets(p, band_h, ov, bg, b1, b2):
@@ -430,20 +459,22 @@ def _stands_assets(p, band_h, ov, bg, b1, b2):
     Image.alpha_composite(fg, overlay(p)).save(ov)          # 의자 위에 글자
 
 
-def _encode(src, out, tmp, fit, fade, dur, rep, has_a, ov, bg, b1, b2) -> float:
-    if rep:
-        vchain = (f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1{fade}[mb];"
-                  f"[0:v]trim={dur - rep:.3f}:{dur:.3f},setpts=2*(PTS-STARTPTS),{fit}[r];[r][4:v]overlay=0:0:shortest=1[rb];"
-                  f"[mb][rb]concat=n=2:v=1:a=0[clip];")
-        total = dur + rep * 2
-    else:
-        vchain = f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1{fade}[clip];"
-        total = dur
+def _encode(src, out, tmp, band_h, fade, segs, has_a, ov, bg, b1, b2) -> float:
+    parts, vchain = [], ""
+    for i, (t0, t1, sp, zm, rp) in enumerate(segs):
+        zw = int(W * zm / 2) * 2
+        fit = f"scale={zw}:-2,crop={W}:{band_h},setsar=1"
+        vchain += (f"[0:v]trim={t0:.3f}:{t1:.3f},setpts=(PTS-STARTPTS)/{sp:.4f},{fit}[s{i}];"
+                   f"[s{i}][{4 if rp else 3}:v]overlay=0:0:shortest=1{fade if i == 0 else ''}[c{i}];")
+        parts.append(f"[c{i}]")
+    vchain += "".join(parts) + f"concat=n={len(parts)}:v=1:a=0[clip];"
+    total = sum((t1 - t0) / sp for t0, t1, sp, _, _ in segs)
+    a0, a1 = segs[0][0], segs[0][1]
     fc = (vchain +
           f"[1:v][clip]overlay=0:{BAND_TOP}:eof_action=pass[v1];[v1][2:v]overlay=0:0,"
           f"trim=0:{total:.3f},fps={FPS},format=yuv420p[v]")
     if has_a:
-        fc += f";[0:a]atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,apad=whole_dur={total:.3f}[a]"
+        fc += f";[0:a]atrim={a0:.3f}:{a1:.3f},asetpts=PTS-STARTPTS,apad=whole_dur={total:.3f}[a]"   # 원본 소리는 본 장면만
     cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-i", str(src), "-loop", "1", "-framerate", str(FPS), "-t", f"{total:.3f}", "-i", str(bg),
            "-loop", "1", "-t", f"{total:.3f}", "-i", str(ov), "-loop", "1", "-i", str(b1), "-loop", "1", "-i", str(b2),
            "-filter_complex", fc, "-map", "[v]"]

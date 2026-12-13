@@ -53,6 +53,14 @@ st3, said3 = {}, []
 IB.take({"message_id": 11, "text": "최고의 순간 7번부터"}, st3, said3.append)
 check(st3.get("moment_next") == 7 and "#7" in said3[-1], "번호 맞추기")
 
+# 3-2) 15초 구성(2026-12-13 대표님 "15초 기준")
+for d in (2, 3, 5, 8, 12, 20, 40):
+    sg = CR.segments(d)
+    tot = sum((b - a) / c for a, b, c, _, _ in sg)
+    check(abs(tot - 15) < 0.05, f"{d}초 녹화 → 15초")
+    check(all(0 <= a < b <= d for a, b, _, _, _ in sg), f"{d}초 녹화 구간이 원본 안")
+check(CR.segments(20)[0][1] == 20 and CR.segments(20)[-1][4], "긴 녹화는 끝(골 장면)을 남기고 마지막에 다시 보기")
+
 # 4) 편집: 가로 영상 → 1080x1920 · 소리 유지
 ff = CR._ffmpeg()
 if shutil.which(ff) or Path(ff).exists():
@@ -63,7 +71,7 @@ if shutil.which(ff) or Path(ff).exists():
         CR.render(src, p, out)
         probe = subprocess.run([ff, "-i", str(out)], capture_output=True, text=True).stderr
         check("1080x1920" in probe, "세로 1080x1920")
-        check(1.8 < CR.probe(out)[2] < 2.4, "다시 보기(느리게)는 4초 이상 영상만 — 2초 영상은 그대로")
+        check(14.5 < CR.probe(out)[2] < 15.5, "2초 녹화도 다시 보기로 15초")
         check("Audio:" in probe, "원본 소리 유지")
         check(not (Path(td) / "o.tmp.mp4").exists(), "임시 파일 정리")
         out2 = Path(td) / "o2.mp4"
