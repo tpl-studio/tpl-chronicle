@@ -14537,7 +14537,7 @@
    "proposal": 1
   }
  ],
- "updates_offset": 98137789,
+ "updates_offset": 98137790,
  "breaking_seen": {
   "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00",
   "85ae4a9abea5534d": "2026-12-05T12:56:19+09:00",
@@ -15187,5 +15187,18 @@
  "news_next": 4,
  "hwg_seen": {
   "2131077453774758185": "2026-12-11T21:41:18+09:00"
- }
+ },
+ "clips": [
+  {
+   "id": 1073,
+   "at": "2026-12-13T20:01:51",
+   "status": "done",
+   "file_id": "BAACAgUAAxkBAAIEMWseekV2bqrgweR8WO57yzxmouqTAALuIQACNVfwVJ3DMPp7n6NUPQQ",
+   "note": "",
+   "done": "2026-12-13T20:01:52+09:00",
+   "title": "에밀리아노 마르티네스",
+   "no": 2
+  }
+ ],
+ "moment_next": 3
 }
