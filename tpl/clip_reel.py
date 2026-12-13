@@ -4,7 +4,7 @@
 세로 릴스(1080x1920)로 편집해 같은 방으로 돌려보낸다. 글자는 넣지 않아도 된다:
   · 장면 이름·훅·캡션·해시태그는 그날 저녁 알림(★ 오늘 추천)이 tpl-chronicle `today-pick` 가지에 남긴 today_pick.json 을 쓴다.
   · 영상에 글을 같이 적어 보내면(캡션) 그 글이 제목이 된다. 둘 다 없으면 '최고의 순간'.
-화면: 위 = 빨간 시리즈 칩 + 큰 제목(노란 강조 단어) · 가운데 = 원본 영상(가로 꽉) · 뒤 = 같은 영상 흐리게 ·
+화면: 위 = 빨간 시리즈 칩 + 큰 제목(노란 강조 단어) · 가운데 = 원본 영상(금색 테두리) · 뒤 = TPL 시그니처 배경 ·
       아래 25% 는 비움(인스타 버튼 자리) · 소리는 원본 그대로. 0원(GitHub 공개 저장소 · ffmpeg).
 """
 from __future__ import annotations
@@ -150,6 +150,35 @@ def overlay(p: dict) -> Image.Image:
     return img
 
 
+def signature_bg() -> Image.Image:
+    """TPL SPORTS 시그니처 배경(2026-12-13 대표님 "시그니처 배경이 있어야") — 매번 같은 그림이라 계정 색이 됨.
+    밤 경기장 남색 + 위쪽 조명 두 개 + 아래 잔디 원근선 + 큰 TPL 그림자 글자. 사진·로고 없음(직접 그림)."""
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    top, bot = np.array([16, 24, 52], np.float32), np.array([4, 6, 14], np.float32)
+    t = (yy / H)[..., None]
+    img = top * (1 - t) + bot * t
+    for cx in (W * 0.18, W * 0.82):                    # 조명탑 빛
+        r = np.sqrt((xx - cx) ** 2 + ((yy - 120) * 1.4) ** 2)
+        img += (np.clip(1 - r / 760, 0, 1) ** 2.2)[..., None] * np.array([120, 140, 190], np.float32)
+    g = np.clip((yy - H * 0.74) / (H * 0.26), 0, 1)[..., None]   # 아래 잔디 빛
+    img = img * (1 - g * 0.35) + g * 0.35 * np.array([10, 46, 26], np.float32)
+    im = Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB")
+    d = ImageDraw.Draw(im, "RGBA")
+    vx, vy = W / 2, H * 0.60                           # 잔디 원근선(가운데로 모이는 선)
+    for k in range(-6, 7):
+        d.line([(vx + k * 40, vy), (W / 2 + k * 260, H)], fill=(255, 255, 255, 14), width=2)
+    for y in (H * 0.80, H * 0.88, H * 0.97):
+        d.line([(0, y), (W, y)], fill=(255, 255, 255, 12), width=2)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))       # 아주 옅은 큰 TPL(글자는 따로 그려 섞어야 옅게 나옴)
+    f = _font(420)
+    ld = ImageDraw.Draw(lay)
+    ld.text(((W - ld.textlength("TPL", font=f)) / 2, H * 0.77), "TPL", font=f, fill=(255, 255, 255, 16))
+    im = Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
+    ImageDraw.Draw(im).rectangle([0, 0, W, 10], fill=RED)   # 위 빨간 띠
+    return im
+
+
 def _ffmpeg() -> str:
     try:
         import imageio_ffmpeg
@@ -159,23 +188,25 @@ def _ffmpeg() -> str:
 
 
 def render(src: Path, p: dict, out: Path) -> None:
-    """원본 → 세로 릴스. 뒤는 흐린 확대본, 가운데 원본(가로 꽉 · 세로 중앙보다 조금 위), 위에 글자 판. 소리 유지."""
+    """원본 → 세로 릴스. 뒤 = TPL 시그니처 배경, 가운데 = 원본(금색 테두리 · 위 제목 아래 · 아래 25% 피함), 위에 글자 판. 소리 유지."""
     ov = out.with_name(out.stem + "_ov.png")
+    bgp = out.with_name(out.stem + "_bg.png")
     overlay(p).save(ov)
+    signature_bg().save(bgp)
     tmp = out.with_name(out.stem + ".tmp.mp4")
-    fg_y = int(H * 0.50)                                # 영상 가운데 높이(위 제목 아래 · 아래 25% 피함)
-    fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-          f"scale={W // 4}:{H // 4},boxblur=12:2,scale={W}:{H},eq=brightness=-0.18[bg];"
-          f"[0:v]scale={W}:-2[fg];"
-          f"[bg][fg]overlay=0:{fg_y}-h/2[v1];"
-          f"[v1][1:v]overlay=0:0,fps={FPS},format=yuv420p[v]")
-    cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-t", str(MAX_SEC), "-i", str(src), "-i", str(ov),
+    fg_y = int(H * 0.50)
+    fw = W - 2 * 40
+    fc = (f"[0:v]scale={fw}:-2,setsar=1,pad=iw+8:ih+8:4:4:color=0xE8BE5C[fg];"
+          f"[1:v][fg]overlay=(W-w)/2:{fg_y}-h/2:shortest=1[v1];"
+          f"[v1][2:v]overlay=0:0,fps={FPS},format=yuv420p[v]")
+    cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-t", str(MAX_SEC), "-i", str(src), "-loop", "1", "-i", str(bgp), "-i", str(ov),
            "-filter_complex", fc, "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-           "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(tmp)]
+           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(tmp)]
     if subprocess.run(cmd).returncode != 0 or not tmp.exists():
         raise RuntimeError("영상 편집 실패(ffmpeg)")
     tmp.replace(out)
     ov.unlink(missing_ok=True)
+    bgp.unlink(missing_ok=True)
 
 
 # ── 텔레그램
