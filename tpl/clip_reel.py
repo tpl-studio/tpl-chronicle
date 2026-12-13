@@ -1,11 +1,15 @@
-"""'최고의 순간' 클립 릴스(2026-12-13 대표님 "난 그냥 영상만 보낼게").
+"""'최고의 순간' 클립 릴스(2026-12-13 대표님 "난 그냥 영상만 보낼게" · "저렇게 하이라이트 작업해 주는 거야").
 
 대표님이 개인 봇(@a0102_reels_bot)에 녹화한 축구 장면 영상만 보내면 → 5분 확인 때 받아서
-세로 릴스(1080x1920)로 편집해 같은 방으로 돌려보낸다. 글자는 넣지 않아도 된다:
-  · 장면 이름·훅·캡션·해시태그는 그날 저녁 알림(★ 오늘 추천)이 tpl-chronicle `today-pick` 가지에 남긴 today_pick.json 을 쓴다.
-  · 영상에 글을 같이 적어 보내면(캡션) 그 글이 제목이 된다. 둘 다 없으면 '최고의 순간'.
-화면: 위 = 빨간 시리즈 칩 + 큰 제목(노란 강조 단어) · 가운데 = 원본 영상(금색 테두리) · 뒤 = TPL 시그니처 배경 ·
-      아래 25% 는 비움(인스타 버튼 자리) · 소리는 원본 그대로. 0원(GitHub 공개 저장소 · ffmpeg).
+'최고의 순간 #N' 릴스(1080x1920)로 편집해 같은 방으로 돌려보낸다. 예전 호날두 #1 릴스와 같은 틀:
+  · 위: 라임색 'TPL SPORTS' 알약 → 회색 대진(유벤투스 vs 레알 마드리드) → 흰 큰 이름 → 라임 '최고의 순간 #N'
+  · 가운데: 원본 영상(가로 꽉 · 위아래 라임 줄) + 왼쪽 위 라임 칩(챔스 8강 바이시클킥) + 오른쪽 위 옅은 @tpl_sports_news
+  · 아래: 날짜(2018.04.03) → '매일 새로운 축구 소식은? @tpl_sports_news' → '간지는 [TPL]에서'
+  · 배경: 밤 축구장(대표님 "축구장 느낌") — 검정에 가까운 남색 + 위 조명 + 아래 잔디 줄무늬(직접 그림 · 사진 없음)
+  · 하이라이트: 원본 한 번 → 마지막 장면을 느리게 다시(0.5배)로 한 번 더. 소리는 원본(다시 보기 구간은 조용히).
+글(대진·이름·칩·날짜·게시글·해시태그 5개)은 그날 저녁 알림(★ 오늘 추천)이 tpl-chronicle `today-pick` 가지에 남긴
+today_pick.json 을 쓴다. 영상에 글을 같이 적어 보내면 그 글이 이름 줄이 된다. 번호(#N)는 상태에 저장해 1씩 늘림.
+0원(GitHub 공개 저장소 · ffmpeg).
 """
 from __future__ import annotations
 
@@ -18,11 +22,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT = ROOT / "assets" / "fonts" / "BlackHanSans-Regular.ttf"
+FONT = ROOT / "assets" / "fonts" / "NotoSansCJKkr-Black.otf"
 W, H, FPS = 1080, 1920, 30
-MAX_SEC = 60
+MAX_SEC = 45
 MAX_MB = 20                         # 텔레그램 봇이 내려받을 수 있는 한도
-RED, GOLD, WHITE = (226, 35, 26), (232, 190, 92), (255, 255, 255)
+REPLAY_SEC = 3.0                    # 마지막 몇 초를 느리게 다시 볼지(원본 길이의 40%를 넘지 않게)
+LIME, WHITE, GREY, BLACK = (195, 230, 40), (255, 255, 255), (120, 120, 120), (0, 0, 0)
+BAND_TOP, BAND_MAXH = 545, 560      # 영상 띠(예전 릴스 위치 · 아래 25% 위)
 TAGS = ["#해외축구", "#축구", "#최고의순간", "#명장면", "#TPL"]
 PICK_URL = "https://raw.githubusercontent.com/tpl-studio/tpl-chronicle/today-pick/today_pick.json"
 
@@ -65,118 +71,131 @@ def five_tags(tags) -> list[str]:
     return out
 
 
-def _clean(t: str) -> str:
-    return str(t or "").replace("·", "/").replace("•", "/")
-
-
-def plan(note: str, pick: dict) -> dict:
-    """화면 글·게시글 정하기. note = 대표님이 영상과 같이 보낸 글(없으면 '')."""
+def plan(note: str, pick: dict, no: int) -> dict:
+    """화면 글·게시글 정하기. note = 대표님이 영상과 같이 보낸 글(없으면 ''), no = 최고의 순간 번호."""
     note = re.sub(r"\s+", " ", note or "").strip()
-    if note:
-        title, series, hook, key = note[:22], "최고의 순간", "", ""
-        body, tags = note, five_tags([])
-        if pick and pick.get("title") and (pick.get("player", "") and pick["player"] in note):
-            body, tags = pick.get("caption") or note, five_tags(pick.get("hashtags"))
-    elif pick:
-        title, series = pick.get("title") or pick.get("player") or "최고의 순간", pick.get("series") or "최고의 순간"
-        hook, key = pick.get("hook") or "", pick.get("key") or ""
-        body, tags = pick.get("caption") or title, five_tags(pick.get("hashtags"))
-    else:
-        title, series, hook, key, body, tags = "최고의 순간", "최고의 순간", "", "", "해외축구 최고의 순간", five_tags([])
-    title, series, hook = _clean(title), _clean(series), _clean(hook)
-    return {"title": title, "series": series, "hook": hook, "key": key,
-            "post": f"{body}\n\n{' '.join(tags)}", "tags": tags}
+    use_pick = bool(pick) and (not note or bool(pick.get("player") and pick["player"] in note))
+    pk = pick if use_pick else {}
+    name = note[:16] if note else (pk.get("name") or pk.get("player") or "해외축구")
+    body = pk.get("caption") or f"{name} — 최고의 순간 #{no}"
+    tags = five_tags(pk.get("hashtags"))
+    return {"no": no, "name": name, "match": pk.get("match", ""), "chip": pk.get("chip", ""),
+            "date": pk.get("date_text", ""), "post": f"최고의 순간 #{no}\n{body}\n\n{' '.join(tags)}", "tags": tags}
 
 
 def _font(px: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONT), px)
 
 
-def _wrap(d: ImageDraw.ImageDraw, text: str, f, width: int) -> list[str]:
-    words, lines, cur = text.split(" "), [], ""
-    for w in words:
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=f) <= width or not cur:
-            cur = t
-        else:
-            lines.append(cur)
-            cur = w
-    lines.append(cur)
-    out = []
-    for ln in lines:                      # 띄어쓰기 없는 긴 줄은 글자 단위로
-        while d.textlength(ln, font=f) > width and len(ln) > 1:
-            k = len(ln)
-            while k > 1 and d.textlength(ln[:k], font=f) > width:
-                k -= 1
-            out.append(ln[:k])
-            ln = ln[k:]
-        out.append(ln)
-    return out[:2]
+def _fit(d: ImageDraw.ImageDraw, text: str, px: int, width: int) -> ImageFont.FreeTypeFont:
+    f = _font(px)
+    while d.textlength(text, font=f) > width and px > 40:
+        px -= 4
+        f = _font(px)
+    return f
+
+
+def _center(d, y, text, f, fill):
+    d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
+
+
+def stadium_bg(seed: int = 7) -> Image.Image:
+    """관중석에서 내려다보는 밤 축구장(대표님 "실제 관중석에서 보는 듯한 입체감") — 매번 같은 그림이라 계정 얼굴이 됨.
+    위: 둥글게 휘어 멀어지는 관중석 층(관중 점·층 사이 난간) + 조명탑 빛 · 아래: 소실점으로 모이는 잔디 줄무늬·라인.
+    글자가 잘 읽히게 전체를 어둡게. 사진·로고 없음(직접 그림)."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    img = np.zeros((H, W, 3), np.float32) + np.array([5, 6, 12], np.float32)
+    # ① 관중석: 화면 가운데가 낮게 휜 층(원근) — 멀수록(위) 촘촘·작게
+    top_end = BAND_TOP - 10
+    curve = 70 * ((xx - W / 2) / (W / 2)) ** 2        # 가장자리가 위로 휨
+    u = np.clip((yy + curve) / top_end, 0, 1)          # 0=맨 위(먼 곳) 1=영상 바로 위(가까운 곳)
+    depth = u ** 1.6
+    row = (depth * 34).astype(np.int32)                # 층 번호
+    frac = depth * 34 - row
+    seat_w = 6 + 18 * depth                            # 가까울수록 관중이 큼
+    col = ((xx + row * 7) / seat_w).astype(np.int32)
+    palette = np.array([[180, 40, 40], [230, 230, 235], [40, 70, 170], [200, 190, 60], [60, 60, 70], [150, 150, 160]], np.float32)
+    key = (row * 7919 + col * 104729) % 997
+    pick = palette[key % len(palette)]
+    jitter = (rng.random((H, W)) * 0.5 + 0.5).astype(np.float32)[..., None]
+    head = ((frac > 0.18) & (frac < 0.78)).astype(np.float32)[..., None]
+    crowd = pick * jitter * head * (0.10 + 0.22 * depth[..., None])
+    rail = ((frac > 0.9) | (frac < 0.06)).astype(np.float32)[..., None] * np.array([18, 20, 28], np.float32)
+    stand = (yy + curve < top_end)[..., None].astype(np.float32)
+    img = img * (1 - stand) + (np.array([10, 11, 18], np.float32) + crowd + rail) * stand
+    # ② 조명탑 빛(양쪽 위)
+    for cx in (W * 0.08, W * 0.92):
+        r = np.sqrt((xx - cx) ** 2 + ((yy + 60) * 1.25) ** 2)
+        img += (np.clip(1 - r / 820, 0, 1) ** 2.6)[..., None] * np.array([90, 105, 130], np.float32)
+    # ③ 잔디: 영상 아래부터 — 소실점(영상 띠 쪽)으로 모이는 줄무늬
+    g0 = BAND_TOP + BAND_MAXH + 24
+    vx, vy = W / 2, g0 - 900                           # 소실점(화면 위 밖)
+    ang = np.arctan2(xx - vx, yy - vy)
+    stripe = ((np.floor(ang / 0.055) % 2) == 0).astype(np.float32)
+    t = np.clip((yy - g0) / (H - g0), 0, 1)
+    grass = (np.array([14, 52, 26], np.float32) + stripe[..., None] * np.array([5, 16, 8], np.float32)) * (0.55 + 0.45 * t[..., None])
+    pitch = (yy >= g0)[..., None].astype(np.float32)
+    img = img * (1 - pitch) + grass * pitch
+    img *= (0.80 + 0.20 * (1 - np.abs(xx - W / 2) / (W / 2)))[..., None]   # 가장자리 어둡게(비네트)
+    im = Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB")
+    d = ImageDraw.Draw(im)
+    d.line([(0, g0 + 30), (W, g0 + 30)], fill=(70, 110, 80), width=3)     # 터치라인
+    for k in (-1, 1):                                                       # 페널티 박스 옆선(원근)
+        x1 = vx + k * 420
+        d.line([(vx + k * 160, g0 + 30), (x1, H)], fill=(55, 95, 65), width=3)
+    d.arc([W / 2 - 260, H - 150, W / 2 + 260, H + 150], 180, 360, fill=(55, 95, 65), width=3)
+    return im
 
 
 def overlay(p: dict) -> Image.Image:
-    """투명 글자 판(한 번만 그림): 위 칩·제목 · 영상 아래 TPL 표시."""
+    """투명 글자 판(한 번만 그림) — 예전 '최고의 순간 #1' 틀 그대로."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    M = int(W * 0.08)
-    y = 300                                            # 위 300px 비움(인스타 상단 UI)
-    fc = _font(46)
-    chip = (p["series"] + (f" | {p['hook']}" if p.get("hook") else "")).replace("·", "/")   # 블랙한산스에 '·' 글자가 없음
-    tw = d.textlength(chip, font=fc)
-    d.rectangle([M, y, M + tw + 36, y + 70], fill=RED)
-    d.text((M + 18, y + 10), chip, font=fc, fill=WHITE)
-    y += 96
-    ft = _font(92)
-    for ln in _wrap(d, p["title"], ft, W - 2 * M):
-        x = M
-        key = p.get("key") or ""
-        if key and key in ln:
-            a, b = ln.split(key, 1)
-            for part, fill, box in ((a, WHITE, False), (key, (20, 16, 8), True), (b, WHITE, False)):
-                if not part:
-                    continue
-                w = d.textlength(part, font=ft)
-                if box:
-                    bb = d.textbbox((x, y), part, font=ft)
-                    d.rectangle([x - 10, bb[1] - 12, x + w + 10, bb[3] + 12], fill=GOLD)
-                d.text((x, y), part, font=ft, fill=fill, stroke_width=0 if box else 3, stroke_fill=(0, 0, 0))
-                x += w
-        else:
-            d.text((x, y), ln, font=ft, fill=WHITE, stroke_width=3, stroke_fill=(0, 0, 0))
-        y += 116
-    fs = _font(34)
-    lab = "TPL SPORTS | 최고의 순간"
-    d.text(((W - d.textlength(lab, font=fs)) / 2, int(H * 0.705)), lab, font=fs, fill=(220, 224, 232))
+    fp = _font(40)                                   # TPL SPORTS 알약
+    t = "TPL SPORTS"
+    tw = d.textlength(t, font=fp)
+    x0, y0 = (W - tw) / 2 - 34, 70
+    d.rounded_rectangle([x0, y0, x0 + tw + 68, y0 + 72], radius=36, outline=LIME, width=4)
+    d.text((x0 + 34, y0 + 8), t, font=fp, fill=LIME)
+    if p.get("match"):
+        _center(d, 200, p["match"], _font(38), GREY)
+    _center(d, 255, p["name"], _fit(d, p["name"], 96, W - 120), WHITE)
+    _center(d, 373, f"최고의 순간 #{p['no']}", _font(96), LIME)
+    by = BAND_TOP + BAND_MAXH                        # 영상 띠 아래
+    if p.get("date"):
+        _center(d, by + 50, p["date"], _font(62), WHITE)
+    _center(d, by + 170, "매일 새로운 축구 소식은?", _font(42), WHITE)
+    _center(d, by + 228, "@tpl_sports_news", _font(42), LIME)
+    f = _font(64)                                    # 간지는 [TPL]에서
+    a, b, c = "간지는 ", "TPL", "에서"
+    total = d.textlength(a, font=f) + d.textlength(b, font=f) + 24 + d.textlength(c, font=f)
+    x, yy = (W - total) / 2, by + 330
+    d.text((x, yy), a, font=f, fill=WHITE)
+    x += d.textlength(a, font=f)
+    bw = d.textlength(b, font=f)
+    d.rounded_rectangle([x, yy + 6, x + bw + 24, yy + 86], radius=10, fill=LIME)
+    d.text((x + 12, yy), b, font=f, fill=BLACK)
+    d.text((x + bw + 24, yy), c, font=f, fill=WHITE)
     return img
 
 
-def signature_bg() -> Image.Image:
-    """TPL SPORTS 시그니처 배경(2026-12-13 대표님 "시그니처 배경이 있어야") — 매번 같은 그림이라 계정 색이 됨.
-    밤 경기장 남색 + 위쪽 조명 두 개 + 아래 잔디 원근선 + 큰 TPL 그림자 글자. 사진·로고 없음(직접 그림)."""
-    import numpy as np
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    top, bot = np.array([16, 24, 52], np.float32), np.array([4, 6, 14], np.float32)
-    t = (yy / H)[..., None]
-    img = top * (1 - t) + bot * t
-    for cx in (W * 0.18, W * 0.82):                    # 조명탑 빛
-        r = np.sqrt((xx - cx) ** 2 + ((yy - 120) * 1.4) ** 2)
-        img += (np.clip(1 - r / 760, 0, 1) ** 2.2)[..., None] * np.array([120, 140, 190], np.float32)
-    g = np.clip((yy - H * 0.74) / (H * 0.26), 0, 1)[..., None]   # 아래 잔디 빛
-    img = img * (1 - g * 0.35) + g * 0.35 * np.array([10, 46, 26], np.float32)
-    im = Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB")
-    d = ImageDraw.Draw(im, "RGBA")
-    vx, vy = W / 2, H * 0.60                           # 잔디 원근선(가운데로 모이는 선)
-    for k in range(-6, 7):
-        d.line([(vx + k * 40, vy), (W / 2 + k * 260, H)], fill=(255, 255, 255, 14), width=2)
-    for y in (H * 0.80, H * 0.88, H * 0.97):
-        d.line([(0, y), (W, y)], fill=(255, 255, 255, 12), width=2)
-    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))       # 아주 옅은 큰 TPL(글자는 따로 그려 섞어야 옅게 나옴)
-    f = _font(420)
-    ld = ImageDraw.Draw(lay)
-    ld.text(((W - ld.textlength("TPL", font=f)) / 2, H * 0.77), "TPL", font=f, fill=(255, 255, 255, 16))
-    im = Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB")
-    ImageDraw.Draw(im).rectangle([0, 0, W, 10], fill=RED)   # 위 빨간 띠
-    return im
+def band_overlay(p: dict, band_h: int, replay: bool) -> Image.Image:
+    """영상 띠 위에 얹는 것: 위아래 라임 줄 · 왼쪽 위 칩 · 오른쪽 위 옅은 계정 · (다시 보기 땐 '다시 보기' 칩)."""
+    img = Image.new("RGBA", (W, band_h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 5], fill=LIME)
+    d.rectangle([0, band_h - 6, W, band_h], fill=LIME)
+    fc = _font(40)
+    chip = "다시 보기 · 0.5배" if replay else p.get("chip", "")
+    if chip:
+        cw = d.textlength(chip, font=fc)
+        d.rectangle([0, 34, cw + 36, 100], fill=LIME)
+        d.text((18, 38), chip, font=fc, fill=BLACK)
+    fw = _font(30)
+    d.text((W - 24 - d.textlength("@tpl_sports_news", font=fw), 30), "@tpl_sports_news", font=fw, fill=(255, 255, 255, 110))
+    return img
 
 
 def _ffmpeg() -> str:
@@ -187,26 +206,65 @@ def _ffmpeg() -> str:
         return "ffmpeg"
 
 
-def render(src: Path, p: dict, out: Path) -> None:
-    """원본 → 세로 릴스. 뒤 = TPL 시그니처 배경, 가운데 = 원본(금색 테두리 · 위 제목 아래 · 아래 25% 피함), 위에 글자 판. 소리 유지."""
-    ov = out.with_name(out.stem + "_ov.png")
-    bgp = out.with_name(out.stem + "_bg.png")
+def probe(src: Path) -> tuple[int, int, float, bool]:
+    """(가로, 세로, 길이초, 소리 있음) — ffmpeg -i 출력에서 읽음(ffprobe 없어도 됨)."""
+    err = subprocess.run([_ffmpeg(), "-i", str(src)], capture_output=True, text=True).stderr
+    m = re.search(r"Video:.*?(\d{2,5})x(\d{2,5})", err)
+    dm = re.search(r"Duration:\s*(\d+):(\d+):([\d.]+)", err)
+    w, h = (int(m.group(1)), int(m.group(2))) if m else (1920, 1080)
+    rm = re.search(r"rotate\s*:\s*(-?\d+)|displaymatrix: rotation of (-?[\d.]+)", err)
+    if rm and abs(int(float(rm.group(1) or rm.group(2)))) in (90, 270):
+        w, h = h, w
+    dur = int(dm.group(1)) * 3600 + int(dm.group(2)) * 60 + float(dm.group(3)) if dm else 0.0
+    return w, h, dur, "Audio:" in err
+
+
+def render(src: Path, p: dict, out: Path) -> float:
+    """원본 → '최고의 순간' 세로 릴스. → 영상 길이(초)."""
+    vw, vh, dur, has_a = probe(src)
+    dur = min(dur or MAX_SEC, MAX_SEC)
+    band_h = min(BAND_MAXH, int(round(W * vh / vw / 2)) * 2)      # 가로 꽉 · 너무 높으면 가운데 잘라 띠 높이에 맞춤
+    rep = min(REPLAY_SEC, dur * 0.4) if dur >= 4 else 0.0
+    ov, bg = out.with_name(out.stem + "_ov.png"), out.with_name(out.stem + "_bg.png")
+    b1, b2 = out.with_name(out.stem + "_b1.png"), out.with_name(out.stem + "_b2.png")
     overlay(p).save(ov)
-    signature_bg().save(bgp)
+    sb = stadium_bg().convert("RGBA")                 # 영상 뒤 그림자·라임 빛(떠 있는 전광판처럼 입체감)
+    from PIL import ImageFilter
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(sh)
+    ds.rectangle([-20, BAND_TOP + 18, W + 20, BAND_TOP + band_h + 40], fill=(0, 0, 0, 230))
+    ds.rectangle([0, BAND_TOP - 6, W, BAND_TOP + band_h + 6], outline=LIME + (120,), width=10)
+    sb = Image.alpha_composite(sb, sh.filter(ImageFilter.GaussianBlur(22)))
+    sb.convert("RGB").save(bg)
+    band_overlay(p, band_h, False).save(b1)
+    band_overlay(p, band_h, True).save(b2)
     tmp = out.with_name(out.stem + ".tmp.mp4")
-    fg_y = int(H * 0.50)
-    fw = W - 2 * 40
-    fc = (f"[0:v]scale={fw}:-2,setsar=1,pad=iw+8:ih+8:4:4:color=0xE8BE5C[fg];"
-          f"[1:v][fg]overlay=(W-w)/2:{fg_y}-h/2:shortest=1[v1];"
-          f"[v1][2:v]overlay=0:0,fps={FPS},format=yuv420p[v]")
-    cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-t", str(MAX_SEC), "-i", str(src), "-loop", "1", "-i", str(bgp), "-i", str(ov),
-           "-filter_complex", fc, "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(tmp)]
-    if subprocess.run(cmd).returncode != 0 or not tmp.exists():
-        raise RuntimeError("영상 편집 실패(ffmpeg)")
+    fit = f"scale={W}:-2,crop={W}:{band_h},setsar=1"
+    if rep:
+        vchain = (f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1[mb];"
+                  f"[0:v]trim={dur - rep:.3f}:{dur:.3f},setpts=2*(PTS-STARTPTS),{fit}[r];[r][4:v]overlay=0:0:shortest=1[rb];"
+                  f"[mb][rb]concat=n=2:v=1:a=0[clip];")
+        total = dur + rep * 2
+    else:
+        vchain = f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1[clip];"
+        total = dur
+    fc = (vchain +
+          f"[1:v][clip]overlay=0:{BAND_TOP}:eof_action=pass[v1];[v1][2:v]overlay=0:0,"
+          f"trim=0:{total:.3f},fps={FPS},format=yuv420p[v]")
+    if has_a:
+        fc += f";[0:a]atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,apad=whole_dur={total:.3f}[a]"
+    cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-i", str(src), "-loop", "1", "-framerate", str(FPS), "-t", f"{total:.3f}", "-i", str(bg),
+           "-loop", "1", "-t", f"{total:.3f}", "-i", str(ov), "-loop", "1", "-i", str(b1), "-loop", "1", "-i", str(b2),
+           "-filter_complex", fc, "-map", "[v]"]
+    cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "160k"] if has_a else []
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-t", f"{total:.3f}", "-movflags", "+faststart", str(tmp)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    for f in (ov, bg, b1, b2):
+        f.unlink(missing_ok=True)
+    if r.returncode != 0 or not tmp.exists():
+        raise RuntimeError("영상 편집 실패(ffmpeg): " + r.stderr.strip()[-200:])
     tmp.replace(out)
-    ov.unlink(missing_ok=True)
-    bgp.unlink(missing_ok=True)
+    return total
 
 
 # ── 텔레그램
@@ -222,11 +280,11 @@ def download(tok: str, file_id: str, dest: Path, get=None) -> Path:
     return dest
 
 
-def send(tok: str, chat: str, video: Path, post: str) -> bool:
+def send(tok: str, chat: str, video: Path, post: str, no: int) -> bool:
     import requests
     with video.open("rb") as f:
         ok = requests.post(f"https://api.telegram.org/bot{tok}/sendVideo",
-                           data={"chat_id": chat, "supports_streaming": "true", "caption": "🎬 최고의 순간 릴스 완성"},
+                           data={"chat_id": chat, "supports_streaming": "true", "caption": f"🎬 최고의 순간 #{no} 완성 — 인스타 앱에서 곡만 붙이면 끝"},
                            files={"video": (video.name, f, "video/mp4")}, timeout=300).ok
     if ok:
         requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",

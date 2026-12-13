@@ -44,6 +44,11 @@ def take(msg: dict, st: dict, say) -> bool:
     """메시지 하나 → 요청이면 st['inbox'] 에 넣고 답장. 처리했으면 True."""
     t = (msg.get("text") or msg.get("caption") or "").strip()
     from . import clip_reel as CR                 # 2026-12-13 대표님: 녹화 영상만 보내면 '최고의 순간' 릴스로
+    nm = re.match(r"^\s*최고의\s*순간\s*#?\s*(\d{1,4})\s*(?:번)?\s*부터\s*$", t)
+    if nm:                                        # 번호 맞추기: '최고의 순간 7번부터'
+        st["moment_next"] = int(nm.group(1))
+        say(f"✅ 다음 릴스는 '최고의 순간 #{nm.group(1)}'로 만들게요.")
+        return True
     fid = CR.is_clip(msg)
     if fid:
         if CR.clip_size_mb(msg) > CR.MAX_MB:

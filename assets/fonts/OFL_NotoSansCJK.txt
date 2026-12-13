@@ -1,0 +1,2 @@
+Noto Sans CJK KR Black — SIL Open Font License 1.1 (상업 이용 무료). https://github.com/notofonts/noto-cjk
+클립 릴스(tpl/clip_reel.py) 글자용 · tpl-factory person_reel 에서 쓰던 것과 같은 파일.

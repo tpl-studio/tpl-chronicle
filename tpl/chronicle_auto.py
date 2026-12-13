@@ -1381,14 +1381,16 @@ def process_clips(st: dict, d, now: datetime, log=print) -> int:
         try:
             with tempfile.TemporaryDirectory() as td:
                 src = CR.download(tok, x["file_id"], Path(td) / "src.mp4")
-                p = CR.plan(x.get("note", ""), pick)
-                out = Path(td) / f"tpl_moment_{now.strftime('%m%d_%H%M')}.mp4"
+                no = int(st.get("moment_next", 2))      # 최고의 순간 번호(호날두 #1 다음부터 · 봇에 '최고의 순간 7번부터'로 바꿈)
+                p = CR.plan(x.get("note", ""), pick, no)
+                out = Path(td) / f"tpl_moment_{no}_{now.strftime('%m%d')}.mp4"
                 CR.render(src, p, out)
-                if not CR.send(tok, chat, out, p["post"]):
+                if not CR.send(tok, chat, out, p["post"], no):
                     raise RuntimeError("텔레그램 보내기 실패")
-            x.update(status="done", done=now.isoformat(timespec="seconds"), title=p["title"])
+            st["moment_next"] = no + 1
+            x.update(status="done", done=now.isoformat(timespec="seconds"), title=p["name"], no=no)
             n += 1
-            log(f"[클립] 릴스 보냄: {p['title']}")
+            log(f"[클립] 최고의 순간 #{no} 보냄: {p['name']}")
         except Exception as e:  # noqa: BLE001
             x["tries"] = int(x.get("tries", 0)) + 1
             if x["tries"] >= 2:
