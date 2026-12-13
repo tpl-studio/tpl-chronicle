@@ -1363,12 +1363,50 @@ def run_romano(log=print) -> dict:
     return {"why": f"로마노 HWG 후보 {sent}개"}
 
 
+def process_clips(st: dict, d, now: datetime, log=print) -> int:
+    """대기 중인 녹화 영상을 릴스로 편집해 개인 봇으로 돌려보냄. 실패하면 이유를 답장(같은 영상은 2번까지만 다시 시도)."""
+    import tempfile
+    from . import clip_reel as CR
+    todo = [x for x in st.get("clips", []) if x.get("status") == "new"]
+    if not todo:
+        return 0
+    try:
+        tok, chat = _bot()
+    except Exception as e:  # noqa: BLE001
+        log(f"[클립] 봇 없음: {e}")
+        return 0
+    pick = CR.today_pick(now.strftime("%Y-%m-%d"))
+    n = 0
+    for x in todo:
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                src = CR.download(tok, x["file_id"], Path(td) / "src.mp4")
+                p = CR.plan(x.get("note", ""), pick)
+                out = Path(td) / f"tpl_moment_{now.strftime('%m%d_%H%M')}.mp4"
+                CR.render(src, p, out)
+                if not CR.send(tok, chat, out, p["post"]):
+                    raise RuntimeError("텔레그램 보내기 실패")
+            x.update(status="done", done=now.isoformat(timespec="seconds"), title=p["title"])
+            n += 1
+            log(f"[클립] 릴스 보냄: {p['title']}")
+        except Exception as e:  # noqa: BLE001
+            x["tries"] = int(x.get("tries", 0)) + 1
+            if x["tries"] >= 2:
+                x["status"] = "fail"
+                say(f"⚠️ 영상 편집 실패: {str(e)[:150]}\n다시 보내 주시면 한 번 더 해볼게요.")
+            log(f"[클립] 실패: {type(e).__name__}: {e}")
+        save_state(d, st, "chronicle clip")
+    st["clips"] = st.get("clips", [])[-30:]
+    return n
+
+
 def run_inbox(log=print) -> dict:
     """5분마다(예약): 봇 메시지 확인 → 직접 요청이 있으면 1건 제작. 기사 감시·판정은 하지 않음."""
     c = conf()
     d, st = load_state()
     read_views(st)
     now = now_kst()
+    process_clips(st, d, now, log)                        # 2026-12-13: 대표님이 보낸 녹화 영상 → 최고의 순간 릴스
     slot = due_slot(st, c, now)                           # 5분 확인 때도 후보 보고 시각이면 보고(2026-11-28)
     if slot:
         try:
