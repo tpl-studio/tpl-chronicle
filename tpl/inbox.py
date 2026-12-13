@@ -43,6 +43,21 @@ PAUSED_MSG = "⏸ 연대기는 지금 잠시 중단 중이에요. 다시 시작�
 def take(msg: dict, st: dict, say) -> bool:
     """메시지 하나 → 요청이면 st['inbox'] 에 넣고 답장. 처리했으면 True."""
     t = (msg.get("text") or msg.get("caption") or "").strip()
+    from . import clip_reel as CR                 # 2026-12-13 대표님: 녹화 영상만 보내면 '최고의 순간' 릴스로
+    nm = re.match(r"^\s*최고의\s*순간\s*#?\s*(\d{1,4})\s*(?:번)?\s*부터\s*$", t)
+    if nm:                                        # 번호 맞추기: '최고의 순간 7번부터'
+        st["moment_next"] = int(nm.group(1))
+        say(f"✅ 다음 릴스는 '최고의 순간 #{nm.group(1)}'로 만들게요.")
+        return True
+    fid = CR.is_clip(msg)
+    if fid:
+        if CR.clip_size_mb(msg) > CR.MAX_MB:
+            say(f"⚠️ 영상이 {CR.MAX_MB}MB 보다 커서 봇이 못 받아요. 15~20초로 짧게 다시 보내 주세요.")
+            return True
+        st.setdefault("clips", []).append({"id": msg.get("message_id"), "at": datetime.now().isoformat(timespec="seconds"),
+                                           "status": "new", "file_id": fid, "note": t[:200]})
+        say("🎬 영상 받았어요 — 릴스로 편집해서 5~10분 안에 보낼게요.")
+        return True
     q = st.setdefault("inbox", [])
     if not requests_on():                      # 중단 중: 기사·다시·번호·만들어 요청은 답장만 하고 줄에 넣지 않음
         has_req = bool(URL_RX.findall(t) or msg.get("photo") or str((msg.get("document") or {}).get("mime_type", "")).startswith("image/")
