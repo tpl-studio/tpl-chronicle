@@ -66,6 +66,10 @@ if shutil.which(ff) or Path(ff).exists():
         check(1.8 < CR.probe(out)[2] < 2.4, "다시 보기(느리게)는 4초 이상 영상만 — 2초 영상은 그대로")
         check("Audio:" in probe, "원본 소리 유지")
         check(not (Path(td) / "o.tmp.mp4").exists(), "임시 파일 정리")
+        out2 = Path(td) / "o2.mp4"
+        CR.render(src, p, out2, "stands")
+        check(out2.exists() and "1080x1920" in subprocess.run([ff, "-i", str(out2)], capture_output=True, text=True).stderr, "관중석 의자판도 만들어짐")
+        check(sorted(x.name for x in Path(td).iterdir()) == ["o.mp4", "o2.mp4", "s.mp4"], "그림 판 임시 파일 남지 않음")
 else:
     print("  (ffmpeg 없음 — 편집 시험 건너뜀)")
 

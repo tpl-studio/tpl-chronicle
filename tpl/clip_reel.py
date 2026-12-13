@@ -189,6 +189,138 @@ def seats_fg(band_bottom: int) -> Image.Image:
     return Image.alpha_composite(img, sh)
 
 
+CYAN, VIOLET = (60, 230, 255), (150, 90, 255)
+
+
+def _glow(layer_fn, blur: int = 14) -> Image.Image:
+    """빛나는 선: 굵게 그려 흐리게(빛) + 가늘게 다시(심)."""
+    from PIL import ImageFilter
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    layer_fn(ImageDraw.Draw(g), 3.0)
+    core = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    layer_fn(ImageDraw.Draw(core), 1.0)
+    return Image.alpha_composite(g.filter(ImageFilter.GaussianBlur(blur)), core)
+
+
+def future_bg(band_bottom: int) -> Image.Image:
+    """미래 경기장(2026-12-13 대표님 "미래세계관") — 홈페이지·점집 홀로그램과 같은 결.
+    위: 빛 선으로 된 관중석 층(시안·보라 호) + 떠 있는 조명 링 · 아래: 내 앞의 네온 좌석 줄 + 바닥 격자(원근)
+    · 영상 자리 아래로 떨어지는 투사 빛. 깜빡임·줄무늬·번짐 효과 없음(점집 때 눈 아프다고 하심)."""
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    img = np.zeros((H, W, 3), np.float32) + np.array([4, 6, 16], np.float32)
+    r = np.sqrt((xx - W / 2) ** 2 + ((yy - BAND_TOP) * 1.6) ** 2)
+    img += (np.clip(1 - r / 1100, 0, 1) ** 2)[..., None] * np.array([10, 30, 60], np.float32)   # 가운데 은은한 빛
+    im = Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB").convert("RGBA")
+
+    def stands(d, k):                                   # 위 관중석: 아래로 볼록한 호 여러 겹(멀수록 촘촘)
+        for i in range(9):
+            t = i / 8
+            y = 40 + (BAND_TOP - 120) * (t ** 1.3)
+            c = tuple(int(CYAN[j] * (1 - t) + VIOLET[j] * t) for j in range(3))
+            a = int(70 + 90 * t)
+            d.arc([-260, y - 260 + 30 * t, W + 260, y + 120 + 40 * t], 20, 160, fill=c + (a,), width=max(1, int(2 * k)))
+        d.ellipse([W / 2 - 330, 10, W / 2 + 330, 70], outline=CYAN + (150,), width=max(1, int(3 * k)))   # 떠 있는 조명 링
+
+    def floor(d, k):                                    # 아래: 원근 격자 바닥 + 네온 좌석 줄
+        vy = band_bottom + 30
+        for i in range(-9, 10):
+            d.line([(W / 2 + i * 30, vy), (W / 2 + i * 260, H)], fill=CYAN + (55,), width=max(1, int(1.5 * k)))
+        y, h = vy, 16.0
+        while y < H:
+            d.line([(0, y), (W, y)], fill=CYAN + (45,), width=max(1, int(1.5 * k)))
+            y += h
+            h *= 1.32
+        rows, y, h = 0, H - 40, 150.0                   # 네온 좌석 등받이(가까울수록 크게)
+        while y > band_bottom + 260 and rows < 4:
+            sw, gap = h * 0.9, h * 0.22
+            x = -(rows % 2) * (sw + gap) / 2
+            col = VIOLET if rows % 2 else CYAN
+            while x < W:
+                d.rounded_rectangle([x, y - h * 0.8, x + sw, y], radius=h * 0.2, outline=col + (150 - rows * 25,), width=max(1, int(2 * k)))
+                x += sw + gap
+            y -= h * 0.95
+            h *= 0.7
+            rows += 1
+
+    im = Image.alpha_composite(im, _glow(stands, 10))
+    im = Image.alpha_composite(im, _glow(floor, 8))
+    beam = Image.new("RGBA", (W, H), (0, 0, 0, 0))     # 전광판 아래 투사 빛(사다리꼴로 퍼지며 옅어짐)
+    db = ImageDraw.Draw(beam)
+    for k in range(0, 360, 6):
+        a = int(60 * (1 - k / 360))
+        db.rectangle([140 - k * 0.6, band_bottom + k, W - 140 + k * 0.6, band_bottom + k + 6], fill=(60, 200, 255, a // 3))
+    im = Image.alpha_composite(im, beam)
+    return im.convert("RGB")
+
+
+def future_band(p: dict, band_h: int, replay: bool) -> Image.Image:
+    """홀로그램 전광판 테두리: 빛나는 시안 테두리 + 라임 모서리 조준 표시 + 칩."""
+    from PIL import ImageFilter
+    img = Image.new("RGBA", (W, band_h), (0, 0, 0, 0))
+    g = Image.new("RGBA", (W, band_h), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(g)
+    dg.rectangle([2, 2, W - 3, band_h - 3], outline=CYAN + (220,), width=8)
+    img = Image.alpha_composite(img, g.filter(ImageFilter.GaussianBlur(6)))
+    d = ImageDraw.Draw(img)
+    d.rectangle([1, 1, W - 2, band_h - 2], outline=CYAN + (255,), width=3)
+    L = 70
+    for (x, y, sx, sy) in ((14, 14, 1, 1), (W - 14, 14, -1, 1), (14, band_h - 14, 1, -1), (W - 14, band_h - 14, -1, -1)):
+        d.line([(x, y), (x + sx * L, y)], fill=LIME, width=6)
+        d.line([(x, y), (x, y + sy * L)], fill=LIME, width=6)
+    fc = _font(38)
+    chip = "REPLAY · 0.5x" if replay else p.get("chip", "")
+    if chip:
+        cw = d.textlength(chip, font=fc)
+        d.rectangle([30, 40, 30 + cw + 36, 102], fill=(4, 10, 24, 210), outline=CYAN, width=3)
+        d.text((48, 44), chip, font=fc, fill=CYAN if replay else LIME)
+    fw = _font(28)
+    d.text((W - 40 - d.textlength("@tpl_sports_news", font=fw), 48), "@tpl_sports_news", font=fw, fill=(200, 240, 255, 130))
+    return img
+
+
+def future_overlay(p: dict, band_bottom: int) -> Image.Image:
+    """미래판 글자: 같은 틀(TPL SPORTS → 대진 → 이름 → 최고의 순간 #N) + 아래 'ARCHIVE 날짜'. 제목에 시안 빛."""
+    from PIL import ImageFilter
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    fp = _font(38)
+    t = "TPL SPORTS"
+    tw = d.textlength(t, font=fp)
+    x0, y0 = (W - tw) / 2 - 34, 92
+    d.rounded_rectangle([x0, y0, x0 + tw + 68, y0 + 68], radius=34, fill=(4, 10, 24, 200), outline=CYAN, width=3)
+    d.text((x0 + 34, y0 + 8), t, font=fp, fill=CYAN)
+    if p.get("match"):
+        _center(d, 205, p["match"].upper(), _font(36), (150, 190, 220))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(glow)
+    fn = _fit(d, p["name"], 96, W - 120)
+    ft = _font(96)
+    no = f"최고의 순간 #{p['no']}"
+    _center(dg, 255, p["name"], fn, CYAN + (200,))
+    _center(dg, 373, no, ft, LIME + (220,))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(img)
+    _center(d, 255, p["name"], fn, WHITE)
+    _center(d, 373, no, ft, LIME)
+    by = band_bottom
+    if p.get("date"):
+        _center(d, by + 60, "ARCHIVE  " + p["date"], _font(54), (200, 240, 255))
+    _center(d, by + 170, "매일 새로운 축구 소식은?", _font(42), WHITE)
+    _center(d, by + 228, "@tpl_sports_news", _font(42), CYAN)
+    f = _font(64)
+    a, b, c = "간지는 ", "TPL", "에서"
+    total = d.textlength(a, font=f) + d.textlength(b, font=f) + 24 + d.textlength(c, font=f)
+    x, yy = (W - total) / 2, by + 330
+    d.text((x, yy), a, font=f, fill=WHITE)
+    x += d.textlength(a, font=f)
+    bw = d.textlength(b, font=f)
+    d.rounded_rectangle([x, yy + 6, x + bw + 24, yy + 86], radius=10, fill=LIME)
+    d.text((x + 12, yy), b, font=f, fill=BLACK)
+    d.text((x + bw + 24, yy), c, font=f, fill=WHITE)
+    return img
+
+
 def overlay(p: dict) -> Image.Image:
     """투명 글자 판(한 번만 그림) — 예전 '최고의 순간 #1' 틀 그대로."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -259,14 +391,30 @@ def probe(src: Path) -> tuple[int, int, float, bool]:
     return w, h, dur, "Audio:" in err
 
 
-def render(src: Path, p: dict, out: Path) -> float:
-    """원본 → '최고의 순간' 세로 릴스. → 영상 길이(초)."""
+def render(src: Path, p: dict, out: Path, style: str = "") -> float:
+    """원본 → '최고의 순간' 세로 릴스. style: 'future'(미래 경기장) · 'stands'(관중석 의자). → 영상 길이(초)."""
+    import os
+    style = style or os.environ.get("TPL_CLIP_STYLE", "future")
     vw, vh, dur, has_a = probe(src)
     dur = min(dur or MAX_SEC, MAX_SEC)
     band_h = min(BAND_MAXH, int(round(W * vh / vw / 2)) * 2)      # 가로 꽉 · 너무 높으면 가운데 잘라 띠 높이에 맞춤
     rep = min(REPLAY_SEC, dur * 0.4) if dur >= 4 else 0.0
     ov, bg = out.with_name(out.stem + "_ov.png"), out.with_name(out.stem + "_bg.png")
     b1, b2 = out.with_name(out.stem + "_b1.png"), out.with_name(out.stem + "_b2.png")
+    if style == "future":
+        future_overlay(p, BAND_TOP + band_h).save(ov)
+        future_bg(BAND_TOP + band_h).save(bg)
+        future_band(p, band_h, False).save(b1)
+        future_band(p, band_h, True).save(b2)
+    else:
+        _stands_assets(p, band_h, ov, bg, b1, b2)
+    tmp = out.with_name(out.stem + ".tmp.mp4")
+    fit = f"scale={W}:-2,crop={W}:{band_h},setsar=1"
+    fade = ",fade=t=in:st=0:d=0.45:color=0x3CE6FF" if style == "future" else ""   # 전광판이 켜지듯(시안 빛에서 시작)
+    return _encode(src, out, tmp, fit, fade, dur, rep, has_a, ov, bg, b1, b2)
+
+
+def _stands_assets(p, band_h, ov, bg, b1, b2):
     overlay(p).save(ov)
     sb = stadium_bg().convert("RGBA")                 # 영상 뒤 그림자·라임 빛(떠 있는 전광판처럼 입체감)
     from PIL import ImageFilter
@@ -278,18 +426,18 @@ def render(src: Path, p: dict, out: Path) -> float:
     sb.convert("RGB").save(bg)
     band_overlay(p, band_h, False).save(b1)
     band_overlay(p, band_h, True).save(b2)
-    sf = out.with_name(out.stem + "_seat.png")
     fg = seats_fg(BAND_TOP + band_h)
-    Image.alpha_composite(fg, overlay(p).crop((0, 0, W, H))).save(ov)   # 의자 위에 글자
-    tmp = out.with_name(out.stem + ".tmp.mp4")
-    fit = f"scale={W}:-2,crop={W}:{band_h},setsar=1"
+    Image.alpha_composite(fg, overlay(p)).save(ov)          # 의자 위에 글자
+
+
+def _encode(src, out, tmp, fit, fade, dur, rep, has_a, ov, bg, b1, b2) -> float:
     if rep:
-        vchain = (f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1[mb];"
+        vchain = (f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1{fade}[mb];"
                   f"[0:v]trim={dur - rep:.3f}:{dur:.3f},setpts=2*(PTS-STARTPTS),{fit}[r];[r][4:v]overlay=0:0:shortest=1[rb];"
                   f"[mb][rb]concat=n=2:v=1:a=0[clip];")
         total = dur + rep * 2
     else:
-        vchain = f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1[clip];"
+        vchain = f"[0:v]trim=0:{dur:.3f},setpts=PTS-STARTPTS,{fit}[m];[m][3:v]overlay=0:0:shortest=1{fade}[clip];"
         total = dur
     fc = (vchain +
           f"[1:v][clip]overlay=0:{BAND_TOP}:eof_action=pass[v1];[v1][2:v]overlay=0:0,"
@@ -302,7 +450,7 @@ def render(src: Path, p: dict, out: Path) -> float:
     cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "160k"] if has_a else []
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-t", f"{total:.3f}", "-movflags", "+faststart", str(tmp)]
     r = subprocess.run(cmd, capture_output=True, text=True)
-    for f in (ov, bg, b1, b2, sf):
+    for f in (ov, bg, b1, b2):
         f.unlink(missing_ok=True)
     if r.returncode != 0 or not tmp.exists():
         raise RuntimeError("영상 편집 실패(ffmpeg): " + r.stderr.strip()[-200:])
