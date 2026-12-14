@@ -14542,7 +14542,7 @@
    "proposal": 1
   }
  ],
- "updates_offset": 98137790,
+ "updates_offset": 98137791,
  "breaking_seen": {
   "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00",
   "85ae4a9abea5534d": "2026-12-05T12:56:19+09:00",
@@ -15219,7 +15219,17 @@
    "done": "2026-12-13T20:01:52+09:00",
    "title": "에밀리아노 마르티네스",
    "no": 2
+  },
+  {
+   "id": 1099,
+   "at": "2026-12-14T19:13:16",
+   "status": "done",
+   "file_id": "BAACAgUAAxkBAAIES2sfwKEW4H3oaVHSKJZ7AmoTt2qmAAI_IwACNVf4VDGFDkMoAgk1PQQ",
+   "note": "",
+   "done": "2026-12-14T19:13:17+09:00",
+   "title": "리오넬 메시",
+   "no": 3
   }
  ],
- "moment_next": 3
+ "moment_next": 4
 }
