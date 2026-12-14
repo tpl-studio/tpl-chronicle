@@ -49,6 +49,26 @@ def take(msg: dict, st: dict, say) -> bool:
         st["moment_next"] = int(nm.group(1))
         say(f"✅ 다음 릴스는 '최고의 순간 #{nm.group(1)}'로 만들게요.")
         return True
+    from . import dang_reel as DR                 # 2026-12-14 대표님: 클링 강아지 영상 + 설명 '댕' → 댕무비 릴스
+    if DR.is_go(t):
+        if any(x.get("status") == "new" for x in st.get("dang", [])):
+            st["dang_go"] = True
+            say("🐶 알겠어요, 지금 이어 붙여 만들게요. 5~10분 안에 보낼게요.")
+        else:
+            say("🐶 아직 받은 댕무비 영상이 없어요. 영상 보낼 때 설명에 '댕'만 적어 주세요.")
+        return True
+    fid = DR.is_dang(msg)
+    if fid:
+        if CR.clip_size_mb(msg) > CR.MAX_MB:
+            say(f"⚠️ 영상이 {CR.MAX_MB}MB 보다 커서 봇이 못 받아요. 클링에서 받은 영상 그대로(보통 10MB 안) 보내 주세요.")
+            return True
+        q = st.setdefault("dang", [])
+        q.append({"id": msg.get("message_id"), "at": datetime.now().isoformat(timespec="seconds"),
+                  "status": "new", "file_id": fid, "note": t[:200]})
+        k = sum(1 for x in q if x.get("status") == "new")
+        say(f"🐶 댕무비 영상 {k}번째 받았어요. 다음 장면이 있으면 순서대로 더 보내 주세요(설명 '댕').\n"
+            f"{DR.WAIT_MIN}분 동안 더 안 오면 이어 붙여 만들고, 바로 만들려면 '댕 완성'이라고 보내 주세요.")
+        return True
     fid = CR.is_clip(msg)
     if fid:
         if CR.clip_size_mb(msg) > CR.MAX_MB:

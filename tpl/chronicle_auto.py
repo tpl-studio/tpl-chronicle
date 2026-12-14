@@ -1402,6 +1402,48 @@ def process_clips(st: dict, d, now: datetime, log=print) -> int:
     return n
 
 
+def process_dang(st: dict, d, now: datetime, log=print) -> int:
+    """댕무비(2026-12-14): 설명 '댕'으로 받은 클링 영상들을 순서대로 이어 릴스로 만들어 개인 봇으로 돌려보냄.
+    마지막 영상 뒤 8분이 지나거나 '댕 완성'을 받으면 만듦. 실패하면 2번까지만 다시 시도하고 이유를 답장."""
+    import tempfile
+    from . import clip_reel as CR, dang_reel as DR
+    if not DR.ready(st, now.replace(tzinfo=None).isoformat(timespec="seconds")):
+        return 0
+    todo = sorted([x for x in st.get("dang", []) if x.get("status") == "new"], key=lambda x: (x.get("at", ""), x.get("id") or 0))
+    try:
+        tok, chat = _bot()
+    except Exception as e:  # noqa: BLE001
+        log(f"[댕무비] 봇 없음: {e}")
+        return 0
+    p = DR.plan(next((x.get("note", "") for x in todo if x.get("note", "").strip() not in ("", "댕")), ""),
+                DR.today_dang(now.strftime("%Y-%m-%d")))
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            srcs = [CR.download(tok, x["file_id"], Path(td) / f"c{i}.mp4") for i, x in enumerate(todo)]
+            out = Path(td) / f"dangmovie_{now.strftime('%m%d_%H%M')}.mp4"
+            DR.render(srcs, p, out)
+            if not DR.send(tok, chat, out, p["post"]):
+                raise RuntimeError("텔레그램 보내기 실패")
+        for x in todo:
+            x.update(status="done", done=now.isoformat(timespec="seconds"), title=p["title"])
+        st["dang_go"] = False
+        log(f"[댕무비] 보냄: {p['title']} · 영상 {len(todo)}개 · 자막 {len(p.get('subs') or [])}줄")
+        n = 1
+    except Exception as e:  # noqa: BLE001
+        n = 0
+        for x in todo:
+            x["tries"] = int(x.get("tries", 0)) + 1
+        if max(int(x.get("tries", 0)) for x in todo) >= 2:
+            for x in todo:
+                x["status"] = "fail"
+            st["dang_go"] = False
+            say(f"⚠️ 댕무비 편집 실패: {str(e)[:150]}\n다시 보내 주시면 한 번 더 해볼게요.")
+        log(f"[댕무비] 실패: {type(e).__name__}: {e}")
+    st["dang"] = st.get("dang", [])[-30:]
+    save_state(d, st, "chronicle dang")
+    return n
+
+
 def run_inbox(log=print) -> dict:
     """5분마다(예약): 봇 메시지 확인 → 직접 요청이 있으면 1건 제작. 기사 감시·판정은 하지 않음."""
     c = conf()
@@ -1409,6 +1451,7 @@ def run_inbox(log=print) -> dict:
     read_views(st)
     now = now_kst()
     process_clips(st, d, now, log)                        # 2026-12-13: 대표님이 보낸 녹화 영상 → 최고의 순간 릴스
+    process_dang(st, d, now, log)                         # 2026-12-14: 클링 강아지 영상(설명 '댕') → 댕무비 릴스
     slot = due_slot(st, c, now)                           # 5분 확인 때도 후보 보고 시각이면 보고(2026-11-28)
     if slot:
         try:
