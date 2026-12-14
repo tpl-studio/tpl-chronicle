@@ -14542,7 +14542,7 @@
    "proposal": 1
   }
  ],
- "updates_offset": 98137791,
+ "updates_offset": 98137792,
  "breaking_seen": {
   "bfca34c9a7a51796": "2026-12-05T10:16:19+09:00",
   "85ae4a9abea5534d": "2026-12-05T12:56:19+09:00",
@@ -15229,7 +15229,17 @@
    "done": "2026-12-14T19:13:17+09:00",
    "title": "리오넬 메시",
    "no": 3
+  },
+  {
+   "id": 1103,
+   "at": "2026-12-14T19:16:37",
+   "status": "done",
+   "file_id": "BAACAgUAAxkBAAIET2sfwbqRcU0_GMhV-TNs99WueL4sAAJCIwACNVf4VPa6whtwGJdjPQQ",
+   "note": "",
+   "done": "2026-12-14T19:16:38+09:00",
+   "title": "리오넬 메시",
+   "no": 4
   }
  ],
- "moment_next": 4
+ "moment_next": 5
 }
