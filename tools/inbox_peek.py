@@ -84,6 +84,8 @@ def main() -> int:
         run = True
     if any(r.get("status") == "new" for r in st.get("clips", [])):   # 2026-12-13: 받은 녹화 영상 편집 대기
         run = True
+    if any(r.get("status") == "new" for r in st.get("dang", [])):    # 2026-12-14: 댕무비 영상 대기(8분 뒤·'댕 완성' 때 만듦)
+        run = True
     if not run and propose_due(st):            # 2026-11-28: 반자동 후보 보고 시각
         run = True
     if not run and breaking_new(st):           # 2026-11-28: 전문지 속보(오피셜·HWG·경질 등)가 새로 올라옴
