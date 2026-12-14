@@ -1,7 +1,7 @@
 """'최고의 순간' 클립 릴스(2026-12-13 대표님 "난 그냥 영상만 보낼게" · "저렇게 하이라이트 작업해 주는 거야").
 
 대표님이 개인 봇(@a0102_reels_bot)에 녹화한 축구 장면 영상만 보내면 → 5분 확인 때 받아서
-'최고의 순간 #N' 릴스(1080x1920)로 편집해 같은 방으로 돌려보낸다. 예전 호날두 #1 릴스와 같은 틀:
+'최고의 순간' 릴스(1080x1920 · 번호 없음 — 2026-12-14)로 편집해 같은 방으로 돌려보낸다. 예전 호날두 #1 릴스와 같은 틀:
   · 위: 라임색 'TPL SPORTS' 알약 → 회색 대진(유벤투스 vs 레알 마드리드) → 흰 큰 이름 → 라임 '최고의 순간 #N'
   · 가운데: 원본 영상(가로 꽉 · 위아래 라임 줄) + 왼쪽 위 라임 칩(챔스 8강 바이시클킥) + 오른쪽 위 옅은 @tpl_sports_news
   · 아래: 날짜(2018.04.03) → '매일 새로운 축구 소식은? @tpl_sports_news' → '간지는 [TPL]에서'
@@ -78,10 +78,10 @@ def plan(note: str, pick: dict, no: int) -> dict:
     use_pick = bool(pick) and (not note or bool(pick.get("player") and pick["player"] in note))
     pk = pick if use_pick else {}
     name = note[:16] if note else (pk.get("name") or pk.get("player") or "해외축구")
-    body = pk.get("caption") or f"{name} — 최고의 순간 #{no}"
+    body = pk.get("caption") or f"{name} — 최고의 순간"
     tags = five_tags(pk.get("hashtags"))
     return {"no": no, "name": name, "match": pk.get("match", ""), "chip": pk.get("chip", ""),
-            "date": pk.get("date_text", ""), "post": f"최고의 순간 #{no}\n{body}\n\n{' '.join(tags)}", "tags": tags}
+            "date": pk.get("date_text", ""), "post": f"최고의 순간 · {name}\n{body}\n\n{' '.join(tags)}", "tags": tags}
 
 
 def _font(px: int) -> ImageFont.FreeTypeFont:
@@ -297,7 +297,7 @@ def future_overlay(p: dict, band_bottom: int) -> Image.Image:
     dg = ImageDraw.Draw(glow)
     fn = _fit(d, p["name"], 96, W - 120)
     ft = _font(96)
-    no = f"최고의 순간 #{p['no']}"
+    no = "최고의 순간"                                 # 2026-12-14 대표님 "샵 이거 없애야" — 번호 안 씀
     _center(dg, 255, p["name"], fn, CYAN + (200,))
     _center(dg, 373, no, ft, LIME + (220,))
     img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(14)))
@@ -335,7 +335,7 @@ def overlay(p: dict) -> Image.Image:
     if p.get("match"):
         _center(d, 200, p["match"], _font(38), GREY)
     _center(d, 255, p["name"], _fit(d, p["name"], 96, W - 120), WHITE)
-    _center(d, 373, f"최고의 순간 #{p['no']}", _font(96), LIME)
+    _center(d, 373, "최고의 순간", _font(96), LIME)
     by = BAND_TOP + BAND_MAXH                        # 영상 띠 아래
     if p.get("date"):
         _center(d, by + 50, p["date"], _font(62), WHITE)
@@ -392,6 +392,54 @@ def probe(src: Path) -> tuple[int, int, float, bool]:
     return w, h, dur, "Audio:" in err
 
 
+def video_box(src: Path, vw: int, vh: int, dur: float) -> tuple[int, int, int, int] | None:
+    """화면 녹화에서 '움직이는 영상' 자리만 찾기(2026-12-14 · 유튜브 화면을 통째로 녹화하면 댓글·구독 버튼이 들어가던 문제).
+    12장을 작게 뽑아 장면 사이 달라진 곳(움직임)이 모인 가장 큰 가로·세로 띠를 고름. 못 찾으면 None(전체 사용)."""
+    import numpy as np
+    sw = 160
+    sh = max(2, int(round(vh * sw / vw / 2)) * 2)
+    n = 12
+    fps = max(n / max(dur, 1.0), 0.5)
+    r = subprocess.run([_ffmpeg(), "-loglevel", "error", "-i", str(src), "-vf", f"fps={fps:.3f},scale={sw}:{sh},format=gray",
+                        "-frames:v", str(n), "-f", "rawvideo", "-"], capture_output=True)
+    buf = np.frombuffer(r.stdout, np.uint8)
+    k = buf.size // (sw * sh)
+    if k < 3:
+        return None
+    fr = buf[: k * sw * sh].reshape(k, sh, sw).astype(np.float32)
+    mot = np.abs(np.diff(fr, axis=0)).mean(axis=0)            # 자리별 평균 변화
+    if mot.max() < 4:
+        return None
+
+    def span(v, gap):
+        v = np.convolve(v, np.ones(5) / 5, mode="same")         # 살짝 부드럽게
+        th = max(2.0, v.max() * 0.12)
+        idx = np.where(v > th)[0]
+        if not len(idx):
+            return 0, 0
+        segs, s0, prev = [], idx[0], idx[0]
+        for i in idx[1:]:
+            if i - prev > gap:                                  # 작은 틈(정지된 잔디 등)은 이어 붙임
+                segs.append((s0, prev + 1))
+                s0 = i
+            prev = i
+        segs.append((s0, prev + 1))
+        return max(segs, key=lambda t: t[1] - t[0])
+
+    y0, y1 = span(mot.mean(axis=1), max(2, int(sh * 0.04)))
+    x0, x1 = span(mot[y0:y1].mean(axis=0), max(2, int(sw * 0.06))) if y1 > y0 else (0, sw)
+    if (x1 - x0) > sw * 0.75:                                   # 영상은 보통 화면 가로 꽉 — 오른쪽 아이콘 자리 등은 무시
+        x0, x1 = 0, sw
+    if (y1 - y0) < sh * 0.15 or (x1 - x0) < sw * 0.3:
+        return None
+    if (y1 - y0) > sh * 0.92 and (x1 - x0) > sw * 0.92:
+        return None                                            # 이미 영상만 있는 녹화
+    sx, sy = vw / sw, vh / sh
+    X, Y = int(x0 * sx), int(y0 * sy)
+    Wc, Hc = int((x1 - x0) * sx) // 2 * 2, int((y1 - y0) * sy) // 2 * 2
+    return X, Y, max(2, Wc), max(2, Hc)
+
+
 def segments(dur: float, target: float = TARGET_SEC) -> list[tuple[float, float, float, float, bool]]:
     """15초 구성 → [(시작, 끝, 속도, 확대, 다시보기?)].
     · 녹화가 길면(> 목표-다시보기) 골이 나오는 끝쪽만 남기고 마지막 3초를 0.5배로.
@@ -426,6 +474,10 @@ def render(src: Path, p: dict, out: Path, style: str = "") -> float:
     style = style or os.environ.get("TPL_CLIP_STYLE", "future")
     vw, vh, dur, has_a = probe(src)
     dur = min(dur or MAX_SEC, MAX_SEC)
+    box = video_box(src, vw, vh, dur)                              # 화면 녹화면 영상 자리만 잘라 씀
+    pre = f"crop={box[2]}:{box[3]}:{box[0]}:{box[1]}," if box else ""
+    if box:
+        vw, vh = box[2], box[3]
     band_h = min(BAND_MAXH, int(round(W * vh / vw / 2)) * 2)      # 가로 꽉 · 너무 높으면 가운데 잘라 띠 높이에 맞춤
     segs = segments(dur)
     ov, bg = out.with_name(out.stem + "_ov.png"), out.with_name(out.stem + "_bg.png")
@@ -440,7 +492,7 @@ def render(src: Path, p: dict, out: Path, style: str = "") -> float:
     tmp = out.with_name(out.stem + ".tmp.mp4")
     fit = f"scale={W}:-2,crop={W}:{band_h},setsar=1"
     fade = ",fade=t=in:st=0:d=0.45:color=0x3CE6FF" if style == "future" else ""   # 전광판이 켜지듯(시안 빛에서 시작)
-    return _encode(src, out, tmp, band_h, fade, segs, has_a, ov, bg, b1, b2)
+    return _encode(src, out, tmp, band_h, fade, segs, has_a, ov, bg, b1, b2, pre)
 
 
 def _stands_assets(p, band_h, ov, bg, b1, b2):
@@ -459,11 +511,11 @@ def _stands_assets(p, band_h, ov, bg, b1, b2):
     Image.alpha_composite(fg, overlay(p)).save(ov)          # 의자 위에 글자
 
 
-def _encode(src, out, tmp, band_h, fade, segs, has_a, ov, bg, b1, b2) -> float:
+def _encode(src, out, tmp, band_h, fade, segs, has_a, ov, bg, b1, b2, pre="") -> float:
     parts, vchain = [], ""
     for i, (t0, t1, sp, zm, rp) in enumerate(segs):
         zw = int(W * zm / 2) * 2
-        fit = f"scale={zw}:-2,crop={W}:{band_h},setsar=1"
+        fit = f"{pre}scale={zw}:-2,crop={W}:{band_h},setsar=1"
         vchain += (f"[0:v]trim={t0:.3f}:{t1:.3f},setpts=(PTS-STARTPTS)/{sp:.4f},{fit}[s{i}];"
                    f"[s{i}][{4 if rp else 3}:v]overlay=0:0:shortest=1{fade if i == 0 else ''}[c{i}];")
         parts.append(f"[c{i}]")
@@ -506,7 +558,7 @@ def send(tok: str, chat: str, video: Path, post: str, no: int) -> bool:
     import requests
     with video.open("rb") as f:
         ok = requests.post(f"https://api.telegram.org/bot{tok}/sendVideo",
-                           data={"chat_id": chat, "supports_streaming": "true", "caption": f"🎬 최고의 순간 #{no} 완성 — 인스타 앱에서 곡만 붙이면 끝"},
+                           data={"chat_id": chat, "supports_streaming": "true", "caption": "🎬 최고의 순간 완성 — 인스타 앱에서 곡만 붙이면 끝"},
                            files={"video": (video.name, f, "video/mp4")}, timeout=300).ok
     if ok:
         requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
