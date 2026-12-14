@@ -41,7 +41,7 @@ pick = {"date": "2026-12-13", "player": "박지성", "name": "박지성", "match
         "date_text": "2010.12.13", "caption": "16년 전 오늘 박지성의 헤더.", "hashtags": ["#박지성", "#맨유", "#해외축구"]}
 p = CR.plan("", pick, 6)
 check(p["name"] == "박지성" and p["match"].startswith("맨체스터") and p["chip"] == "EPL 헤더 결승골", "영상만 → 오늘 추천으로 이름·대진·칩")
-check(p["date"] == "2010.12.13" and p["post"].startswith("최고의 순간 #6"), "날짜·번호")
+check(p["date"] == "2010.12.13" and p["post"].startswith("최고의 순간 · 박지성") and "#6" not in p["post"], "날짜 · 번호 없음")
 check(len(p["tags"]) == 5 and p["post"].endswith(" ".join(p["tags"])), "해시태그 정확히 5개")
 check(CR.plan("손흥민 노리치전", pick, 6)["name"] == "손흥민 노리치전" and CR.plan("손흥민 노리치전", pick, 6)["match"] == "", "다른 장면 글을 보내면 그 글 · 추천 정보는 안 씀")
 check(CR.plan("박지성 헤더", pick, 6)["match"].startswith("맨체스터"), "추천 선수 이름이 글에 있으면 추천 정보 같이 씀")
@@ -60,6 +60,19 @@ for d in (2, 3, 5, 8, 12, 20, 40):
     check(abs(tot - 15) < 0.05, f"{d}초 녹화 → 15초")
     check(all(0 <= a < b <= d for a, b, _, _, _ in sg), f"{d}초 녹화 구간이 원본 안")
 check(CR.segments(20)[0][1] == 20 and CR.segments(20)[-1][4], "긴 녹화는 끝(골 장면)을 남기고 마지막에 다시 보기")
+
+# 3-3) 화면 녹화에서 영상 자리만(유튜브 댓글·버튼 빼기)
+import numpy as _np  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    ff0 = CR._ffmpeg()
+    rec = Path(td) / "rec.mp4"            # 세로 화면 녹화 흉내: 위 영상(움직임) + 아래 회색 글자판(정지)
+    subprocess.run([ff0, "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=720x406:rate=30:duration=3",
+                    "-f", "lavfi", "-i", "color=c=gray:size=720x874:rate=30:duration=3",
+                    "-filter_complex", "[1:v]drawbox=x=40:y=80:w=300:h=60:color=white:t=fill[g];[0:v][g]vstack", "-c:v", "libx264",
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", str(rec)], check=True)
+    vw, vh, d, _ = CR.probe(rec)
+    b = CR.video_box(rec, vw, vh, d)
+    check(b is not None and b[1] + b[3] <= 420 and b[3] > 250, f"세로 화면 녹화 → 아래 글자판 빼고 영상 자리만 {b}")
 
 # 4) 편집: 가로 영상 → 1080x1920 · 소리 유지
 ff = CR._ffmpeg()
