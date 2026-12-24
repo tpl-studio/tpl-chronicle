@@ -2514,7 +2514,9 @@
   },
   "2026-12-25": {
    "made": [],
-   "errors": {},
+   "errors": {
+    "Tottenham Hotspur": "피드 실패 Tottenham Hotspur: HTTPError"
+   },
    "_seeded": true
   }
  },
