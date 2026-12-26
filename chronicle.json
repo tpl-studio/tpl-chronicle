@@ -2529,7 +2529,8 @@
   "2026-12-27": {
    "made": [],
    "errors": {
-    "Tottenham Hotspur": "피드 실패 Tottenham Hotspur: HTTPError"
+    "Tottenham Hotspur": "피드 실패 Tottenham Hotspur: HTTPError",
+    "인터풋볼 인기": "피드 실패 인터풋볼 인기: URLError"
    },
    "_seeded": true
   }
