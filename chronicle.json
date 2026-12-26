@@ -14809,37 +14809,14 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
  ],
  "offers": {
-  "u97681ecb101f7ba6": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701168",
-   "title": "[속보] '손흥민 절친에서 문제아로 전락' 히샬리송 드디어 떠난다...\"토트넘, 트라브존스포르와 170억 합의→선수 결정만 남았어\"",
+  "u2c81675f9e2ff882": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218255",
+   "title": "[오피셜] ‘흥민아, 대권 도전할 준비 됐니’ LAFC 외국인 선수 쿼터 추가 매입!",
    "n": 1,
-   "at": "2026-12-22T09:03:08+09:00"
-  },
-  "u74008eb5d49c324e": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701254",
-   "title": "강등? 승점 삭감? 맨시티, 1조 5,600억 '가짜 계약' 항소심 심리 종료... 1월 말 운명의 최종 판결 나온다!",
-   "n": 1,
-   "at": "2026-12-23T09:02:08+09:00"
-  },
-  "uac438c47cd5b7a97": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701342",
-   "title": "PL 최하위로 크리스마스 보내는 맨유, 선수단 보강하기전 ‘대개혁’ 칼 빼든다...지르크지 포함 최대 6명 정리 작업 착수",
-   "n": 1,
-   "at": "2026-12-24T09:01:58+09:00"
-  },
-  "uf9d32584d3a71f03": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701345",
-   "title": "‘20위 맨유갈까 4위 리버풀 갈까’ 바르셀로나, \"600억→450억이면 당장 판다!\" 풀백 알레한드로 발데 몸값 대폭 인하... 선수도 PL행 선호",
-   "n": 2,
-   "at": "2026-12-24T09:01:58+09:00"
+   "at": "2026-12-26T18:01:25+09:00"
   }
  },
  "proposal_log": [
-  {
-   "at": "2026-12-01T12:16:38+09:00",
-   "id": "5ad06cf207274ee3",
-   "title": "[오피셜] “양민혁에게 충분한 강도 보지 못했다, 훈련에서도” 공개 비판하던 감독 결국 경질…이달의 감독상 수상 39일 만에 불명예 퇴진"
-  },
   {
    "at": "2026-12-01T12:42:02+09:00",
    "id": "c96ea1968f2776fc",
@@ -15234,6 +15211,11 @@
    "at": "2026-12-24T09:01:58+09:00",
    "id": "f9d32584d3a71f03",
    "title": "‘20위 맨유갈까 4위 리버풀 갈까’ 바르셀로나, \"600억→450억이면 당장 판다!\" 풀백 알레한드로 발데 몸값 대폭 인하... 선수도 PL행 선호"
+  },
+  {
+   "at": "2026-12-26T18:01:25+09:00",
+   "id": "2c81675f9e2ff882",
+   "title": "[오피셜] ‘흥민아, 대권 도전할 준비 됐니’ LAFC 외국인 선수 쿼터 추가 매입!"
   }
  ],
  "weekly_sent": "2026-W49",
@@ -15278,24 +15260,19 @@
    "18:00"
   ],
   "2026-12-26": [
-   "09:00"
+   "09:00",
+   "18:00"
   ]
  },
  "proposal": {
-  "batch": "2026-12-24 09:00",
-  "at": "2026-12-24T09:01:58+09:00",
+  "batch": "2026-12-26 18:00",
+  "at": "2026-12-26T18:01:25+09:00",
   "items": [
    {
     "n": 1,
-    "key": "uac438c47cd5b7a97",
-    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701342",
-    "title": "PL 최하위로 크리스마스 보내는 맨유, 선수단 보강하기전 ‘대개혁’ 칼 빼든다...지르크지 포함 최대 6명 정리 작업 착수"
-   },
-   {
-    "n": 2,
-    "key": "uf9d32584d3a71f03",
-    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701345",
-    "title": "‘20위 맨유갈까 4위 리버풀 갈까’ 바르셀로나, \"600억→450억이면 당장 판다!\" 풀백 알레한드로 발데 몸값 대폭 인하... 선수도 PL행 선호"
+    "key": "u2c81675f9e2ff882",
+    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218255",
+    "title": "[오피셜] ‘흥민아, 대권 도전할 준비 됐니’ LAFC 외국인 선수 쿼터 추가 매입!"
    }
   ]
  },
