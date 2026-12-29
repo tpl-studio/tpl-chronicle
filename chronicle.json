@@ -14831,36 +14831,6 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
  ],
  "offers": {
-  "u5b0b936a203e0e2a": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701517",
-   "title": "‘우리가 레알 마드리드 이긴다’ 바르셀로나, 홀란 영입 자신…“축구 역사상 가장 큰 이적, 작업 이미 상당 부분 진행”",
-   "n": 1,
-   "at": "2026-12-27T09:02:10+09:00"
-  },
-  "u77e1e0926cc053e6": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218261",
-   "title": "‘맨유는 아니다’ 루카쿠 빅리그 컴백 추진! 이번엔 라리가 도장 찍으러 간다",
-   "n": 2,
-   "at": "2026-12-27T09:02:10+09:00"
-  },
-  "u1eb562af6337dd98": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218262",
-   "title": "‘싸게 영입할 수 있다더니, 좋다 말았네’ 아놀드 레알 잔류 의사 확고! 휴가도 반납하고 훈련 또 훈련",
-   "n": 3,
-   "at": "2026-12-27T09:02:10+09:00"
-  },
-  "udb841bd64478a790": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=315228",
-   "title": "바르사 못 간 후유증인가… 28골에서 13골로, 그 잘하던 전방 압박마저 사라진 훌리안 알바레스의 슬럼프",
-   "n": 4,
-   "at": "2026-12-27T09:02:10+09:00"
-  },
-  "ud9b1e264ebf37433": {
-   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218263",
-   "title": "김민재, 돈 벌러 아프리카까지 파견된다! 뮌헨 겨울휴식기 친선경기 장소는 나이로비",
-   "n": 5,
-   "at": "2026-12-27T09:02:10+09:00"
-  },
   "u8bb6e6ef2806b5dc": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701569",
    "title": "'김민재 동료 된다고?'...못하는데 빅클럽이 또 원한다! 바르셀로나 깜짝 임대 이어 뮌헨 이적설 \"케인 백업으로 딱\"",
@@ -14896,6 +14866,18 @@
    "title": "[오피셜] 이강인에게 날아든 깜짝 소식! 아틀레티코 입단 반년 만에 ‘2026년 최고의 영입’ 후보 10인 선정→“수비 균형 무너뜨리는 능력 갖췄다”",
    "n": 2,
    "at": "2026-12-29T09:01:53+09:00"
+  },
+  "r2137522347439718713": {
+   "url": "https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html",
+   "title": "🚨🟢⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!",
+   "n": "로마노",
+   "at": "2026-12-29T11:41:43+09:00"
+  },
+  "r2137539105156223227": {
+   "url": "https://www.comuniate.com/noticias/39962/doble-here-we-go-cerrados-los-fichajes-de-pitarch-y-akhomach",
+   "title": "🚨🦇 Ilias Akhomach to Valencia, here we go! Deal in place with Villarreal for the Moroccan winger.",
+   "n": "로마노",
+   "at": "2026-12-29T11:41:43+09:00"
   }
  },
  "proposal_log": [
@@ -15298,6 +15280,16 @@
    "at": "2026-12-29T09:01:53+09:00",
    "id": "1a3529d2e641d0c8",
    "title": "[오피셜] 이강인에게 날아든 깜짝 소식! 아틀레티코 입단 반년 만에 ‘2026년 최고의 영입’ 후보 10인 선정→“수비 균형 무너뜨리는 능력 갖췄다”"
+  },
+  {
+   "at": "2026-12-29T11:41:43+09:00",
+   "id": "r2137522347439718713",
+   "title": "🚨🟢⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!"
+  },
+  {
+   "at": "2026-12-29T11:41:43+09:00",
+   "id": "r2137539105156223227",
+   "title": "🚨🦇 Ilias Akhomach to Valencia, here we go! Deal in place with Villarreal for the Moroccan winger."
   }
  ],
  "weekly_sent": "2026-W49",
@@ -15364,7 +15356,10 @@
   ]
  },
  "news_next": 4,
- "hwg_seen": {},
+ "hwg_seen": {
+  "2137522347439718713": "2026-12-29T11:41:43+09:00",
+  "2137539105156223227": "2026-12-29T11:41:43+09:00"
+ },
  "clips": [
   {
    "id": 1073,
