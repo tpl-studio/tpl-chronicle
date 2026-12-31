@@ -14843,18 +14843,6 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
  ],
  "offers": {
-  "r2137522347439718713": {
-   "url": "https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html",
-   "title": "🚨🟢⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!",
-   "n": "로마노",
-   "at": "2026-12-29T11:41:43+09:00"
-  },
-  "r2137539105156223227": {
-   "url": "https://www.comuniate.com/noticias/39962/doble-here-we-go-cerrados-los-fichajes-de-pitarch-y-akhomach",
-   "title": "🚨🦇 Ilias Akhomach to Valencia, here we go! Deal in place with Villarreal for the Moroccan winger.",
-   "n": "로마노",
-   "at": "2026-12-29T11:41:43+09:00"
-  },
   "u2c495ca819dfe247": {
    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701730",
    "title": "‘역시 한국 축구 GOAT는 손-차-박!’ 韓 축구 역대 최고 순위, 나란히 상위권 싹쓸이...김민재 4위·이강인 8위, 홍명보는 '선수'로 5위",
@@ -14866,14 +14854,15 @@
    "title": "[오피셜] 하늘은 맨유 왜 안 도와주나...'No.7' 마운트 또 부상 OUT! 선덜랜드 출전 불투명→\"계속 확인하고 지켜봐야\"",
    "n": 1,
    "at": "2026-12-31T09:03:42+09:00"
+  },
+  "u1ec512950691d2c1": {
+   "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218378",
+   "title": "[단독] ‘서울 수비의 핵심’ 야잔, 일본 감바 이적 급물살! 김기동 감독 품 떠난다",
+   "n": 1,
+   "at": "2026-12-31T18:01:44+09:00"
   }
  },
  "proposal_log": [
-  {
-   "at": "2026-12-02T13:26:59+09:00",
-   "id": "44b229a65c2f103b",
-   "title": "[공식발표] ‘알리처럼 한 골, 손흥민처럼 한 골’ 토트넘 매디슨, PL 이주의 선수 선정"
-  },
   {
    "at": "2026-12-02T18:21:40+09:00",
    "id": "062e120bb1ec2c31",
@@ -15268,6 +15257,11 @@
    "at": "2026-12-31T09:03:42+09:00",
    "id": "be29bdf8443b52b0",
    "title": "[오피셜] 하늘은 맨유 왜 안 도와주나...'No.7' 마운트 또 부상 OUT! 선덜랜드 출전 불투명→\"계속 확인하고 지켜봐야\""
+  },
+  {
+   "at": "2026-12-31T18:01:44+09:00",
+   "id": "1ec512950691d2c1",
+   "title": "[단독] ‘서울 수비의 핵심’ 야잔, 일본 감바 이적 급물살! 김기동 감독 품 떠난다"
   }
  ],
  "weekly_sent": "2026-W49",
@@ -15312,18 +15306,19 @@
    "18:00"
   ],
   "2026-12-31": [
-   "09:00"
+   "09:00",
+   "18:00"
   ]
  },
  "proposal": {
-  "batch": "2026-12-31 09:00",
-  "at": "2026-12-31T09:03:42+09:00",
+  "batch": "2026-12-31 18:00",
+  "at": "2026-12-31T18:01:44+09:00",
   "items": [
    {
     "n": 1,
-    "key": "ube29bdf8443b52b0",
-    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701809",
-    "title": "[오피셜] 하늘은 맨유 왜 안 도와주나...'No.7' 마운트 또 부상 OUT! 선덜랜드 출전 불투명→\"계속 확인하고 지켜봐야\""
+    "key": "u1ec512950691d2c1",
+    "url": "http://www.footballist.co.kr/news/articleView.html?idxno=218378",
+    "title": "[단독] ‘서울 수비의 핵심’ 야잔, 일본 감바 이적 급물살! 김기동 감독 품 떠난다"
    }
   ]
  },
