@@ -2561,6 +2561,11 @@
     "Tottenham Hotspur": "피드 실패 Tottenham Hotspur: HTTPError"
    },
    "_seeded": true
+  },
+  "2027-01-01": {
+   "made": [],
+   "errors": {},
+   "_seeded": true
   }
  },
  "corrections": {},
