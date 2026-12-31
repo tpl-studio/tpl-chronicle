@@ -14843,30 +14843,6 @@
   "https://www.interfootball.co.kr/news/articleView.html?idxno=700063"
  ],
  "offers": {
-  "ub512cde7bfcc7c4e": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701602",
-   "title": "'2년 만의 득점포!' 꼴찌 맨유 살린 래시포드 원더골→뮌헨행 전격 차단... 포체티노 \"특별한 선수, 무조건 지킨다\"",
-   "n": 1,
-   "at": "2026-12-28T18:02:16+09:00"
-  },
-  "u92168845ec590645": {
-   "url": "https://www.besteleven.com/news/articleView.html?idxno=315261",
-   "title": "[오피셜] “포항은 내게 단순한 팀 이상의 의미”… 포항, 베테랑 수문장 황인재와 재계약 체결",
-   "n": 2,
-   "at": "2026-12-28T18:02:16+09:00"
-  },
-  "ub5096de6fdadb76d": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701660",
-   "title": "[오피셜] 월드컵 탈락 아픔 씻어냈던 손흥민의 한 방! ‘라이벌전 3-0 완승’, LAFC의 2026년 최고의 순간 선정…“올해 가장 인상적인 경기력 중 하나”",
-   "n": 1,
-   "at": "2026-12-29T09:01:53+09:00"
-  },
-  "u1a3529d2e641d0c8": {
-   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701658",
-   "title": "[오피셜] 이강인에게 날아든 깜짝 소식! 아틀레티코 입단 반년 만에 ‘2026년 최고의 영입’ 후보 10인 선정→“수비 균형 무너뜨리는 능력 갖췄다”",
-   "n": 2,
-   "at": "2026-12-29T09:01:53+09:00"
-  },
   "r2137522347439718713": {
    "url": "https://sports.yahoo.com/soccer/articles/racing-santander-secure-19-old-131400835.html",
    "title": "🚨🟢⚪️ Thiago Pitarch to Racing Santander on loan from Real Madrid, deal agreed and here we go!",
@@ -14884,14 +14860,15 @@
    "title": "‘역시 한국 축구 GOAT는 손-차-박!’ 韓 축구 역대 최고 순위, 나란히 상위권 싹쓸이...김민재 4위·이강인 8위, 홍명보는 '선수'로 5위",
    "n": 1,
    "at": "2026-12-30T09:01:54+09:00"
+  },
+  "ube29bdf8443b52b0": {
+   "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701809",
+   "title": "[오피셜] 하늘은 맨유 왜 안 도와주나...'No.7' 마운트 또 부상 OUT! 선덜랜드 출전 불투명→\"계속 확인하고 지켜봐야\"",
+   "n": 1,
+   "at": "2026-12-31T09:03:42+09:00"
   }
  },
  "proposal_log": [
-  {
-   "at": "2026-12-02T13:06:50+09:00",
-   "id": "edeca36a870b9c25",
-   "title": "[오피셜] 드디어 ‘임시’ 꼬리표 뗐다… 모레노 감독 대표팀 정식 사령탑 선임, 2027 아시안컵까지 지휘봉"
-  },
   {
    "at": "2026-12-02T13:26:59+09:00",
    "id": "44b229a65c2f103b",
@@ -15286,6 +15263,11 @@
    "at": "2026-12-30T09:01:54+09:00",
    "id": "2c495ca819dfe247",
    "title": "‘역시 한국 축구 GOAT는 손-차-박!’ 韓 축구 역대 최고 순위, 나란히 상위권 싹쓸이...김민재 4위·이강인 8위, 홍명보는 '선수'로 5위"
+  },
+  {
+   "at": "2026-12-31T09:03:42+09:00",
+   "id": "be29bdf8443b52b0",
+   "title": "[오피셜] 하늘은 맨유 왜 안 도와주나...'No.7' 마운트 또 부상 OUT! 선덜랜드 출전 불투명→\"계속 확인하고 지켜봐야\""
   }
  ],
  "weekly_sent": "2026-W49",
@@ -15317,10 +15299,6 @@
   }
  },
  "proposed": {
-  "2026-12-27": [
-   "09:00",
-   "18:00"
-  ],
   "2026-12-28": [
    "09:00",
    "18:00"
@@ -15332,17 +15310,20 @@
   "2026-12-30": [
    "09:00",
    "18:00"
+  ],
+  "2026-12-31": [
+   "09:00"
   ]
  },
  "proposal": {
-  "batch": "2026-12-30 09:00",
-  "at": "2026-12-30T09:01:54+09:00",
+  "batch": "2026-12-31 09:00",
+  "at": "2026-12-31T09:03:42+09:00",
   "items": [
    {
     "n": 1,
-    "key": "u2c495ca819dfe247",
-    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701730",
-    "title": "‘역시 한국 축구 GOAT는 손-차-박!’ 韓 축구 역대 최고 순위, 나란히 상위권 싹쓸이...김민재 4위·이강인 8위, 홍명보는 '선수'로 5위"
+    "key": "ube29bdf8443b52b0",
+    "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701809",
+    "title": "[오피셜] 하늘은 맨유 왜 안 도와주나...'No.7' 마운트 또 부상 OUT! 선덜랜드 출전 불투명→\"계속 확인하고 지켜봐야\""
    }
   ]
  },
