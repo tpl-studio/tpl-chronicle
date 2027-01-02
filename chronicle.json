@@ -2581,6 +2581,13 @@
     "베스트일레븐": "피드 실패 베스트일레븐: HTTPError"
    },
    "_seeded": true
+  },
+  "2027-01-03": {
+   "made": [],
+   "errors": {
+    "Tottenham Hotspur": "피드 실패 Tottenham Hotspur: HTTPError"
+   },
+   "_seeded": true
   }
  },
  "corrections": {},
